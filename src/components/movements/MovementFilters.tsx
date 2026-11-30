@@ -1,5 +1,5 @@
 import { App, Button, Card, Col, Collapse, Dropdown, Flex, Grid, Input, Row, Segmented, Select, Space, theme, Typography } from "antd";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { MovementFilters } from "@/routes/movements";
 import { TypeEnum, getTypeEnumLabel } from "@/enums/TypeEnum";
@@ -20,6 +20,9 @@ import { clearMovementFilters, countActiveFilters } from "@/utils/movementFilter
 
 const { Option } = Select;
 const { Text } = Typography;
+
+/** Espera tras la última letra antes de pedir los movimientos filtrados al backend. */
+export const DESCRIPTION_DEBOUNCE_MS = 300;
 
 interface Props {
   onFiltersChange: (filters: MovementFilters) => void;
@@ -95,8 +98,20 @@ export default function MovementFilters({
     setFilters(initialFilters);
   }
 
+  // El texto se envía al padre recién cuando el usuario deja de escribir, para no consultar
+  // el backend por cada letra. El resto de los filtros se aplica de inmediato.
+  const lastEmitted = useRef(filters);
   useEffect(() => {
-    onFiltersChange(filters);
+    const emit = () => {
+      lastEmitted.current = filters;
+      onFiltersChange(filters);
+    };
+    if (lastEmitted.current.description === filters.description) {
+      emit();
+      return;
+    }
+    const timer = setTimeout(emit, DESCRIPTION_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
   }, [filters, onFiltersChange]);
 
   const activeCount = countActiveFilters(filters);

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeAll, afterEach, afterAll } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { http, HttpResponse } from "msw";
@@ -9,7 +9,7 @@ import type { BankRecord } from "@/models/Bank";
 import type { Category } from "@/models/Category";
 import type { Currency } from "@/apis/currency/CurrencyApi";
 import type { MovementFilters as MovementFiltersValue } from "@/routes/movements";
-import MovementFilters from "@/components/movements/MovementFilters";
+import MovementFilters, { DESCRIPTION_DEBOUNCE_MS } from "@/components/movements/MovementFilters";
 
 // ── Mocks ───────────────────────────────────────────────────────────────────
 
@@ -244,6 +244,63 @@ describe("MovementFilters", () => {
         />,
       );
       await waitFor(() => expect(screen.getByText("Filtros")).toBeInTheDocument());
+    });
+  });
+
+  it("espera a que el usuario deje de escribir antes de avisar el cambio de texto", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      const onFiltersChange = vi.fn();
+      render(
+        <MovementFilters
+          initialFilters={defaultFilters}
+          onFiltersChange={onFiltersChange}
+          AddEditMovementModal={MockAddModal}
+        />,
+        { wrapper: makeWrapper() },
+      );
+
+      await user.click(screen.getByText("Filtros"));
+      const input = await screen.findByPlaceholderText("Buscar...");
+      onFiltersChange.mockClear();
+
+      await user.type(input, "caf");
+      // Todavía no pasaron DESCRIPTION_DEBOUNCE_MS: ninguna letra salió hacia el padre.
+      expect(
+        onFiltersChange.mock.calls.filter(([f]) => (f as MovementFiltersValue).description),
+      ).toHaveLength(0);
+      expect(input).toHaveValue("caf");
+
+      await act(async () => {
+        vi.advanceTimersByTime(DESCRIPTION_DEBOUNCE_MS + 10);
+      });
+      const withText = onFiltersChange.mock.calls.filter(
+        ([f]) => (f as MovementFiltersValue).description,
+      );
+      expect(withText).toHaveLength(1);
+      expect((withText[0][0] as MovementFiltersValue).description).toBe("caf");
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("los demás filtros se aplican sin esperar", async () => {
+    const onFiltersChange = vi.fn();
+    render(
+      <MovementFilters
+        initialFilters={defaultFilters}
+        onFiltersChange={onFiltersChange}
+        AddEditMovementModal={MockAddModal}
+      />,
+      { wrapper: makeWrapper() },
+    );
+
+    await userEvent.click(screen.getByText("Históricos"));
+
+    await waitFor(() => {
+      const lastCall = onFiltersChange.mock.calls.at(-1)?.[0] as MovementFiltersValue;
+      expect(lastCall.isLive).toBe(false);
     });
   });
 });
