@@ -8,7 +8,7 @@ dayjs.locale("es");
 import "@testing-library/jest-dom";
 import { act } from "@testing-library/react";
 import { message, notification } from "antd";
-import { afterEach, vi } from "vitest";
+import { afterAll, afterEach, vi } from "vitest";
 import i18n from "../src/i18n/config";
 
 // Deterministic language for tests regardless of jsdom's navigator locale — matches the app's
@@ -69,4 +69,11 @@ afterEach(async () => {
     // Fake timers would hang a real timeout; destroying is all we can do in that case.
     if (!vi.isFakeTimers()) await new Promise((resolve) => setTimeout(resolve, 100));
   });
+});
+
+// React schedules passive effects outside act() (timers, antd roots); under load they can run after
+// jsdom is torn down ("window is not defined"). Yield a few macrotasks per file so they flush first.
+afterAll(async () => {
+  if (vi.isFakeTimers()) return;
+  for (let i = 0; i < 3; i++) await new Promise((resolve) => setTimeout(resolve, 0));
 });
