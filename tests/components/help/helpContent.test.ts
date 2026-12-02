@@ -31,10 +31,10 @@ describe("getHelpGroups", () => {
   });
 
   it("el texto buscable incluye título y cuerpo normalizados", () => {
-    const section = groups.flatMap((g) => g.sections).find((s) => s.id === "importar-extracto")!;
+    const section = groups.flatMap((g) => g.sections).find((s) => s.id === "exportar-movimientos")!;
     const text = getSectionSearchText(section);
-    expect(text).toContain("importar el extracto del banco");
-    expect(text).toContain("santander");
+    expect(text).toContain("exportar movimientos");
+    expect(text).toContain("csv");
   });
 });
 

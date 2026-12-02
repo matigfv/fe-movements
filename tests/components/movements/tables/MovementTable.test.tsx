@@ -109,7 +109,7 @@ const emptyPageResponse = makePageResponse([]);
 const filledPageResponse = makePageResponse([makeMovement(1), makeMovement(2)]);
 
 const server = setupServer(
-  http.get("http://localhost:8080/expenses", () =>
+  http.get("http://localhost:8080/movement", () =>
     HttpResponse.json(emptyPageResponse),
   ),
 );
@@ -141,7 +141,7 @@ describe("MovementTable", () => {
   describe("empty state", () => {
     beforeEach(() => {
       server.use(
-        http.get("http://localhost:8080/expenses", () =>
+        http.get("http://localhost:8080/movement", () =>
           HttpResponse.json(emptyPageResponse),
         ),
       );
@@ -175,7 +175,7 @@ describe("MovementTable", () => {
   describe("with movements", () => {
     beforeEach(() => {
       server.use(
-        http.get("http://localhost:8080/expenses", () =>
+        http.get("http://localhost:8080/movement", () =>
           HttpResponse.json(filledPageResponse),
         ),
       );
@@ -205,7 +205,7 @@ describe("MovementTable", () => {
 
     it("no longer tints the whole row nor uses a colored side stripe, just a neutral border", async () => {
       server.use(
-        http.get("http://localhost:8080/expenses", () =>
+        http.get("http://localhost:8080/movement", () =>
           HttpResponse.json(
             makePageResponse([
               { ...makeMovement(1), type: TypeEnum.DEBITO },
@@ -227,7 +227,7 @@ describe("MovementTable", () => {
 
     it("renders the type indicator as a 24px circular badge", async () => {
       server.use(
-        http.get("http://localhost:8080/expenses", () =>
+        http.get("http://localhost:8080/movement", () =>
           HttpResponse.json(makePageResponse([{ ...makeMovement(8), type: TypeEnum.INGRESO }])),
         ),
       );
@@ -247,7 +247,7 @@ describe("MovementTable", () => {
       [TypeEnum.REINTEGRO, "Reintegro"],
     ])("shows a type indicator with an accessible name for %s", async (type, label) => {
       server.use(
-        http.get("http://localhost:8080/expenses", () =>
+        http.get("http://localhost:8080/movement", () =>
           HttpResponse.json(makePageResponse([{ ...makeMovement(7), type }])),
         ),
       );
@@ -259,7 +259,7 @@ describe("MovementTable", () => {
 
     it("renders a signed, semibold amount with tabular numerals", async () => {
       server.use(
-        http.get("http://localhost:8080/expenses", () =>
+        http.get("http://localhost:8080/movement", () =>
           HttpResponse.json(
             makePageResponse([
               { ...makeMovement(1), type: TypeEnum.DEBITO },
@@ -282,7 +282,7 @@ describe("MovementTable", () => {
 
     it("renders the currency as a neutral tag, not a blue one", async () => {
       server.use(
-        http.get("http://localhost:8080/expenses", () => HttpResponse.json(filledPageResponse)),
+        http.get("http://localhost:8080/movement", () => HttpResponse.json(filledPageResponse)),
       );
       const { container } = render(<MovementTable filters={defaultFilters} />, {
         wrapper: makeWrapper(),
@@ -300,7 +300,7 @@ describe("MovementTable", () => {
 
     it("never uses the sliding step-enter-right class on rows", async () => {
       server.use(
-        http.get("http://localhost:8080/expenses", () => HttpResponse.json(filledPageResponse)),
+        http.get("http://localhost:8080/movement", () => HttpResponse.json(filledPageResponse)),
       );
       const { container } = render(<MovementTable filters={defaultFilters} />, {
         wrapper: makeWrapper(),
@@ -313,7 +313,7 @@ describe("MovementTable", () => {
 
     it("fades rows in on the first load only, not after the filters change", async () => {
       server.use(
-        http.get("http://localhost:8080/expenses", ({ request }) => {
+        http.get("http://localhost:8080/movement", ({ request }) => {
           const hasFilter = new URL(request.url).searchParams.has("description");
           return HttpResponse.json(
             hasFilter ? makePageResponse([makeMovement(9)]) : filledPageResponse,
@@ -342,7 +342,7 @@ describe("MovementTable", () => {
 
     it("despliega el desglose al hacer click en cualquier parte de la card, no solo en la flecha", async () => {
       server.use(
-        http.get("http://localhost:8080/expenses", () =>
+        http.get("http://localhost:8080/movement", () =>
           HttpResponse.json(makePageResponse([movementWithItems])),
         ),
       );
@@ -361,7 +361,7 @@ describe("MovementTable", () => {
 
     it("un movimiento sin items no muestra ninguna flecha de desglose ni reacciona con contenido extra al click", async () => {
       server.use(
-        http.get("http://localhost:8080/expenses", () =>
+        http.get("http://localhost:8080/movement", () =>
           HttpResponse.json(filledPageResponse),
         ),
       );
@@ -386,10 +386,10 @@ describe("MovementTable", () => {
     it("crea un movimiento nuevo con la fecha de hoy y el mismo desglose", async () => {
       let posted: Record<string, unknown> | null = null;
       server.use(
-        http.get("http://localhost:8080/expenses", () =>
+        http.get("http://localhost:8080/movement", () =>
           HttpResponse.json(makePageResponse([movementWithItems])),
         ),
-        http.post("http://localhost:8080/expenses", async ({ request }) => {
+        http.post("http://localhost:8080/movement", async ({ request }) => {
           posted = (await request.json()) as Record<string, unknown>;
           return HttpResponse.json({ id: 99 }, { status: 201 });
         }),
@@ -416,7 +416,7 @@ describe("MovementTable", () => {
     it("no ofrece repetir un movimiento en cuotas (CREDITO)", async () => {
       const user = userEvent.setup();
       server.use(
-        http.get("http://localhost:8080/expenses", () =>
+        http.get("http://localhost:8080/movement", () =>
           HttpResponse.json(
             makePageResponse([{ ...makeMovement(6), type: TypeEnum.CREDITO, cuotaActual: 1, cuotasTotales: 3 }]),
           ),
@@ -436,7 +436,7 @@ describe("MovementTable", () => {
   describe("estado de carga", () => {
     it("muestra un spinner en vez del CTA o la tabla mientras carga", async () => {
       server.use(
-        http.get("http://localhost:8080/expenses", async () => {
+        http.get("http://localhost:8080/movement", async () => {
           await delay(50);
           return HttpResponse.json(filledPageResponse);
         }),
@@ -458,7 +458,7 @@ describe("MovementTable", () => {
 
     it("notifica onStateChange con hasMovements=true cuando hay movimientos", async () => {
       server.use(
-        http.get("http://localhost:8080/expenses", () => HttpResponse.json(filledPageResponse)),
+        http.get("http://localhost:8080/movement", () => HttpResponse.json(filledPageResponse)),
       );
       const onStateChange = vi.fn();
 
@@ -475,7 +475,7 @@ describe("MovementTable", () => {
 
     it("notifica onStateChange con hasMovements=false cuando la cuenta no tiene movimientos", async () => {
       server.use(
-        http.get("http://localhost:8080/expenses", () => HttpResponse.json(emptyPageResponse)),
+        http.get("http://localhost:8080/movement", () => HttpResponse.json(emptyPageResponse)),
       );
       const onStateChange = vi.fn();
 
@@ -492,7 +492,7 @@ describe("MovementTable", () => {
   describe("select all", () => {
     beforeEach(() => {
       server.use(
-        http.get("http://localhost:8080/expenses", () => HttpResponse.json(filledPageResponse)),
+        http.get("http://localhost:8080/movement", () => HttpResponse.json(filledPageResponse)),
       );
     });
 
@@ -543,7 +543,7 @@ describe("MovementTable", () => {
   describe("borrado en lote", () => {
     beforeEach(() => {
       server.use(
-        http.get("http://localhost:8080/expenses", () => HttpResponse.json(filledPageResponse)),
+        http.get("http://localhost:8080/movement", () => HttpResponse.json(filledPageResponse)),
       );
     });
 

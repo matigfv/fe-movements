@@ -99,7 +99,6 @@ describe("Help route — renderizado inicial", () => {
       "Cómo invitar miembros",
       "Roles y permisos",
       "Movimientos y gastos",
-      "Importar el extracto del banco",
       "Exportar movimientos",
       "Servicios y suscripciones",
       "Ingresos",
@@ -119,7 +118,7 @@ describe("Help route — renderizado inicial", () => {
     expect(
       screen.getByText(/Un Workspace \(espacio de trabajo\) es el lugar/),
     ).toBeVisible();
-    expect(screen.queryByText(/Si tu banco te da el resumen en PDF/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Podés bajar tus movimientos en CSV/)).not.toBeInTheDocument();
   });
 
   it("no muestra ningún email de soporte inventado", () => {
@@ -165,9 +164,9 @@ describe("Help route — secciones con collapse", () => {
     const user = userEvent.setup();
     renderHelp();
 
-    await user.click(screen.getByText("Importar el extracto del banco"));
-    expect(screen.getByText(/Por ahora solo se acepta Santander/)).toBeInTheDocument();
-    expect(screen.getByText(/Elegí la pestaña "Importar PDF"/)).toBeInTheDocument();
+    await user.click(screen.getByText("Exportar movimientos"));
+    expect(screen.getByText(/Podés bajar tus movimientos en CSV/)).toBeInTheDocument();
+    expect(screen.getByText(/elegí "Exportar PDF"/)).toBeInTheDocument();
   });
 });
 
@@ -199,12 +198,12 @@ describe("Help route — búsqueda", () => {
     const user = userEvent.setup();
     renderHelp();
 
-    await user.type(searchBox(), "EXTRACTO");
+    await user.type(searchBox(), "FLECHITA");
 
-    expect(screen.getByText("Importar el extracto del banco")).toBeInTheDocument();
+    expect(screen.getByText("Exportar movimientos")).toBeInTheDocument();
     expect(screen.queryByText("Ingresos")).not.toBeInTheDocument();
     expect(screen.queryByText("¿Qué es un Workspace?")).not.toBeInTheDocument();
-    expect(screen.getByText(/Por ahora solo se acepta Santander/)).toBeVisible();
+    expect(screen.getByText(/Podés bajar tus movimientos en CSV/)).toBeVisible();
     expect(screen.getByRole("status")).toHaveTextContent(/1 sección encontrada/);
   });
 
@@ -242,10 +241,10 @@ describe("Help route — búsqueda", () => {
 
 describe("Help route — deep links", () => {
   it("abre la sección indicada por el hash", () => {
-    window.history.replaceState(null, "", "/help#importar-extracto");
+    window.history.replaceState(null, "", "/help#exportar-movimientos");
     renderHelp();
 
-    expect(screen.getByText(/Por ahora solo se acepta Santander/)).toBeVisible();
+    expect(screen.getByText(/Podés bajar tus movimientos en CSV/)).toBeVisible();
     expect(screen.queryByText(/Un Workspace \(espacio de trabajo\) es el lugar/)).not.toBeInTheDocument();
   });
 
@@ -338,7 +337,6 @@ describe("Help route — estado vacío", () => {
 
     await user.type(searchBox(), "zzzxxy");
     [
-      "Importar el extracto del banco",
       "Exportar movimientos",
       "Cómo invitar miembros",
       "Roles y permisos",
@@ -358,11 +356,11 @@ describe("Help route — estado de la búsqueda", () => {
     renderHelp();
 
     await user.click(screen.getByText("Cómo invitar miembros"));
-    await user.type(searchBox(), "extracto");
-    expect(screen.getByText(/Por ahora solo se acepta Santander/)).toBeVisible();
+    await user.type(searchBox(), "flechita");
+    expect(screen.getByText(/Podés bajar tus movimientos en CSV/)).toBeVisible();
     await user.clear(searchBox());
 
-    expect(screen.getByText(/Por ahora solo se acepta Santander/).closest(".ant-collapse-item")).not.toHaveClass(
+    expect(screen.getByText(/Podés bajar tus movimientos en CSV/).closest(".ant-collapse-item")).not.toHaveClass(
       "ant-collapse-item-active",
     );
     expect(screen.getByText(/Un Workspace \(espacio de trabajo\) es el lugar/)).toBeVisible();
@@ -389,6 +387,6 @@ describe("Help route — estado de la búsqueda", () => {
   it("el placeholder es corto para no truncarse en mobile", () => {
     renderHelp();
 
-    expect(searchBox()).toHaveAttribute("placeholder", "Buscá un tema: importar, roles…");
+    expect(searchBox()).toHaveAttribute("placeholder", "Buscá un tema: exportar, roles…");
   });
 });

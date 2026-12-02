@@ -54,7 +54,6 @@ const GROUPS: GroupDef[] = [
     key: "daily",
     sections: [
       { key: "movements", id: "movimientos", icon: "DollarOutlined", parts: ["text1", "list1", "tip"] },
-      { key: "import", id: "importar-extracto", icon: "UploadOutlined", parts: ["text1", "list1", "tip"] },
       { key: "export", id: "exportar-movimientos", icon: "DownloadOutlined", parts: ["text1", "list1", "tip"] },
       { key: "services", id: "servicios", icon: "CalendarOutlined", parts: ["text1", "list1"] },
       { key: "income", id: "ingresos", icon: "WalletOutlined", parts: ["text1", "list1", "tip"] },

@@ -81,10 +81,10 @@ function page(movements: Movement[]): PageResponse<Movement> {
 }
 
 const server = setupServer(
-  http.get("http://localhost:8080/expenses", () =>
+  http.get("http://localhost:8080/movement", () =>
     HttpResponse.json(page([makeMovement(1), makeMovement(2)])),
   ),
-  http.patch("http://localhost:8080/expenses/:id", () => HttpResponse.json({})),
+  http.patch("http://localhost:8080/movement/:id", () => HttpResponse.json({})),
 );
 
 beforeAll(() => server.listen());
@@ -132,7 +132,7 @@ describe("filtered empty state", () => {
   const filtered: MovementFilters = { ...noFilters, bank: ["GALICIA"] };
 
   it("offers to clear the filters when they hide every movement", async () => {
-    server.use(http.get("http://localhost:8080/expenses", () => HttpResponse.json(page([]))));
+    server.use(http.get("http://localhost:8080/movement", () => HttpResponse.json(page([]))));
     const onClearFilters = vi.fn();
     render(<MovementTable filters={filtered} onClearFilters={onClearFilters} />, { wrapper });
 
@@ -142,7 +142,7 @@ describe("filtered empty state", () => {
   });
 
   it("does not show the clear action in the unfiltered empty state", async () => {
-    server.use(http.get("http://localhost:8080/expenses", () => HttpResponse.json(page([]))));
+    server.use(http.get("http://localhost:8080/movement", () => HttpResponse.json(page([]))));
     render(<MovementTable filters={noFilters} onClearFilters={vi.fn()} />, { wrapper });
 
     expect(await screen.findByText("¿Empezamos?")).toBeInTheDocument();

@@ -24,7 +24,7 @@ function renderPopover() {
 describe("ItemPriceHistoryPopover", () => {
   it("muestra la variación y los precios al abrirse", async () => {
     server.use(
-      http.get("http://localhost:8080/expenses/items/price-history", ({ request }) => {
+      http.get("http://localhost:8080/movement/items/price-history", ({ request }) => {
         expect(new URL(request.url).searchParams.get("description")).toBe("Papa");
         return HttpResponse.json([
           {
@@ -50,7 +50,7 @@ describe("ItemPriceHistoryPopover", () => {
 
   it("muestra el estado vacío cuando no hay historial", async () => {
     server.use(
-      http.get("http://localhost:8080/expenses/items/price-history", () => HttpResponse.json([])),
+      http.get("http://localhost:8080/movement/items/price-history", () => HttpResponse.json([])),
     );
     const user = userEvent.setup();
     renderPopover();

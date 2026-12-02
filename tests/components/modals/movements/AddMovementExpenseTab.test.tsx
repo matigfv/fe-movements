@@ -377,7 +377,7 @@ describe("AddMovementExpenseTab", () => {
     it("guarda una sola vez si se confirma dos veces seguidas y avisa el estado de guardado", async () => {
       let saves = 0;
       server.use(
-        http.patch("http://localhost:8080/expenses/99", async () => {
+        http.patch("http://localhost:8080/movement/99", async () => {
           saves += 1;
           // Lento a propósito: la segunda confirmación llega con la primera todavía en curso.
           await new Promise((resolve) => setTimeout(resolve, 150));
@@ -431,7 +431,7 @@ describe("AddMovementExpenseTab", () => {
   describe("refresco de la lista al editar", () => {
     it("invalida el historial de movimientos al guardar una edición", async () => {
       server.use(
-        http.patch("http://localhost:8080/expenses/99", () => new HttpResponse(null, { status: 204 })),
+        http.patch("http://localhost:8080/movement/99", () => new HttpResponse(null, { status: 204 })),
       );
       const ref = createRef<{ handleConfirm: () => Promise<void> }>();
       const onSuccess = vi.fn();

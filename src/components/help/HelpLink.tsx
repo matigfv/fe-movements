@@ -3,7 +3,6 @@ import { Tooltip, theme } from "antd";
 import { useTranslation } from "react-i18next";
 
 const TOPICS = {
-  import: "importar-extracto",
   invite: "invitar-miembros",
   goals: "metas-de-ahorro",
 } as const;

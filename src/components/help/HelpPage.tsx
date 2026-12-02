@@ -35,7 +35,7 @@ const { useBreakpoint } = Grid;
 // Con búsqueda activa solo se abren las primeras coincidencias; el resto con "Mostrar todo".
 const MAX_AUTO_OPEN = 3;
 // Temas de entrada que se ofrecen cuando la búsqueda no encuentra nada.
-const FREQUENT_IDS = ["importar-extracto", "exportar-movimientos", "invitar-miembros", "roles-y-permisos"];
+const FREQUENT_IDS = ["exportar-movimientos", "invitar-miembros", "roles-y-permisos"];
 
 // Mapa de iconos por key
 const ICON_MAP: Record<string, React.ReactNode> = {

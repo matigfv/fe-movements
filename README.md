@@ -42,7 +42,6 @@ Además: grupos de usuarios (workspaces) con roles `ADMIN`, `FAMILY` y `GUEST`, 
 2. Completá **Pago** (monto, moneda, banco, tipo y fecha) y **Clasificación** (descripción y categoría).
 3. Tocá **Agregar**. El movimiento aparece arriba de la tabla.
 
-> 💡 ¿Tenés el resumen del banco? En la misma ventana está la pestaña **Importar PDF**: por ahora funciona con Santander (PDF de movimientos de cuenta o extracto de tarjeta de crédito) y avisa cuáles ya estaban cargados.
 
 ### 2. Pagá tus servicios
 

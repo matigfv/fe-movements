@@ -144,10 +144,6 @@
     "featuresLabel": "Qué podés hacer con Movements",
     "closing": "Entrá y mirá cómo vas este mes.",
     "features": {
-      "import": {
-        "title": "Importá el PDF de tu banco",
-        "text": "Subí el extracto de Santander España, de cuenta o de tarjeta, y te decimos qué movimientos ya estaban cargados."
-      },
       "shared": {
         "title": "Compartí con tu grupo",
         "text": "Grupos con roles (administrador, familia e invitado) y cambios en tiempo real para todos, en casa o en tu negocio."
@@ -309,7 +305,7 @@
       "value4Title": "Compartido en tiempo real",
       "value4Description": "Invitá a tu pareja, familia o roommates: todos ven los mismos movimientos al instante.",
       "value5Title": "Multi-banco y multi-moneda",
-      "value5Description": "Importá resúmenes en PDF y dejá de copiar todo a mano.",
+      "value5Description": "Cargá tus gastos en el banco y la moneda que uses, y mirá todo junto.",
       "ctaButton": "Empezar",
       "footnote": "Podés cambiar todo esto después, en cualquier momento."
     }
@@ -592,10 +588,7 @@
     "modal": {
       "movementButton": "Cargar movimiento",
       "addTitle": "Agregar Movimiento",
-      "confirmImport": "Importar",
       "confirmAdd": "Agregar",
-      "tabManual": "Manual",
-      "tabImportPdf": "Importar PDF",
       "editTooltip": "Editar el movimiento",
       "editTitle": "Editar Movimiento",
       "saveButton": "Guardar",
@@ -604,19 +597,6 @@
       "noCurrencyTitle": "Necesitás una moneda para continuar",
       "noCurrencyDescription": "Todavía no cargaste ninguna moneda. Agregá una en Configuración para poder registrar movimientos.",
       "noBankCta": "Ir a Configuración"
-    },
-    "import": {
-      "introPrefix": "Podés importar tu resumen bancario en formato",
-      "supportedBanks": "Por ahora solo Santander: el PDF de movimientos de la cuenta o el extracto de la tarjeta de crédito.",
-      "fileLabel": "Archivo",
-      "fileRequired": "Seleccioná un archivo",
-      "selectFileButton": "Seleccionar archivo",
-      "success": "Movimientos importados",
-      "error": "No se pudo importar el archivo",
-      "errorWithDetail": "No se pudo importar el archivo: {{detail}}",
-      "successCount": "Se importaron {{imported}} movimientos",
-      "successWithDuplicates": "Se importaron {{imported}} movimientos ({{duplicated}} ya estaban cargados y se saltearon)",
-      "nothingNew": "No hay movimientos nuevos: los {{duplicated}} del archivo ya estaban cargados"
     }
   },
   "budgets": {
@@ -1112,7 +1092,7 @@
     "tipLabel": "Tip:",
     "search": {
       "label": "Buscar en la ayuda",
-      "placeholder": "Buscá un tema: importar, roles…",
+      "placeholder": "Buscá un tema: exportar, roles…",
       "results_one": "{{count}} sección encontrada",
       "results_other": "{{count}} secciones encontradas",
       "empty": "No encontramos nada para \"{{query}}\". Probá con otra palabra o borrá la búsqueda para ver todos los temas.",
@@ -1121,7 +1101,6 @@
       "showLess": "Mostrar menos"
     },
     "link": {
-      "import": "Ver ayuda sobre importar el extracto (se abre en otra pestaña)",
       "invite": "Ver ayuda sobre invitar miembros (se abre en otra pestaña)",
       "goals": "Ver ayuda sobre metas de ahorro (se abre en otra pestaña)"
     },
@@ -1191,18 +1170,6 @@
           "Para varios a la vez, seleccioná filas y usá \"Categorizar\" o \"Eliminar\""
         ],
         "tip": "Al eliminar un movimiento tenés unos segundos para deshacerlo."
-      },
-      "import": {
-        "title": "Importar el extracto del banco",
-        "text1": "Si tu banco te da el resumen en PDF, podés cargar todos los movimientos de una vez en lugar de uno por uno. Por ahora solo se acepta Santander: el PDF de movimientos de la cuenta o el extracto de la tarjeta de crédito.",
-        "list1": [
-          "Andá a [Movimientos](/movements) y hacé click en \"Cargar movimiento\"",
-          "Elegí la pestaña \"Importar PDF\"",
-          "Tocá \"Seleccionar archivo\" y elegí el PDF (un archivo por vez)",
-          "Confirmá con \"Importar\"",
-          "Al terminar, un aviso te dice cuántos movimientos se importaron y cuántos ya estaban cargados"
-        ],
-        "tip": "Si el extracto se superpone con lo que ya cargaste, los movimientos repetidos se saltean. Si todos ya estaban, el aviso te dice que no hay movimientos nuevos."
       },
       "export": {
         "title": "Exportar movimientos",

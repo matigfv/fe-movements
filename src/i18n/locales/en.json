@@ -144,10 +144,6 @@
     "featuresLabel": "What you can do with Movements",
     "closing": "Come in and see how your month is going.",
     "features": {
-      "import": {
-        "title": "Import your bank PDF",
-        "text": "Upload your Santander Spain statement, account or card, and see which movements were already loaded."
-      },
       "shared": {
         "title": "Share with your group",
         "text": "Groups with roles (admin, family and guest) and real-time changes for everyone, at home or in your business."
@@ -309,7 +305,7 @@
       "value4Title": "Shared in real time",
       "value4Description": "Invite your partner, family, or roommates: everyone sees the same movements instantly.",
       "value5Title": "Multi-bank and multi-currency",
-      "value5Description": "Import PDF statements and stop copying everything by hand.",
+      "value5Description": "Log your spending in any bank and currency, and see it all together.",
       "ctaButton": "Get started",
       "footnote": "You can change all of this later, anytime."
     }
@@ -592,10 +588,7 @@
     "modal": {
       "movementButton": "Add movement",
       "addTitle": "Add Movement",
-      "confirmImport": "Import",
       "confirmAdd": "Add",
-      "tabManual": "Manual",
-      "tabImportPdf": "Import PDF",
       "editTooltip": "Edit the movement",
       "editTitle": "Edit Movement",
       "saveButton": "Save",
@@ -604,19 +597,6 @@
       "noCurrencyTitle": "You need a currency to continue",
       "noCurrencyDescription": "You haven't added any currency yet. Add one in Settings to be able to register movements.",
       "noBankCta": "Go to Settings"
-    },
-    "import": {
-      "introPrefix": "You can import your bank statement in",
-      "supportedBanks": "Santander only for now: the account movements PDF or the credit card statement.",
-      "fileLabel": "File",
-      "fileRequired": "Select a file",
-      "selectFileButton": "Select file",
-      "success": "Movements imported",
-      "error": "The file could not be imported",
-      "errorWithDetail": "The file could not be imported: {{detail}}",
-      "successCount": "{{imported}} movements imported",
-      "successWithDuplicates": "{{imported}} movements imported ({{duplicated}} were already loaded and were skipped)",
-      "nothingNew": "Nothing new: all {{duplicated}} movements in the file were already loaded"
     }
   },
   "budgets": {
@@ -1112,7 +1092,7 @@
     "tipLabel": "Tip:",
     "search": {
       "label": "Search the help",
-      "placeholder": "Search a topic: import, roles…",
+      "placeholder": "Search a topic: export, roles…",
       "results_one": "{{count}} section found",
       "results_other": "{{count}} sections found",
       "empty": "We found nothing for \"{{query}}\". Try another word or clear the search to see all topics.",
@@ -1121,7 +1101,6 @@
       "showLess": "Show less"
     },
     "link": {
-      "import": "See help on importing the statement (opens in another tab)",
       "invite": "See help on inviting members (opens in another tab)",
       "goals": "See help on savings goals (opens in another tab)"
     },
@@ -1191,18 +1170,6 @@
           "For several at once, select rows and use \"Categorize\" or \"Delete\""
         ],
         "tip": "When you delete a movement you have a few seconds to undo it."
-      },
-      "import": {
-        "title": "Import your bank statement",
-        "text1": "If your bank gives you the statement as a PDF, you can load all the movements at once instead of one by one. For now only Santander is accepted: the PDF of account movements or the credit card statement.",
-        "list1": [
-          "Go to [Movements](/movements) and click \"Add movement\"",
-          "Choose the \"Import PDF\" tab",
-          "Tap \"Select file\" and pick the PDF (one file at a time)",
-          "Confirm with \"Import\"",
-          "When it finishes, a notice tells you how many movements were imported and how many were already loaded"
-        ],
-        "tip": "If the statement overlaps with what you already loaded, repeated movements are skipped. If all of them were already there, the notice says there are no new movements."
       },
       "export": {
         "title": "Export movements",

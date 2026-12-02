@@ -11,7 +11,7 @@ import { useTheme } from "@/apis/theme/ThemeContext";
 const { Title, Paragraph, Text } = Typography;
 const { useBreakpoint } = Grid;
 
-const FEATURE_KEYS = ["import", "shared", "insights", "currency"] as const;
+const FEATURE_KEYS = ["shared", "insights", "currency"] as const;
 
 // From the app logo: the green of the wallet and the navy of its tile.
 const BRAND_GREEN = "#237804";
