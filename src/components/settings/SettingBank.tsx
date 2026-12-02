@@ -11,6 +11,7 @@ import {
   Form,
   Input,
   Popconfirm,
+  Radio,
   Space,
   theme,
   Tooltip,
@@ -28,6 +29,57 @@ import PendingDeleteIndicator from "@/components/PendingDeleteIndicator";
 import { DefaultPill, SettingSection } from "@/components/settings/SettingSection";
 
 const { Text } = Typography;
+
+const CREDIT_CYCLE_ONE_MONTH = 0;
+const CREDIT_CYCLE_CLOSING = 1;
+
+function CreditCycleCard() {
+  const { token } = theme.useToken();
+  const { t } = useTranslation();
+  const { data: setting } = useUserDefault("CREDIT_STATEMENT_MODE");
+  const setMode = useSetUserDefault();
+  const value = setting?.value ?? CREDIT_CYCLE_CLOSING;
+
+  return (
+    <Card
+      size="small"
+      style={{
+        borderRadius: token.borderRadiusLG,
+        background: token.colorFillAlter,
+        marginTop: token.marginMD,
+      }}
+    >
+      <Text strong>{t("settings.bank.creditCycle.title")}</Text>
+      <br />
+      <Text type="secondary">{t("settings.bank.creditCycle.description")}</Text>
+      <Radio.Group
+        value={value}
+        disabled={setMode.isPending}
+        onChange={(event) =>
+          setMode.mutate({ key: "CREDIT_STATEMENT_MODE", value: event.target.value })
+        }
+        style={{ display: "block", marginTop: token.marginSM }}
+      >
+        <Flex vertical gap={8}>
+          <Radio value={CREDIT_CYCLE_CLOSING}>
+            {t("settings.bank.creditCycle.closing")}
+            <br />
+            <Text type="secondary" style={{ fontSize: 12 }}>
+              {t("settings.bank.creditCycle.closingHint")}
+            </Text>
+          </Radio>
+          <Radio value={CREDIT_CYCLE_ONE_MONTH}>
+            {t("settings.bank.creditCycle.oneMonth")}
+            <br />
+            <Text type="secondary" style={{ fontSize: 12 }}>
+              {t("settings.bank.creditCycle.oneMonthHint")}
+            </Text>
+          </Radio>
+        </Flex>
+      </Radio.Group>
+    </Card>
+  );
+}
 
 interface AddBankForm {
   description: string;
@@ -233,6 +285,8 @@ export function SettingBank() {
           />
         ))}
       </Flex>
+
+      <CreditCycleCard />
 
       {formOpen && (
         <Card

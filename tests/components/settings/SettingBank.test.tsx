@@ -285,4 +285,41 @@ describe("SettingBank", () => {
       expect(starSantanderBtn).not.toBeDisabled(); // SANTANDER
     });
   });
+
+  describe("cierre de la tarjeta de crédito", () => {
+    it("muestra seleccionado el cierre del resumen cuando el usuario nunca lo configuró", async () => {
+      renderSettingBank();
+      const closing = await screen.findByRole("radio", { name: /Según el cierre del resumen/ });
+      expect(closing).toBeChecked();
+      expect(screen.getByRole("radio", { name: /Un mes después de la compra/ })).not.toBeChecked();
+    });
+
+    it("refleja la opción guardada cuando el usuario eligió un mes después", async () => {
+      server.use(
+        http.get("http://localhost:8080/settings/defaults/CREDIT_STATEMENT_MODE", () =>
+          HttpResponse.json({ key: "CREDIT_STATEMENT_MODE", value: 0 }),
+        ),
+      );
+      renderSettingBank();
+      await waitFor(() =>
+        expect(screen.getByRole("radio", { name: /Un mes después de la compra/ })).toBeChecked(),
+      );
+    });
+
+    it("guarda la opción elegida con el valor 0 para un mes después", async () => {
+      let saved: unknown = null;
+      server.use(
+        http.put("http://localhost:8080/settings/defaults/CREDIT_STATEMENT_MODE", async ({ request }) => {
+          saved = await request.json();
+          return HttpResponse.json({ key: "CREDIT_STATEMENT_MODE", value: 0 });
+        }),
+      );
+      const user = userEvent.setup();
+      renderSettingBank();
+
+      await user.click(await screen.findByRole("radio", { name: /Un mes después de la compra/ }));
+
+      await waitFor(() => expect(saved).toEqual({ value: 0 }));
+    });
+  });
 });

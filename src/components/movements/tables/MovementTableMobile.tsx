@@ -1,5 +1,6 @@
 import { Card, Checkbox, Col, Collapse, Empty, Row, Tag, Typography, theme } from "antd";
 import DownOutlined from "@ant-design/icons/DownOutlined";
+import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
 import type { MovementTableViewProps } from "@/components/movements/tables/types";
 import { TypeEnum, getTypeEnumLabel } from "@/enums/TypeEnum";
@@ -102,6 +103,13 @@ export default function MovementTableMobile({
                 <Col>
                   <Tag>{typeEnumLabel[record.type as TypeEnum] ?? record.type}</Tag>
                 </Col>
+                {record.statementClosing && (
+                  <Col>
+                    <Tag>
+                      {t("movements.statementClosing", { date: dayjs(record.statementClosing).format("DD/MM") })}
+                    </Tag>
+                  </Col>
+                )}
                 {record.cuotasTotales != null && record.cuotasTotales > 0 && (
                   <Col>
                     <Tag color="orange">

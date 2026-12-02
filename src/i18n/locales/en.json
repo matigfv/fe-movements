@@ -481,6 +481,7 @@
     "cancel": "Cancel",
     "moreActions": "More actions",
     "installmentsTag": "{{installments}} installments",
+    "statementClosing": "Closing {{date}}",
     "repeat": {
       "tooltip": "Repeat with today's date",
       "label": "Repeat",
@@ -904,6 +905,14 @@
     },
     "bank": {
       "title": "My Banks",
+      "creditCycle": {
+        "title": "Credit card closing",
+        "description": "Choose which month a credit card purchase counts in. It applies to all your credit movements.",
+        "closing": "By statement closing",
+        "closingHint": "Closing is the business day before the last business day of the month. Purchases up to that day are paid the following month; later ones, one month after.",
+        "oneMonth": "One month after the purchase",
+        "oneMonthHint": "Each purchase is paid one month after its date, ignoring the closing."
+      },
       "newBankLabel": "New Bank",
       "nameRequired": "Enter the bank name",
       "namePlaceholder": "Bank name...",

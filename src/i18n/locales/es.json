@@ -481,6 +481,7 @@
     "cancel": "Cancelar",
     "moreActions": "Más acciones",
     "installmentsTag": "{{installments}} cuotas",
+    "statementClosing": "Cierre {{date}}",
     "repeat": {
       "tooltip": "Repetir con fecha de hoy",
       "label": "Repetir",
@@ -904,6 +905,14 @@
     },
     "bank": {
       "title": "Mis Bancos",
+      "creditCycle": {
+        "title": "Cierre de la tarjeta de crédito",
+        "description": "Definí en qué mes cuenta una compra con tarjeta de crédito. Se aplica a todos tus movimientos de crédito.",
+        "closing": "Según el cierre del resumen",
+        "closingHint": "El cierre es el día hábil anterior al último día hábil del mes. Lo comprado hasta ese día se paga el mes siguiente; lo posterior, un mes más tarde.",
+        "oneMonth": "Un mes después de la compra",
+        "oneMonthHint": "Cada compra se paga un mes después de su fecha, sin tener en cuenta el cierre."
+      },
       "newBankLabel": "Nuevo Banco",
       "nameRequired": "Ingresá el nombre del banco",
       "namePlaceholder": "Nombre del banco...",

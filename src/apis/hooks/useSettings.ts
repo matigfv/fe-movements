@@ -43,6 +43,10 @@ export const useSetUserDefault = () => {
         queryKey: [USER_DEFAULTS_QUERY_KEY, key],
       });
 
+      if (key === "CREDIT_STATEMENT_MODE") {
+        queryClient.invalidateQueries();
+      }
+
       // Cuando cambia el workspace activo, invalidar todas las queries
       // que dependen del workspace (categorías, presupuestos, miembros, etc.)
       if (key === "DEFAULT_WORKSPACE") {

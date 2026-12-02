@@ -41,6 +41,7 @@ export interface Movement {
   cuotaActual: number | null;
   metadata: MovementMetadata;
   items: MovementItem[];
+  statementClosing?: string | null;
 }
 
 export const MAX_MOVEMENT_CATEGORIES = 2;
