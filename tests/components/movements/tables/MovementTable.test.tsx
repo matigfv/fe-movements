@@ -64,6 +64,8 @@ const defaultFilters: MovementFilters = {
   bank: [],
   categories: [],
   isLive: true,
+  dateFrom: null,
+  dateTo: null,
   currency: [],
 };
 

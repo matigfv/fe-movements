@@ -18,6 +18,8 @@ const baseFilters: MovementFilters = {
   bank: [],
   categories: [],
   isLive: true,
+  dateFrom: null,
+  dateTo: null,
   currency: [],
 };
 

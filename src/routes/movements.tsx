@@ -29,6 +29,8 @@ export type MovementFilters = {
   bank: string[];
   categories: string[];
   isLive: boolean;
+  dateFrom: string | null;
+  dateTo: string | null;
   currency: string[];
 };
 

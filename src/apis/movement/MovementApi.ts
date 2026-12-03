@@ -16,10 +16,13 @@ export const getExpenseApi = ({
   size?: number;
   filters?: MovementFilters;
 }) => {
+  const { dateFrom, dateTo, ...rest } = filters ?? ({} as Partial<MovementFilters>);
+  const historicRange = filters?.isLive === false ? { dateFrom, dateTO: dateTo } : {};
   const params: ParamsObject = {
     page,
     size,
-    ...(filters || {}),
+    ...rest,
+    ...historicRange,
   };
 
   Object.keys(params).forEach(

@@ -1,6 +1,7 @@
-import { App, Button, Card, Col, Collapse, Dropdown, Flex, Grid, Input, Row, Segmented, Select, Space, theme, Typography } from "antd";
+import { App, Button, Card, Col, Collapse, DatePicker, Dropdown, Flex, Grid, Input, Row, Segmented, Select, Space, theme, Typography } from "antd";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import dayjs from "dayjs";
 import type { MovementFilters } from "@/routes/movements";
 import { TypeEnum, getTypeEnumLabel } from "@/enums/TypeEnum";
 import { CurrencyEnum } from "@/enums/CurrencyEnum";
@@ -20,6 +21,8 @@ import { clearMovementFilters, countActiveFilters } from "@/utils/movementFilter
 
 const { Option } = Select;
 const { Text } = Typography;
+const { RangePicker } = DatePicker;
+const DATE_FORMAT = "YYYY-MM-DD";
 
 /** Espera tras la última letra antes de pedir los movimientos filtrados al backend. */
 export const DESCRIPTION_DEBOUNCE_MS = 300;
@@ -83,6 +86,16 @@ export default function MovementFilters({
       key: keyof MovementFilters,
       value: string | boolean | null | string[] | TypeEnum[],
     ) => setFilters((prev) => ({ ...prev, [key]: value })),
+    [],
+  );
+
+  const handleRangeChange = useCallback(
+    (range: [dayjs.Dayjs | null, dayjs.Dayjs | null] | null) =>
+      setFilters((prev) => ({
+        ...prev,
+        dateFrom: range?.[0]?.format(DATE_FORMAT) ?? null,
+        dateTo: range?.[1]?.format(DATE_FORMAT) ?? null,
+      })),
     [],
   );
 
@@ -306,6 +319,22 @@ export default function MovementFilters({
                       </Select>
                     </FilterField>
                   </Col>
+                  {!filters.isLive && (
+                    <Col xs={24} sm={12} md={8} lg={6}>
+                      <FilterField label={t("movements.dateRangeLabel")}>
+                        <RangePicker
+                          value={[
+                            filters.dateFrom ? dayjs(filters.dateFrom) : null,
+                            filters.dateTo ? dayjs(filters.dateTo) : null,
+                          ]}
+                          onChange={handleRangeChange}
+                          format={DATE_FORMAT}
+                          allowClear
+                          style={{ width: "100%" }}
+                        />
+                      </FilterField>
+                    </Col>
+                  )}
                 </Row>
               </Card>
             ),

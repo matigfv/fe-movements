@@ -198,6 +198,8 @@ describe("Movements route — filtros por workspace", () => {
       categories: [],
       currency: [],
       isLive: false,
+      dateFrom: null,
+      dateTo: null,
     });
   });
 });

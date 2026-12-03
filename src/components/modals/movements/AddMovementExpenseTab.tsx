@@ -95,7 +95,10 @@ const AddMovementExpenseTab = forwardRef<
   }, [movementToEdit, form]);
 
   const showBreakdown = userToggledBreakdown ?? (movementToEdit?.items.length ?? 0) > 0;
-  const { data: knownItemDescriptions = [] } = useItemDescriptions(showBreakdown);
+  const { data: knownItemDescriptions = [] } = useItemDescriptions(true);
+  const descriptionOptions = knownItemDescriptions.map((value) => ({ value }));
+  const matchesInput = (input: string, option?: { value: string }) =>
+    (option?.value ?? "").toLowerCase().includes(input.toLowerCase());
 
   useEffect(() => {
     if (movementToEdit) return;
@@ -387,11 +390,18 @@ const AddMovementExpenseTab = forwardRef<
               { required: true, message: t("movements.form.descriptionRequired") },
             ]}
           >
-            <Input
-              autoFocus
-              placeholder={t("movements.form.descriptionPlaceholder")}
-              prefix={<TagOutlined style={{ color: token.colorTextTertiary }} />}
-            />
+            {/* Sin opción activa por defecto: Enter no debe pisar lo que el usuario escribió. */}
+            <AutoComplete
+              options={descriptionOptions}
+              filterOption={matchesInput}
+              defaultActiveFirstOption={false}
+            >
+              <Input
+                autoFocus
+                placeholder={t("movements.form.descriptionPlaceholder")}
+                prefix={<TagOutlined style={{ color: token.colorTextTertiary }} />}
+              />
+            </AutoComplete>
           </Form.Item>
         </Col>
         <Col xs={24} sm={12}>
@@ -489,10 +499,8 @@ const AddMovementExpenseTab = forwardRef<
                       ]}
                     >
                       <AutoComplete
-                        options={knownItemDescriptions.map((value) => ({ value }))}
-                        filterOption={(input, option) =>
-                          (option?.value ?? "").toLowerCase().includes(input.toLowerCase())
-                        }
+                        options={descriptionOptions}
+                        filterOption={matchesInput}
                         placeholder={t("movements.form.items.descriptionPlaceholder")}
                       />
                     </Form.Item>

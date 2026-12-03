@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
+import es from "@/i18n/locales/es.json";
 import { createRef, type ReactNode } from "react";
 import type { Workspace } from "@/models/UserWorkspace";
 import type { Category } from "@/models/Category";
@@ -77,6 +78,9 @@ const mockMovementToEdit: Movement = {
 // ── MSW server ─────────────────────────────────────────────────────────────
 
 const server = setupServer(
+  http.get("http://localhost:8080/movement/items/descriptions", () =>
+    HttpResponse.json(["Leche entera", "Pan lactal"]),
+  ),
   http.get("http://localhost:8080/workspace", () =>
     HttpResponse.json(mockMemberships),
   ),
@@ -251,11 +255,11 @@ describe("AddMovementExpenseTab", () => {
       const user = userEvent.setup();
       renderTab();
       await waitFor(() =>
-        expect(screen.getAllByRole("combobox")).toHaveLength(4),
+        expect(screen.getAllByRole("combobox")).toHaveLength(5),
       );
       const comboboxes = screen.getAllByRole("combobox");
-      // Orden de los Select en el form: Moneda, Banco, Tipo, Categoría
-      const categoryCombobox = comboboxes[3];
+      // Orden de los combobox en el form: Moneda, Banco, Tipo, Descripción, Categoría
+      const categoryCombobox = comboboxes[4];
       await user.click(categoryCombobox.parentElement!);
       return categoryCombobox;
     };
@@ -452,5 +456,18 @@ describe("AddMovementExpenseTab", () => {
       await waitFor(() => expect(onSuccess).toHaveBeenCalled(), { timeout: 5000 });
       expect(invalidate).toHaveBeenCalledWith({ queryKey: ["movement-history"] });
     });
+  });
+
+  it("sugiere el listado existente en Descripción sin necesidad de abrir el desglose", async () => {
+    const { wrapper } = makeWrapper();
+    render(<AddMovementExpenseTab />, { wrapper });
+
+    const input = await screen.findByPlaceholderText(es.movements.form.descriptionPlaceholder);
+    await userEvent.type(input, "lec");
+
+    const option = { selector: ".ant-select-item-option-content" };
+    expect(await screen.findByText("Leche entera", option)).toBeInTheDocument();
+    expect(screen.queryByText("Pan lactal", option)).not.toBeInTheDocument();
+    expect(input).toHaveValue("lec");
   });
 });

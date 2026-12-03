@@ -37,6 +37,8 @@ const defaultFilters: MovementFiltersValue = {
   bank: [],
   categories: [],
   isLive: true,
+  dateFrom: null,
+  dateTo: null,
   currency: [],
 };
 
@@ -151,6 +153,33 @@ describe("MovementFilters", () => {
       const lastCall = onFiltersChange.mock.calls.at(-1)?.[0] as MovementFiltersValue;
       expect(lastCall.isLive).toBe(false);
     });
+  });
+
+  it("shows the date range only in Históricos and emits it as YYYY-MM-DD", async () => {
+    const onFiltersChange = vi.fn();
+    const { rerender } = render(
+      <MovementFilters
+        initialFilters={defaultFilters}
+        onFiltersChange={onFiltersChange}
+        AddEditMovementModal={MockAddModal}
+      />,
+      { wrapper: makeWrapper() },
+    );
+    await userEvent.click(screen.getByText("Filtros"));
+    expect(screen.queryByText("Fechas")).not.toBeInTheDocument();
+
+    rerender(
+      <MovementFilters
+        initialFilters={{ ...defaultFilters, isLive: false, dateFrom: "2026-01-01", dateTo: "2026-01-31" }}
+        onFiltersChange={onFiltersChange}
+        AddEditMovementModal={MockAddModal}
+      />,
+    );
+
+    expect(await screen.findByText("Fechas")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("2026-01-01")).toBeInTheDocument();
+    expect(screen.getByDisplayValue("2026-01-31")).toBeInTheDocument();
+    expect(screen.getByText("Filtros · 1")).toBeInTheDocument();
   });
 
   it("passes block=false to AddEditMovementModal on desktop (default breakpoint)", () => {

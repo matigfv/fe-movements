@@ -444,6 +444,7 @@
       "cta": "Cargar mi primer movimiento"
     },
     "descriptionLabel": "Descripción",
+    "dateRangeLabel": "Fechas",
     "searchPlaceholder": "Buscar...",
     "typeLabel": "Tipo",
     "all": "Todos",

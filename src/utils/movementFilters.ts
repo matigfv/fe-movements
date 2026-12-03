@@ -13,6 +13,8 @@ export const DEFAULT_MOVEMENT_FILTERS: MovementFilters = {
   categories: [],
   isLive: true,
   currency: [],
+  dateFrom: null,
+  dateTo: null,
 };
 
 export const movementFiltersStorageKey = (workspaceId: number | string) =>
@@ -25,7 +27,8 @@ export function countActiveFilters(filters: MovementFilters): number {
     (filters.type.length > 0 ? 1 : 0) +
     (filters.bank.length > 0 ? 1 : 0) +
     (filters.categories.length > 0 ? 1 : 0) +
-    (filters.currency.length > 0 ? 1 : 0)
+    (filters.currency.length > 0 ? 1 : 0) +
+    (filters.dateFrom || filters.dateTo ? 1 : 0)
   );
 }
 

@@ -2,8 +2,9 @@ import { describe, it, expect, beforeAll, afterEach, afterAll } from "vitest";
 import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import dayjs from "dayjs";
-import { uploadExpense, updateExpense } from "@/apis/movement/MovementApi";
+import { getExpenseApi, uploadExpense, updateExpense } from "@/apis/movement/MovementApi";
 import type { CreateMovementForm } from "@/models/Movement";
+import { DEFAULT_MOVEMENT_FILTERS } from "@/utils/movementFilters";
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -27,11 +28,16 @@ function makeForm(date: Date): CreateMovementForm {
 
 let capturedCreateBody: Record<string, unknown> = {};
 let capturedUpdateBody: Record<string, unknown> = {};
+let capturedSearch = new URLSearchParams();
 
 const server = setupServer(
   http.post("http://localhost:8080/movement", async ({ request }) => {
     capturedCreateBody = (await request.json()) as Record<string, unknown>;
     return HttpResponse.json({ id: 1 }, { status: 201 });
+  }),
+  http.get("http://localhost:8080/movement", ({ request }) => {
+    capturedSearch = new URL(request.url).searchParams;
+    return HttpResponse.json({ content: [], totalElements: 0 });
   }),
   http.patch("http://localhost:8080/movement/:id", async ({ request }) => {
     capturedUpdateBody = (await request.json()) as Record<string, unknown>;
@@ -149,5 +155,32 @@ describe("ExpenseApi — serialización de categorías", () => {
     await uploadExpense(form);
 
     expect(capturedCreateBody.categories).toBeUndefined();
+  });
+});
+
+describe("getExpenseApi — rango de fechas", () => {
+  const range = { dateFrom: "2026-01-01", dateTo: "2026-01-31" };
+
+  it("envía dateFrom y dateTO cuando el modo es histórico", async () => {
+    await getExpenseApi({ filters: { ...DEFAULT_MOVEMENT_FILTERS, isLive: false, ...range } });
+
+    expect(capturedSearch.get("isLive")).toBe("false");
+    expect(capturedSearch.get("dateFrom")).toBe("2026-01-01");
+    expect(capturedSearch.get("dateTO")).toBe("2026-01-31");
+    expect(capturedSearch.has("dateTo")).toBe(false);
+  });
+
+  it("no envía fechas en modo actual aunque estén cargadas", async () => {
+    await getExpenseApi({ filters: { ...DEFAULT_MOVEMENT_FILTERS, isLive: true, ...range } });
+
+    expect(capturedSearch.has("dateFrom")).toBe(false);
+    expect(capturedSearch.has("dateTO")).toBe(false);
+  });
+
+  it("omite la cota que no se eligió", async () => {
+    await getExpenseApi({ filters: { ...DEFAULT_MOVEMENT_FILTERS, isLive: false, dateFrom: "2026-01-01" } });
+
+    expect(capturedSearch.get("dateFrom")).toBe("2026-01-01");
+    expect(capturedSearch.has("dateTO")).toBe(false);
   });
 });

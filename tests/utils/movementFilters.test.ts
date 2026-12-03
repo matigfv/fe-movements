@@ -19,8 +19,17 @@ describe("movementFilters", () => {
         categories: [],
         currency: ["ARS"],
         isLive: true,
+        dateFrom: null,
+        dateTo: null,
       }),
     ).toBe(4);
+  });
+
+  it("counts the date range as one group, whether one or both bounds are set", () => {
+    expect(countActiveFilters({ ...DEFAULT_MOVEMENT_FILTERS, dateFrom: "2026-01-01" })).toBe(1);
+    expect(
+      countActiveFilters({ ...DEFAULT_MOVEMENT_FILTERS, dateFrom: "2026-01-01", dateTo: "2026-01-31" }),
+    ).toBe(1);
   });
 
   it("clears every group but keeps the Actuales/Históricos tab", () => {
@@ -31,6 +40,8 @@ describe("movementFilters", () => {
       categories: ["Super"],
       currency: ["ARS"],
       isLive: false,
+      dateFrom: "2026-01-01",
+      dateTo: "2026-01-31",
     });
     expect(cleared).toEqual({ ...DEFAULT_MOVEMENT_FILTERS, isLive: false });
   });

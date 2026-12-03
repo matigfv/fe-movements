@@ -41,6 +41,8 @@ const noFilters: MovementFilters = {
   bank: [],
   categories: [],
   isLive: true,
+  dateFrom: null,
+  dateTo: null,
   currency: [],
 };
 

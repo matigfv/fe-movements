@@ -444,6 +444,7 @@
       "cta": "Log my first movement"
     },
     "descriptionLabel": "Description",
+    "dateRangeLabel": "Dates",
     "searchPlaceholder": "Search...",
     "typeLabel": "Type",
     "all": "All",
