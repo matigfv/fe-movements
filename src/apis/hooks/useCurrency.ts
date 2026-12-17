@@ -29,12 +29,11 @@ export const useDeleteCurrency = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: number) => deleteCurrency(id),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: CURRENCY_QUERY_KEY });
-      void queryClient.invalidateQueries({
-        queryKey: ["user-defaults", "DEFAULT_CURRENCY"],
-      });
-    },
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: CURRENCY_QUERY_KEY }),
+        queryClient.invalidateQueries({ queryKey: ["user-defaults", "DEFAULT_CURRENCY"] }),
+      ]),
     onError: (err) => console.error("Error eliminando moneda:", err),
   });
 };

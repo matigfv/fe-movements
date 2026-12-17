@@ -55,11 +55,7 @@ export const useDeleteCategory = () => {
   return useMutation({
     mutationFn: ({ categoryId }: DeleteCategoryParams) =>
       deleteCategoryApi(categoryId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({
-        queryKey: [CATEGORIES_QUERY_KEY],
-      });
-    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: [CATEGORIES_QUERY_KEY] }),
   });
 };
 

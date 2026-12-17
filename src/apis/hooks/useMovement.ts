@@ -22,8 +22,6 @@ export const useDeleteMovement = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: deleteExpenseApi,
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: [MOVEMENT_QUERY_KEY] });
-    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: [MOVEMENT_QUERY_KEY] }),
   });
 };

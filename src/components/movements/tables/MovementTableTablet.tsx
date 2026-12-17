@@ -11,6 +11,7 @@ import { movementRowClassName } from "@/utils/movementRowClassName";
 import MovementActionButtons from "@/components/movements/tables/MovementActionButtons";
 import MovementItemsBreakdown from "@/components/movements/tables/MovementItemsBreakdown";
 import PendingDeleteIndicator from "@/components/PendingDeleteIndicator";
+import FoldRow from "@/components/FoldRow";
 
 const { Text } = Typography;
 
@@ -78,103 +79,104 @@ export default function MovementTableTablet({
             const hasItems = record.items.length > 0;
             const isExpanded = hasItems && expandedIds.has(record.id);
             return (
-              <Card
-                key={record.id}
-                hoverable
-                className={movementRowClassName(record, animateEntrance)}
-                onClick={() => hasItems && onToggleExpand(record.id)}
-                style={{
-                  position: "relative",
-                  cursor: hasItems ? "pointer" : "default",
-                  ...getCardStyle(record),
-                }}
-                styles={{ body: { padding: COL_PADDING } }}
-              >
-                {record.isPendingRemoval && <PendingDeleteIndicator />}
-                <Row justify="center" align="middle" role="row">
-                  <Col span={1} role="cell" onClick={(e) => e.stopPropagation()}>
-                    <Checkbox
-                      checked={selectedIds.has(record.id)}
-                      onChange={() => onToggleSelect(record.id)}
-                      aria-label={t("movements.bulk.selectRowAriaLabel")}
-                    />
-                  </Col>
-                  <Col span={3} role="cell">{record.formattedDate}</Col>
-                  <Col span={2} role="cell">
-                    <CategoryCircleTable categories={record.categories} />
-                  </Col>
-                  <Col span={3} role="cell" style={TEXT_CELL}>
-                    <div style={ELLIPSIS}>{capitalizeFirst(record.bank)}</div>
-                    <Text type="secondary" style={{ display: "block", fontSize: 12, ...ELLIPSIS }}>
-                      {typeEnumLabel[record.type as TypeEnum] ?? record.type}
-                      {record.statementClosing &&
-                        ` · ${t("movements.statementClosing", { date: dayjs(record.statementClosing).format("DD/MM") })}`}
-                    </Text>
-                  </Col>
-                  <Col span={8} role="cell" style={{ ...TEXT_CELL, ...ELLIPSIS }}>
-                    {record.description}
-                    <Text type="secondary" style={{ display: "block", fontSize: 12 }}>
-                      {capitalizeFirst(record.metadata.owner.givenName ?? "")}
-                    </Text>
-                  </Col>
-                  <Col span={3} role="cell" style={{ textAlign: "right" }}>
-                    {record.typeIndicator}
-                    <Text style={record.amountStyle}>
-                      {`${record.amountSign}$${Math.abs(record.amount).toFixed(2)}`}
-                      <Text type="secondary" style={{ marginLeft: 4, fontSize: 11 }}>
-                        {record.currency?.symbol ?? ""}
+              <FoldRow key={record.id} folded={record.isPendingRemoval}>
+                <Card
+                  hoverable
+                  className={movementRowClassName(record, animateEntrance)}
+                  onClick={() => hasItems && onToggleExpand(record.id)}
+                  style={{
+                    position: "relative",
+                    cursor: hasItems ? "pointer" : "default",
+                    ...getCardStyle(record),
+                  }}
+                  styles={{ body: { padding: COL_PADDING } }}
+                >
+                  {record.isPendingRemoval && <PendingDeleteIndicator />}
+                  <Row justify="center" align="middle" role="row">
+                    <Col span={1} role="cell" onClick={(e) => e.stopPropagation()}>
+                      <Checkbox
+                        checked={selectedIds.has(record.id)}
+                        onChange={() => onToggleSelect(record.id)}
+                        aria-label={t("movements.bulk.selectRowAriaLabel")}
+                      />
+                    </Col>
+                    <Col span={3} role="cell">{record.formattedDate}</Col>
+                    <Col span={2} role="cell">
+                      <CategoryCircleTable categories={record.categories} />
+                    </Col>
+                    <Col span={3} role="cell" style={TEXT_CELL}>
+                      <div style={ELLIPSIS}>{capitalizeFirst(record.bank)}</div>
+                      <Text type="secondary" style={{ display: "block", fontSize: 12, ...ELLIPSIS }}>
+                        {typeEnumLabel[record.type as TypeEnum] ?? record.type}
+                        {record.statementClosing &&
+                          ` · ${t("movements.statementClosing", { date: dayjs(record.statementClosing).format("DD/MM") })}`}
                       </Text>
-                    </Text>
-                    {record.cuotasTotales != null && record.cuotasTotales > 0 && (
-                      <Tag color="orange" style={{ marginLeft: 4, fontSize: 10, padding: "0 4px" }}>
-                        {record.installments}
-                      </Tag>
-                    )}
-                  </Col>
-                  <Col span={4} role="cell" style={{ textAlign: "right" }} onClick={(e) => e.stopPropagation()}>
-                    <Flex align="center" justify="flex-end" wrap="nowrap" gap={4}>
-                      <span style={{ width: 24, textAlign: "center", flexShrink: 0 }}>
-                        {hasItems && (
-                          <DownOutlined
-                            onClick={() => onToggleExpand(record.id)}
-                            rotate={isExpanded ? 180 : 0}
-                            style={{
-                              fontSize: 12,
-                              color: token.colorTextSecondary,
-                              cursor: "pointer",
-                              transition: "transform 0.2s",
-                            }}
-                          />
-                        )}
-                      </span>
-                      <MovementActionButtons record={record} onDelete={onDelete} />
-                    </Flex>
-                  </Col>
-                </Row>
+                    </Col>
+                    <Col span={8} role="cell" style={{ ...TEXT_CELL, ...ELLIPSIS }}>
+                      {record.description}
+                      <Text type="secondary" style={{ display: "block", fontSize: 12 }}>
+                        {capitalizeFirst(record.metadata.owner.givenName ?? "")}
+                      </Text>
+                    </Col>
+                    <Col span={3} role="cell" style={{ textAlign: "right" }}>
+                      {record.typeIndicator}
+                      <Text style={record.amountStyle}>
+                        {`${record.amountSign}$${Math.abs(record.amount).toFixed(2)}`}
+                        <Text type="secondary" style={{ marginLeft: 4, fontSize: 11 }}>
+                          {record.currency?.symbol ?? ""}
+                        </Text>
+                      </Text>
+                      {record.cuotasTotales != null && record.cuotasTotales > 0 && (
+                        <Tag color="orange" style={{ marginLeft: 4, fontSize: 10, padding: "0 4px" }}>
+                          {record.installments}
+                        </Tag>
+                      )}
+                    </Col>
+                    <Col span={4} role="cell" style={{ textAlign: "right" }} onClick={(e) => e.stopPropagation()}>
+                      <Flex align="center" justify="flex-end" wrap="nowrap" gap={4}>
+                        <span style={{ width: 24, textAlign: "center", flexShrink: 0 }}>
+                          {hasItems && (
+                            <DownOutlined
+                              onClick={() => onToggleExpand(record.id)}
+                              rotate={isExpanded ? 180 : 0}
+                              style={{
+                                fontSize: 12,
+                                color: token.colorTextSecondary,
+                                cursor: "pointer",
+                                transition: "transform 0.2s",
+                              }}
+                            />
+                          )}
+                        </span>
+                        <MovementActionButtons record={record} onDelete={onDelete} />
+                      </Flex>
+                    </Col>
+                  </Row>
 
-                {hasItems && (
-                  <div onClick={(e) => e.stopPropagation()}>
-                    <Collapse
-                      ghost
-                      bordered={false}
-                      activeKey={isExpanded ? ["items"] : []}
-                      items={[
-                        {
-                          key: "items",
-                          collapsible: "disabled",
-                          showArrow: false,
-                          styles: {
-                            header: { display: "none", padding: 0 },
-                            body: { padding: 0 },
+                  {hasItems && (
+                    <div onClick={(e) => e.stopPropagation()}>
+                      <Collapse
+                        ghost
+                        bordered={false}
+                        activeKey={isExpanded ? ["items"] : []}
+                        items={[
+                          {
+                            key: "items",
+                            collapsible: "disabled",
+                            showArrow: false,
+                            styles: {
+                              header: { display: "none", padding: 0 },
+                              body: { padding: 0 },
+                            },
+                            label: null,
+                            children: <MovementItemsBreakdown items={record.items} />,
                           },
-                          label: null,
-                          children: <MovementItemsBreakdown items={record.items} />,
-                        },
-                      ]}
-                    />
-                  </div>
-                )}
-              </Card>
+                        ]}
+                      />
+                    </div>
+                  )}
+                </Card>
+              </FoldRow>
             );
           })
         )}

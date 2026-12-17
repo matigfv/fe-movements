@@ -24,12 +24,11 @@ export const useDeleteBank = () => {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (id: number) => deleteBank(id),
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: BANKS_QUERY_KEY });
-      void queryClient.invalidateQueries({
-        queryKey: ["user-defaults", "DEFAULT_BANK"],
-      });
-    },
+    onSuccess: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: BANKS_QUERY_KEY }),
+        queryClient.invalidateQueries({ queryKey: ["user-defaults", "DEFAULT_BANK"] }),
+      ]),
     onError: (err) => console.error("Error eliminando banco:", err),
   });
 };

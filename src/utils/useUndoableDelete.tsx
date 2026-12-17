@@ -32,7 +32,7 @@ interface UseUndoableDeleteResult<T> {
   isPending: (item: T) => boolean;
 }
 
-const DEFAULT_DELAY_MS = 3000;
+const DEFAULT_DELAY_MS = 2000;
 
 /**
  * Hook reutilizable para borrados "deshacibles": en lugar de disparar el DELETE inmediatamente,
@@ -86,19 +86,16 @@ export function useUndoableDelete<T>({
 
       const timer = setTimeout(() => {
         timersRef.current.delete(id);
-        setPendingIds((prev) => {
-          if (!prev.has(id)) return prev;
-          const next = new Set(prev);
-          next.delete(id);
-          return next;
-        });
         notification.destroy(notificationKey);
-        void Promise.resolve(onDelete(item)).catch(() => {
-          notification.error({
-            message: t("common.undo.deleteFailed"),
-            placement: "bottomRight",
-          });
-        });
+        // Still pending until the request settles, so the row doesn't flash back.
+        void Promise.resolve(onDelete(item))
+          .catch(() => {
+            notification.error({
+              message: t("common.undo.deleteFailed"),
+              placement: "bottomRight",
+            });
+          })
+          .finally(() => clearPending(id));
       }, delayMs);
       timersRef.current.set(id, timer);
 
@@ -138,13 +135,9 @@ export function useUndoableDelete<T>({
 
       const timer = setTimeout(() => {
         ids.forEach((id) => timersRef.current.delete(id));
-        setPendingIds((prev) => {
-          const next = new Set(prev);
-          ids.forEach((id) => next.delete(id));
-          return next;
-        });
         notification.destroy(notificationKey);
         void Promise.allSettled(items.map((item) => onDelete(item))).then((results) => {
+          ids.forEach((id) => clearPending(id));
           if (onBulkSettled) {
             onBulkSettled(items, results);
             return;

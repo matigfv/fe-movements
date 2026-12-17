@@ -30,6 +30,7 @@ import { getIconComponent } from "@/utils/getIconComponent";
 import { useUndoableDelete } from "@/utils/useUndoableDelete";
 import PendingDeleteIndicator from "@/components/PendingDeleteIndicator";
 import { SettingSection } from "@/components/settings/SettingSection";
+import FoldRow from "@/components/FoldRow";
 
 const { Text } = Typography;
 
@@ -210,15 +211,16 @@ export function SettingCategory() {
       >
         <Flex vertical gap={10}>
           {categories.map((category: Category) => (
-            <CategoryCard
-              key={category.id}
-              category={category}
-              onDelete={(categoryId) => requestDeleteCategory(categoryId)}
-              onEdit={handleEdit}
-              isDeleting={deleteCategoryMutation.isPending}
-              isPendingRemoval={isPendingCategoryRemoval(category.id)}
-              categoriasQuitar={labels.categoriasQuitar}
-            />
+            <FoldRow key={category.id} folded={isPendingCategoryRemoval(category.id)} gap={10}>
+              <CategoryCard
+                category={category}
+                onDelete={(categoryId) => requestDeleteCategory(categoryId)}
+                onEdit={handleEdit}
+                isDeleting={deleteCategoryMutation.isPending}
+                isPendingRemoval={isPendingCategoryRemoval(category.id)}
+                categoriasQuitar={labels.categoriasQuitar}
+              />
+            </FoldRow>
           ))}
         </Flex>
 

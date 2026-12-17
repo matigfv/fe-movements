@@ -178,3 +178,38 @@ body {
   animation: none;
   mix-blend-mode: normal;
 }
+
+/* FoldRow: a row being deleted folds away and the list closes the gap. */
+.fold-row {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition:
+    grid-template-rows 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+    margin-bottom 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 0.25s ease-out;
+}
+
+/* Clip only while folding/unfolding, so hover shadows are not cut at rest. */
+.fold-row > div {
+  min-height: 0;
+  overflow: visible;
+  transition: overflow 0s 0.25s;
+  transition-behavior: allow-discrete;
+}
+
+.fold-row-closed {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.fold-row-closed > div {
+  overflow: hidden;
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold-row,
+  .fold-row > div {
+    transition: none;
+  }
+}

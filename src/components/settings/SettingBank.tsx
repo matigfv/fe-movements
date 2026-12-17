@@ -27,6 +27,7 @@ import { getEntityLabels } from "@/utils/entityLabels";
 import { useUndoableDelete } from "@/utils/useUndoableDelete";
 import PendingDeleteIndicator from "@/components/PendingDeleteIndicator";
 import { DefaultPill, SettingSection } from "@/components/settings/SettingSection";
+import FoldRow from "@/components/FoldRow";
 
 const { Text } = Typography;
 
@@ -270,19 +271,20 @@ export function SettingBank() {
 
       <Flex vertical gap={10}>
         {banks.map((bank: BankRecord) => (
-          <BankCard
-            key={bank.id}
-            bank={bank}
-            defaultBankId={defaultBank?.value}
-            onSetDefault={(id) =>
-              setDefaultMutation.mutate({ key: "DEFAULT_BANK", value: id })
-            }
-            isSettingDefault={setDefaultMutation.isPending}
-            onDelete={(id) => requestDeleteBank(id)}
-            isDeleting={deleteBankMutation.isPending}
-            isPendingRemoval={isPendingBankRemoval(bank.id)}
-            bancosQuitar={labels.bancosQuitar}
-          />
+          <FoldRow key={bank.id} folded={isPendingBankRemoval(bank.id)} gap={10}>
+            <BankCard
+              bank={bank}
+              defaultBankId={defaultBank?.value}
+              onSetDefault={(id) =>
+                setDefaultMutation.mutate({ key: "DEFAULT_BANK", value: id })
+              }
+              isSettingDefault={setDefaultMutation.isPending}
+              onDelete={(id) => requestDeleteBank(id)}
+              isDeleting={deleteBankMutation.isPending}
+              isPendingRemoval={isPendingBankRemoval(bank.id)}
+              bancosQuitar={labels.bancosQuitar}
+            />
+          </FoldRow>
         ))}
       </Flex>
 

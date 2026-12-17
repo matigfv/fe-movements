@@ -32,6 +32,7 @@ import { getEntityLabels } from "@/utils/entityLabels";
 import { useUndoableDelete } from "@/utils/useUndoableDelete";
 import PendingDeleteIndicator from "@/components/PendingDeleteIndicator";
 import { DefaultPill, SettingSection } from "@/components/settings/SettingSection";
+import FoldRow from "@/components/FoldRow";
 
 const { Text } = Typography;
 
@@ -235,19 +236,20 @@ export function SettingCurrency() {
 
       <Flex vertical gap={10}>
         {currencies.map((currency: Currency) => (
-          <CurrencyCard
-            key={currency.id}
-            currency={currency}
-            defaultCurrencyId={defaultCurrency?.value}
-            onSetDefault={(id) =>
-              setDefaultMutation.mutate({ key: "DEFAULT_CURRENCY", value: id })
-            }
-            isSettingDefault={setDefaultMutation.isPending}
-            onDelete={(id) => requestDeleteCurrency(id)}
-            isDeleting={deleteCurrencyMutation.isPending}
-            isPendingRemoval={isPendingCurrencyRemoval(currency.id)}
-            monedasQuitar={labels.monedasQuitar}
-          />
+          <FoldRow key={currency.id} folded={isPendingCurrencyRemoval(currency.id)} gap={10}>
+            <CurrencyCard
+              currency={currency}
+              defaultCurrencyId={defaultCurrency?.value}
+              onSetDefault={(id) =>
+                setDefaultMutation.mutate({ key: "DEFAULT_CURRENCY", value: id })
+              }
+              isSettingDefault={setDefaultMutation.isPending}
+              onDelete={(id) => requestDeleteCurrency(id)}
+              isDeleting={deleteCurrencyMutation.isPending}
+              isPendingRemoval={isPendingCurrencyRemoval(currency.id)}
+              monedasQuitar={labels.monedasQuitar}
+            />
+          </FoldRow>
         ))}
       </Flex>
 

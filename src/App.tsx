@@ -4,6 +4,7 @@ import "./App.css";
 import { createRouter, RouterProvider } from "@tanstack/react-router";
 import { routeTree } from "@/routeTree.gen";
 import { ConfigProvider, theme, App as AntdApp } from "antd";
+import { configureToasts } from "@/utils/configureToasts";
 import { WebSocketProvider } from "@/apis/websocket/WebSocketProvider";
 import type { RootRouteContext } from "@/routes/__root";
 import { useContext, useEffect, useLayoutEffect, useMemo, useRef } from "react";
@@ -14,6 +15,8 @@ import { ThemeProvider } from "@/apis/theme/ThemeProvider";
 import { useTheme } from "@/apis/theme/ThemeContext";
 import { useCurrentUser } from "@/apis/hooks/useCurrentUser";
 import { WorkspaceProvider } from "@/apis/workspace/WorkspaceProvider";
+
+configureToasts();
 
 declare module "@tanstack/react-router" {
   interface Register {
