@@ -138,9 +138,15 @@ interface ProfileMenuItemProps {
 function ProfileMenuItem({ icon, label, onClick, danger }: ProfileMenuItemProps) {
   const { token } = theme.useToken();
   return (
-    <div
+    <button
+      type="button"
       onClick={onClick}
       style={{
+        width: "100%",
+        border: "none",
+        background: "transparent",
+        font: "inherit",
+        textAlign: "left",
         display: "flex",
         alignItems: "center",
         gap: 10,
@@ -158,16 +164,20 @@ function ProfileMenuItem({ icon, label, onClick, danger }: ProfileMenuItemProps)
     >
       <span style={{ fontSize: 15, display: "flex" }}>{icon}</span>
       <Text style={{ fontSize: 13, color: "inherit" }}>{label}</Text>
-    </div>
+    </button>
   );
 }
 
 function ProfileTile({ icon, label, onClick }: Omit<ProfileMenuItemProps, "danger">) {
   const { token } = theme.useToken();
   return (
-    <div
+    <button
+      type="button"
       onClick={onClick}
       style={{
+        border: "none",
+        background: "transparent",
+        font: "inherit",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
@@ -189,7 +199,7 @@ function ProfileTile({ icon, label, onClick }: Omit<ProfileMenuItemProps, "dange
     >
       <span style={{ fontSize: 20, display: "flex" }}>{icon}</span>
       <Text style={{ fontSize: 11 }}>{label}</Text>
-    </div>
+    </button>
   );
 }
 
@@ -272,7 +282,6 @@ function NavSlider({ items, activeKey, onSelect, token, onRefRegister }: NavSlid
               transition: `color 0.25s cubic-bezier(0.25, 1, 0.5, 1),
                            font-weight 0.25s cubic-bezier(0.25, 1, 0.5, 1)`,
               whiteSpace: "nowrap",
-              outline: "none",
             }}
             onMouseEnter={(e) => {
               if (!isActive) (e.currentTarget as HTMLButtonElement).style.color = token.colorText;
@@ -503,17 +512,20 @@ export default function NavHeader() {
       onOpenChange={setProfileOpen}
       styles={{ root: { marginTop: 8 }, content: { padding: 0 } }}
     >
-      <span
-        ref={(el) => handleRefRegister("profile", el as unknown as HTMLButtonElement)}
-        style={{ display: "inline-flex" }}
+      <button
+        type="button"
+        ref={(el) => handleRefRegister("profile", el as HTMLButtonElement)}
+        style={{ display: "inline-flex", padding: 0, border: "none", background: "transparent", borderRadius: "50%" }}
         aria-label={t("nav.profile")}
+        aria-haspopup="true"
+        aria-expanded={profileOpen}
       >
         <Avatar
           size={36}
           icon={<UserOutlined />}
           style={{ backgroundColor: token.colorPrimary, flexShrink: 0, cursor: "pointer" }}
         />
-      </span>
+      </button>
     </Popover>
   );
 

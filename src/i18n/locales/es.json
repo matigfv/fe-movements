@@ -1,5 +1,16 @@
 {
+  "legal": {
+    "privacy": "Política de privacidad",
+    "terms": "Condiciones de uso",
+    "accept": "Acepto las",
+    "and": "y la",
+    "cookieTitle": "Cookies",
+    "cookieText": "Usamos solo cookies y almacenamiento necesarios para que la aplicación funcione.",
+    "cookieAccept": "Entendido"
+  },
   "common": {
+    "skipToContent": "Saltar al contenido",
+    "thirdPartyLicenses": "Licencias de terceros",
     "loading": "Cargando...",
     "undo": {
       "itemDeleted": "Elemento eliminado",

@@ -4,6 +4,7 @@ import { Content, Footer } from "antd/es/layout/layout";
 import NavHeader from "@/components/NavHeader";
 import type { QueryClient } from "@tanstack/react-query";
 import { memo } from "react";
+import { useTranslation } from "react-i18next";
 import { QueryLoadingBoundary } from "@/components/QueryLoadingBoundary";
 import NotFound from "@/components/NotFound";
 import type { AuthContextState } from "@/apis/auth/AuthContext";
@@ -44,6 +45,7 @@ const ContentWrapper: React.FC = () => {
 
 function RootComponent() {
   const { auth } = Route.useRouteContext();
+  const { t } = useTranslation();
   const { data: currentUser } = useCurrentUser();
   const showChrome = !auth.firstLogin;
 
@@ -61,9 +63,12 @@ function RootComponent() {
 
   return (
     <Layout style={{ minHeight: "100vh" }}>
+      <a href="#main-content" className="skip-link">
+        {t("common.skipToContent")}
+      </a>
       {showChrome && <MemoizedNavHeader />}
       <Layout>
-        <Content>
+        <Content id="main-content" tabIndex={-1}>
           <QueryLoadingBoundary>
             <ContentWrapper />
           </QueryLoadingBoundary>
@@ -77,6 +82,14 @@ function RootComponent() {
             }}
           >
             M-1 ©{new Date().getFullYear()} Created by Mati FV v{module.version}
+            {" · "}
+            <a href="/privacy">{t("legal.privacy")}</a>
+            {" · "}
+            <a href="/terms">{t("legal.terms")}</a>
+            {" · "}
+            <a href="/third-party-licenses.txt" target="_blank" rel="noopener noreferrer">
+              {t("common.thirdPartyLicenses")}
+            </a>
           </Footer>
         )}
       </Layout>

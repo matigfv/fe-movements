@@ -32,10 +32,13 @@ export function ColorPicker({ value, onChange }: ColorPickerProps) {
           const isSelected = value === color.value;
           const colorName = t(`settings.colorPicker.colors.${color.key}`);
           return (
-            <div
+            <button
+              type="button"
+              aria-pressed={isSelected}
               key={color.value}
               onClick={() => onChange(color.value)}
               style={{
+                padding: 0,
                 width: 40,
                 height: 40,
                 borderRadius: 8,
@@ -73,7 +76,7 @@ export function ColorPicker({ value, onChange }: ColorPickerProps) {
                   }}
                 />
               )}
-            </div>
+            </button>
           );
         })}
       </Flex>

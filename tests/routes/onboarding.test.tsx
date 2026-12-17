@@ -38,6 +38,11 @@ function renderPage() {
   );
 }
 
+async function start(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(screen.getByRole("checkbox"));
+  await user.click(screen.getByText("Empezar"));
+}
+
 describe("onboarding route", () => {
   beforeEach(() => {
     sessionStorage.clear();
@@ -49,7 +54,7 @@ describe("onboarding route", () => {
     const user = userEvent.setup();
     renderPage();
 
-    await user.click(screen.getByText("Empezar"));
+    await start(user);
     await user.click(await screen.findByText("Siguiente"));
     await user.click(await screen.findByText("Continuar con esto"));
 
@@ -65,7 +70,7 @@ describe("onboarding route", () => {
     const user = userEvent.setup();
     renderPage();
 
-    await user.click(screen.getByText("Empezar"));
+    await start(user);
     await user.click(await screen.findByText("Siguiente"));
     await user.click(await screen.findByText("Continuar con esto"));
 
@@ -83,7 +88,7 @@ describe("onboarding route", () => {
     const user = userEvent.setup();
     renderPage();
 
-    await user.click(screen.getByText("Empezar"));
+    await start(user);
     await user.click(await screen.findByText("Siguiente"));
     await user.click(await screen.findByText("Continuar con esto"));
 
@@ -94,7 +99,7 @@ describe("onboarding route", () => {
     const user = userEvent.setup();
     renderPage();
 
-    await user.click(screen.getByText("Empezar"));
+    await start(user);
     await user.click(await screen.findByText("Volver"));
 
     expect(await screen.findByText("Empezar")).toBeInTheDocument();
@@ -105,7 +110,7 @@ describe("onboarding route", () => {
     const user = userEvent.setup();
     renderPage();
 
-    await user.click(screen.getByText("Empezar"));
+    await start(user);
     await user.click(await screen.findByText("Siguiente"));
     await user.click(await screen.findByText("Personalizar"));
     await user.type(await screen.findByPlaceholderText(/Familia, Trabajo/), "Hogar 2");
@@ -119,7 +124,7 @@ describe("onboarding route", () => {
     const user = userEvent.setup();
     renderPage();
 
-    await user.click(screen.getByText("Empezar"));
+    await start(user);
     await user.click(await screen.findByText("Siguiente"));
     await user.click(await screen.findByText("Personalizar"));
 

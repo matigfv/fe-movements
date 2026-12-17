@@ -1,5 +1,16 @@
 {
+  "legal": {
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "accept": "I accept the",
+    "and": "and the",
+    "cookieTitle": "Cookies",
+    "cookieText": "We only use the cookies and storage the app needs to work.",
+    "cookieAccept": "Got it"
+  },
   "common": {
+    "skipToContent": "Skip to content",
+    "thirdPartyLicenses": "Third-party licenses",
     "loading": "Loading...",
     "undo": {
       "itemDeleted": "Item deleted",

@@ -2,8 +2,8 @@ import BellOutlined from "@ant-design/icons/BellOutlined";
 import LineChartOutlined from "@ant-design/icons/LineChartOutlined";
 import TeamOutlined from "@ant-design/icons/TeamOutlined";
 import BankOutlined from "@ant-design/icons/BankOutlined";
-import { Button, Space, Typography, theme } from "antd";
-import type { ReactNode } from "react";
+import { Button, Checkbox, Space, Typography, theme } from "antd";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { OnboardingForm } from "@/apis/onboarding/OnboardingApi";
 
@@ -22,6 +22,7 @@ interface ValueProp {
 export default function IntroOnboarding({ onNext }: Props) {
   const { token } = theme.useToken();
   const { t } = useTranslation();
+  const [accepted, setAccepted] = useState(false);
 
   const values: ValueProp[] = [
     {
@@ -107,9 +108,20 @@ export default function IntroOnboarding({ onNext }: Props) {
       </div>
 
       <Space orientation="vertical" style={{ width: "100%" }} size={8}>
+        <Checkbox checked={accepted} onChange={(e) => setAccepted(e.target.checked)}>
+          {t("legal.accept")}{" "}
+          <a href="/terms" target="_blank" rel="noopener noreferrer">
+            {t("legal.terms")}
+          </a>{" "}
+          {t("legal.and")}{" "}
+          <a href="/privacy" target="_blank" rel="noopener noreferrer">
+            {t("legal.privacy")}
+          </a>
+        </Checkbox>
         <Button
           block
           size="large"
+          disabled={!accepted}
           type="primary"
           onClick={() => onNext({})}
         >

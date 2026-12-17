@@ -82,10 +82,13 @@ export function IconPicker({ value, onChange, selectedColor }: IconPickerProps) 
               const IconComponent = getIconComponent(icon.name);
 
               return (
-                <div
+                <button
+              type="button"
+              aria-pressed={isSelected}
                   key={icon.name}
                   onClick={() => onChange(icon.name)}
                   style={{
+                    padding: 0,
                     width: 42,
                     height: 42,
                     borderRadius: 8,
@@ -122,7 +125,7 @@ export function IconPicker({ value, onChange, selectedColor }: IconPickerProps) 
                       color: isSelected ? "#fff" : token.colorText,
                     }}
                   />
-                </div>
+                </button>
               );
             })}
           </Flex>

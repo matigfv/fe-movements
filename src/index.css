@@ -7,6 +7,55 @@ body {
   background-color: var(--completed-row-bg) !important;
 }
 
+/* Enlace "saltar al contenido": visible solo al recibir foco con el teclado. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  z-index: 1000;
+  padding: 8px 16px;
+  background: #ffffff;
+  color: #000000;
+}
+
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+}
+
+.cookie-notice {
+  position: fixed;
+  inset: auto 16px 16px;
+  z-index: 1100;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #0f2a5c;
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.cookie-notice a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.cookie-notice button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f2a5c;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 @keyframes onboarding-card-in {
   from {
     opacity: 0;
@@ -121,4 +170,11 @@ body {
   .row-highlighted {
     transition: none !important;
   }
+}
+
+/* Theme switch wipe (ThemeProvider): replace the default cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

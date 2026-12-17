@@ -96,6 +96,9 @@ function ThemedApp() {
       token: {
         fontFamily: "Inter",
         borderRadius: 10,
+        // Los valores por defecto (45 % y 25 % de opacidad) no llegan al contraste 4.5:1 de WCAG AA.
+        colorTextDescription: isDark ? "rgba(255, 255, 255, 0.65)" : "rgba(0, 0, 0, 0.65)",
+        colorTextPlaceholder: isDark ? "rgba(255, 255, 255, 0.55)" : "rgba(0, 0, 0, 0.55)",
       },
     }),
     [isDark],

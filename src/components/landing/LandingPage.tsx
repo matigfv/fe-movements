@@ -185,6 +185,12 @@ function LandingContent({ onLogin }: LandingContentProps) {
         }}
       >
         Movements © {new Date().getFullYear()}
+        {" · "}
+        <a href="/privacy">{t("legal.privacy")}</a>
+        {" · "}
+        <a href="/terms">{t("legal.terms")}</a>
+        {" · "}
+        <a href="/third-party-licenses.txt">{t("common.thirdPartyLicenses")}</a>
       </footer>
     </div>
   );
