@@ -229,21 +229,24 @@ body {
   white-space: nowrap;
 }
 
-.odometer-digit,
-.odometer-char {
+/* clip (unlike hidden) keeps the text baseline; the invisible 0 provides it and the width. */
+.odometer-digit {
+  position: relative;
   display: inline-block;
-  height: 1.2em;
   line-height: 1.2em;
-  vertical-align: bottom;
+  overflow: clip;
 }
 
-.odometer-digit {
-  overflow: hidden;
+.odometer-digit::after {
+  content: "0";
+  visibility: hidden;
 }
 
 .odometer-digit::before {
   content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
-  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
   white-space: pre;
   transform: translateY(calc(var(--digit) * -1.2em));
   transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
