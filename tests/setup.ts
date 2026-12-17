@@ -71,9 +71,9 @@ afterEach(async () => {
   });
 });
 
-// React schedules passive effects outside act() (timers, antd roots); under load they can run after
-// jsdom is torn down ("window is not defined"). Yield a few macrotasks per file so they flush first.
+// React schedules work outside act() (timers, antd roots, leave motions); under load it can run after
+// jsdom is torn down ("window is not defined"). A 0ms yield was not enough on CI.
 afterAll(async () => {
   if (vi.isFakeTimers()) return;
-  for (let i = 0; i < 3; i++) await new Promise((resolve) => setTimeout(resolve, 0));
+  await new Promise((resolve) => setTimeout(resolve, 100));
 });

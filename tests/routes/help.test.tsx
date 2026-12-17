@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, within, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
@@ -357,7 +357,10 @@ describe("Help route — estado de la búsqueda", () => {
 
     await user.click(screen.getByText("Cómo invitar miembros"));
     await user.type(searchBox(), "flechita");
-    expect(screen.getByText(/Podés bajar tus movimientos en CSV/)).toBeVisible();
+    // the panel opens with a motion, so it is not visible on the very first frame
+    await waitFor(() =>
+      expect(screen.getByText(/Podés bajar tus movimientos en CSV/)).toBeVisible(),
+    );
     await user.clear(searchBox());
 
     expect(screen.getByText(/Podés bajar tus movimientos en CSV/).closest(".ant-collapse-item")).not.toHaveClass(

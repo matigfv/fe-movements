@@ -213,3 +213,56 @@ body {
     transition: none;
   }
 }
+
+/* Odometer: each digit is a 0-9 column that slides to its value. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.odometer {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.odometer-digit,
+.odometer-char {
+  display: inline-block;
+  height: 1.2em;
+  line-height: 1.2em;
+  vertical-align: bottom;
+}
+
+.odometer-digit {
+  overflow: hidden;
+}
+
+.odometer-digit::before {
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+  display: block;
+  white-space: pre;
+  transform: translateY(calc(var(--digit) * -1.2em));
+  transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.odometer-char::before {
+  content: attr(data-char);
+  white-space: pre;
+}
+
+/* Roll up from zero the first time the number shows. */
+@starting-style {
+  .odometer-digit::before {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .odometer-digit::before {
+    transition: none;
+  }
+}

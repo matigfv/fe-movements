@@ -22,6 +22,7 @@ import { useWorkspaceSummary } from "@/apis/hooks/useWorkspaceSummary";
 import type { WorkspaceSummaryPerCurrency } from "@/models/WorkspaceSummary";
 import BudgetAlert from "@/components/home/BudgetAlert";
 import { formatAmount } from "@/utils/formatAmount";
+import Odometer from "@/components/Odometer";
 
 dayjs.locale("es");
 
@@ -142,7 +143,7 @@ function KpiCard({
             <Statistic
               value={Math.abs(amount)}
               prefix={`${isNegative ? "-" : ""}${currency} `}
-              formatter={(value) => formatAmount(Number(value), null, 2, 2)}
+              formatter={(value) => <Odometer value={formatAmount(Number(value), null, 2, 2)} />}
               styles={{
                 content: {
                   fontSize: hero ? 34 : 18,
@@ -374,14 +375,14 @@ export default function MonthlySummary() {
             <ArrowUpOutlined style={{ color: token.colorSuccess, fontSize: 12 }} />
             <Text type="secondary" style={{ fontSize: 12 }}>{t("home.monthlySummary.incomeLabel")}</Text>
             <Text style={{ fontSize: 12, fontVariantNumeric: "tabular-nums" }}>
-              {formatAmount(totalUSD.totalIncome, "USD", 2)}
+              <Odometer value={formatAmount(totalUSD.totalIncome, "USD", 2)} />
             </Text>
           </Flex>
           <Flex align="center" gap={6}>
             <ArrowDownOutlined style={{ color: token.colorError, fontSize: 12 }} />
             <Text type="secondary" style={{ fontSize: 12 }}>{t("home.monthlySummary.expenseLabel")}</Text>
             <Text style={{ fontSize: 12, fontVariantNumeric: "tabular-nums" }}>
-              {formatAmount(totalUSD.totalSpent, "USD", 2)}
+              <Odometer value={formatAmount(totalUSD.totalSpent, "USD", 2)} />
             </Text>
           </Flex>
           <Flex align="center" gap={6}>
@@ -398,7 +399,7 @@ export default function MonthlySummary() {
                 color: totalUSD.net >= 0 ? token.colorSuccess : token.colorError,
               }}
             >
-              {formatAmount(totalUSD.net, "USD", 2)}
+              <Odometer value={formatAmount(totalUSD.net, "USD", 2)} />
             </Text>
           </Flex>
         </Flex>

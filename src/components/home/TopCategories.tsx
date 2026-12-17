@@ -8,6 +8,7 @@ import { useBalanceSeparateByCategory } from "@/apis/hooks/useBalance";
 import { useUserDefault } from "@/apis/hooks/useSettings";
 import { useCurrency } from "@/apis/hooks/useCurrency";
 import { formatAmount } from "@/utils/formatAmount";
+import Odometer from "@/components/Odometer";
 import { CurrencyEnum } from "@/enums/CurrencyEnum";
 import { getChartColors } from "@/utils/chartTheme";
 import { buildCategoryColorMap } from "@/utils/categoryColor";
@@ -184,7 +185,7 @@ export default function TopCategories() {
               {/* Monto y porcentaje */}
               <Flex align="baseline" gap={6} style={{ flexShrink: 0 }}>
                 <Text strong style={{ fontSize: 15, fontVariantNumeric: "tabular-nums" }}>
-                  {formatAmount(item.total, currencySymbol)}
+                  <Odometer value={formatAmount(item.total, currencySymbol)} />
                 </Text>
                 <Text type="secondary" style={{ fontSize: 12 }}>
                   ({item.percentage}%)
