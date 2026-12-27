@@ -32,9 +32,13 @@ export function countActiveFilters(filters: MovementFilters): number {
   );
 }
 
-/** Resets every filter group but keeps the Actuales/Históricos tab. */
+/** Resets every filter group but keeps the selected tab. */
 export function clearMovementFilters(filters: MovementFilters): MovementFilters {
-  return { ...DEFAULT_MOVEMENT_FILTERS, isLive: filters.isLive };
+  return {
+    ...DEFAULT_MOVEMENT_FILTERS,
+    isLive: filters.isLive,
+    currentStatement: filters.currentStatement,
+  };
 }
 
 export function toPersistedFilters(filters: MovementFilters): PersistedMovementFilters {

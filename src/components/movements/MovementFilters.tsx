@@ -7,6 +7,7 @@ import { TypeEnum, getTypeEnumLabel } from "@/enums/TypeEnum";
 import { CurrencyEnum } from "@/enums/CurrencyEnum";
 import { useCategory } from "@/apis/hooks/useCategory";
 import { exportMovementsToCsv, exportMovementsToPdf } from "@/apis/movement/exportMovements";
+import CreditCardOutlined from "@ant-design/icons/CreditCardOutlined";
 import DownOutlined from "@ant-design/icons/DownOutlined";
 import DownloadOutlined from "@ant-design/icons/DownloadOutlined";
 import FilePdfOutlined from "@ant-design/icons/FilePdfOutlined";
@@ -26,6 +27,8 @@ const DATE_FORMAT = "YYYY-MM-DD";
 
 /** Espera tras la última letra antes de pedir los movimientos filtrados al backend. */
 export const DESCRIPTION_DEBOUNCE_MS = 300;
+
+type MovementView = "live" | "statement" | "history";
 
 interface Props {
   onFiltersChange: (filters: MovementFilters) => void;
@@ -99,8 +102,14 @@ export default function MovementFilters({
     [],
   );
 
-  const handleLiveChange = useCallback(
-    (value: boolean) => setFilters((prev) => ({ ...prev, isLive: value })),
+  const handleViewChange = useCallback(
+    (view: MovementView) =>
+      setFilters((prev) => ({
+        ...prev,
+        isLive: view === "live",
+        currentStatement: view === "statement" || undefined,
+        ...(view === "statement" ? { dateFrom: null, dateTo: null } : {}),
+      })),
     [],
   );
 
@@ -138,7 +147,15 @@ export default function MovementFilters({
             <RiseOutlined /> {t("movements.current")}
           </span>
         ),
-        value: true,
+        value: "live" as const,
+      },
+      {
+        label: (
+          <span>
+            <CreditCardOutlined /> {t("movements.currentStatement")}
+          </span>
+        ),
+        value: "statement" as const,
       },
       {
         label: (
@@ -146,7 +163,7 @@ export default function MovementFilters({
             <HistoryOutlined /> {t("movements.historical")}
           </span>
         ),
-        value: false,
+        value: "history" as const,
       },
     ],
     [t],
@@ -169,8 +186,8 @@ export default function MovementFilters({
       >
         <Segmented
           options={segmentedOptions}
-          value={filters.isLive}
-          onChange={handleLiveChange}
+          value={filters.currentStatement ? "statement" : filters.isLive ? "live" : "history"}
+          onChange={handleViewChange}
           size="large"
           shape="round"
           block={isMobile}
@@ -319,7 +336,7 @@ export default function MovementFilters({
                       </Select>
                     </FilterField>
                   </Col>
-                  {!filters.isLive && (
+                  {!filters.isLive && !filters.currentStatement && (
                     <Col xs={24} sm={12} md={8} lg={6}>
                       <FilterField label={t("movements.dateRangeLabel")}>
                         <RangePicker

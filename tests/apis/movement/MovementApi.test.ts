@@ -183,4 +183,18 @@ describe("getExpenseApi — rango de fechas", () => {
     expect(capturedSearch.get("dateFrom")).toBe("2026-01-01");
     expect(capturedSearch.has("dateTO")).toBe(false);
   });
+
+  it("sends currentStatement and no date range for the open statement", async () => {
+    await getExpenseApi({
+      filters: {
+        ...DEFAULT_MOVEMENT_FILTERS,
+        isLive: false,
+        currentStatement: true,
+        dateFrom: "2026-01-01",
+      },
+    });
+
+    expect(capturedSearch.get("currentStatement")).toBe("true");
+    expect(capturedSearch.get("dateFrom")).toBeNull();
+  });
 });

@@ -92,7 +92,9 @@ export default function MovementTable({ filters, onStateChange, onClearFilters }
     filters.categories.length > 0 ||
     filters.currency.length > 0;
 
-  const hasMovements = hasActiveFilters || movements.totalElements > 0;
+  // An empty open statement must keep the tabs, not look like an account with no movements.
+  const isNarrowed = hasActiveFilters || !!filters.currentStatement;
+  const hasMovements = isNarrowed || movements.totalElements > 0;
 
   // Rows fade in only on the first load; the class stays until the animation ends so a
   // re-render can't cancel it, and it never comes back on refetches or page/filter changes.
@@ -278,7 +280,7 @@ export default function MovementTable({ filters, onStateChange, onClearFilters }
     );
   }
 
-  if (!hasActiveFilters && movements.totalElements === 0) {
+  if (!isNarrowed && movements.totalElements === 0) {
     return <MovementsEmptyState />;
   }
 

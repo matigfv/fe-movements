@@ -446,6 +446,7 @@
   "movements": {
     "current": "Current",
     "historical": "Historical",
+    "currentStatement": "Open statement",
     "filters": "Filters",
     "filtersActive": "Filters · {{count}}",
     "clearFilters": "Clear filters",

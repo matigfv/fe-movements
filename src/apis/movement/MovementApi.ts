@@ -17,7 +17,8 @@ export const getExpenseApi = ({
   filters?: MovementFilters;
 }) => {
   const { dateFrom, dateTo, ...rest } = filters ?? ({} as Partial<MovementFilters>);
-  const historicRange = filters?.isLive === false ? { dateFrom, dateTO: dateTo } : {};
+  const historicRange =
+    filters?.isLive === false && !filters.currentStatement ? { dateFrom, dateTO: dateTo } : {};
   const params: ParamsObject = {
     page,
     size,

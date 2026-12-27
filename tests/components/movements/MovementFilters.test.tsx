@@ -332,4 +332,29 @@ describe("MovementFilters", () => {
       expect(lastCall.isLive).toBe(false);
     });
   });
+
+  it("asks for the open statement and hides the date range", async () => {
+    const user = userEvent.setup();
+    const onFiltersChange = vi.fn();
+    render(
+      <MovementFilters
+        initialFilters={{ ...defaultFilters, isLive: false, dateFrom: "2026-01-01" }}
+        onFiltersChange={onFiltersChange}
+        AddEditMovementModal={MockAddModal}
+      />,
+      { wrapper: makeWrapper() },
+    );
+
+    await user.click(screen.getByText("Cierre actual"));
+
+    await waitFor(() =>
+      expect(onFiltersChange.mock.calls.at(-1)?.[0]).toMatchObject({
+        currentStatement: true,
+        isLive: false,
+        dateFrom: null,
+      }),
+    );
+    await user.click(screen.getByText("Filtros"));
+    expect(screen.queryByText("Rango de fechas")).not.toBeInTheDocument();
+  });
 });
