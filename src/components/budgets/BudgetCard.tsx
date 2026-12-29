@@ -90,7 +90,7 @@ export function BudgetCard({
           </div>
 
           <div style={{ flex: 1, minWidth: 0 }}>
-            <Flex align="center" gap={8} style={{ marginBottom: 4 }}>
+            <Flex align="center" gap={8} wrap style={{ marginBottom: 4 }}>
               <Text
                 strong
                 style={{ fontSize: 15, color: token.colorText }}
@@ -113,7 +113,7 @@ export function BudgetCard({
               )}
             </Flex>
 
-            <Flex gap={16} style={{ marginBottom: 10 }}>
+            <Flex gap={16} wrap style={{ marginBottom: 10 }}>
               <Flex vertical>
                 <Text type="secondary" style={{ fontSize: 11 }}>
                   {t("budgets.card.budgeted")}

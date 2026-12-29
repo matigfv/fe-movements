@@ -54,10 +54,10 @@ export default function MovementTableDesktop({
               aria-label={t("movements.bulk.selectAllAriaLabel")}
             />
           </Col>
-            <Col span={2} role="columnheader">{t("movements.columnDate")}</Col>
-            <Col span={2} role="columnheader">{t("movements.columnCategory")}</Col>
+            <Col span={3} role="columnheader">{t("movements.columnDate")}</Col>
+            <Col span={3} xl={2} role="columnheader">{t("movements.columnCategory")}</Col>
             <Col span={3} role="columnheader" style={TEXT_CELL}>{t("movements.columnBankType")}</Col>
-            <Col span={7} role="columnheader" style={TEXT_CELL}>{t("movements.columnDescription")}</Col>
+            <Col span={5} xl={6} role="columnheader" style={TEXT_CELL}>{t("movements.columnDescription")}</Col>
             <Col span={2} role="columnheader" style={{ textAlign: "center" }}>
               {t("movements.columnInstallments")}
             </Col>
@@ -102,8 +102,8 @@ export default function MovementTableDesktop({
                         aria-label={t("movements.bulk.selectRowAriaLabel")}
                       />
                     </Col>
-                    <Col span={2} role="cell">{record.formattedDate}</Col>
-                    <Col span={2} role="cell">
+                    <Col span={3} role="cell">{record.formattedDate}</Col>
+                    <Col span={3} xl={2} role="cell">
                       <CategoryCircleTable categories={record.categories} />
                     </Col>
                     <Col span={3} role="cell" style={TEXT_CELL}>
@@ -114,7 +114,7 @@ export default function MovementTableDesktop({
                           ` · ${t("movements.statementClosing", { date: dayjs(record.statementClosing).format("DD/MM") })}`}
                       </Text>
                     </Col>
-                    <Col span={7} role="cell" style={TEXT_CELL}>
+                    <Col span={5} xl={6} role="cell" style={TEXT_CELL}>
                       {record.description}
                       <Text type="secondary" style={{ display: "block", fontSize: 12 }}>
                         {capitalizeFirst(record.metadata.owner.givenName ?? "")}

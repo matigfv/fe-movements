@@ -79,8 +79,8 @@ function renderView(ui: ReactNode) {
 }
 
 describe.each([
-  ["desktop", MovementTableDesktop, 8, [1, 2, 2, 3, 7, 2, 4, 3]],
-  ["tablet", MovementTableTablet, 7, [1, 3, 2, 3, 8, 3, 4]],
+  ["desktop", MovementTableDesktop, 8, [1, 3, 3, 3, 5, 2, 4, 3]],
+  ["tablet", MovementTableTablet, 7, [1, 3, 3, 3, 7, 3, 4]],
 ] as const)("%s view", (_name, View, columns, spans) => {
   const spanOf = (el: Element) =>
     Number(Array.from(el.classList).find((c) => c.startsWith("ant-col-"))?.replace("ant-col-", ""));

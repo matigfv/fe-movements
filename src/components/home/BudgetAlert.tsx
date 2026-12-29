@@ -89,7 +89,7 @@ export default function BudgetAlert() {
         style={{ animationDelay: "60ms" }}
       >
         {alertBudgets.map((budget) => (
-          <Col key={budget.id} xs={24} sm={12} lg={8}>
+          <Col key={budget.id} xs={24} md={12} xl={8}>
             <BudgetCard
               budget={budget}
               onEdit={setEditingBudget}
