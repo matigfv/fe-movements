@@ -24,8 +24,6 @@ const server = setupServer(
   ),
 );
 
-// A real antd notification mounts its own React root, which outlives the test and
-// can run after jsdom is gone ("window is not defined"). The call is what matters.
 const showError = vi.spyOn(notification, "error").mockImplementation(() => {});
 
 const expectError = (text: RegExp) =>

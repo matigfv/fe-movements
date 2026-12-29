@@ -1,11 +1,18 @@
 import { useState } from "react";
-import { App, Button, Flex, Input, Popconfirm, Tag, Typography } from "antd";
+import { App, Button, DatePicker, Flex, Input, Popconfirm, Tag, Typography } from "antd";
+import dayjs from "dayjs";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import PaperClipOutlined from "@ant-design/icons/PaperClipOutlined";
 import { useTranslation } from "react-i18next";
 import { SettingSection } from "@/components/settings/SettingSection";
 import { useCurrentWorkspace } from "@/apis/workspace/WorkspaceContext";
-import { deleteKeepConnection, errorDetail, getKeepConnection, saveKeepConnection } from "@/apis/KeepApi";
+import {
+  deleteKeepConnection,
+  errorDetail,
+  exportMonthToKeep,
+  getKeepConnection,
+  saveKeepConnection,
+} from "@/apis/KeepApi";
 
 export function SettingKeep() {
   const { t } = useTranslation();
@@ -14,6 +21,7 @@ export function SettingKeep() {
   const { currentWorkspace } = useCurrentWorkspace();
   const workspaceId = currentWorkspace?.id;
   const [apiKey, setApiKey] = useState("");
+  const [month, setMonth] = useState(() => dayjs());
 
   const queryKey = ["keep-connection", workspaceId];
   const { data, error, isLoading } = useQuery({
@@ -38,8 +46,14 @@ export function SettingKeep() {
     onError,
   });
 
-  // A revoked key makes the status fail: it can still be replaced or removed.
+  const exportMonth = useMutation({
+    mutationFn: () => exportMonthToKeep(workspaceId!, month.format("YYYY-MM")),
+    onSuccess: (report) => void message.success(t("keep.exported", { name: report.name, folder: report.folder })),
+    onError,
+  });
+
   const connected = data?.connected || error != null;
+  const writable = data?.folders.some((folder) => folder.permission === "READ_WRITE") ?? false;
 
   return (
     <SettingSection
@@ -57,9 +71,24 @@ export function SettingKeep() {
                 {folder.name} · {t(folder.permission === "READ" ? "keep.read" : "keep.readWrite")}
               </Tag>
             ))}
-            {!data.folders.some((folder) => folder.permission === "READ_WRITE") && (
+            {!writable && (
               <Typography.Text type="warning">{t("keep.noWritableFolder")}</Typography.Text>
             )}
+          </Flex>
+        )}
+        {writable && (
+          <Flex gap={8} wrap>
+            <DatePicker
+              picker="month"
+              aria-label={t("keep.month")}
+              allowClear={false}
+              value={month}
+              format="MMMM YYYY"
+              onChange={(value) => value && setMonth(value)}
+            />
+            <Button type="primary" loading={exportMonth.isPending} onClick={() => exportMonth.mutate()}>
+              {t("keep.export")}
+            </Button>
           </Flex>
         )}
         <Flex gap={8} wrap>
