@@ -24,7 +24,6 @@ export function ServiceSummary({ services, isFetching }: ServiceSummaryProps) {
   const paidServices = services.filter((s) => s.isPaid);
   const groups = groupServiceTotals(services);
   const isMultiCurrency = groups.length > 1;
-  // Amounts of different currencies are never summed, so progress falls back to counts.
   const paidPercent = isMultiCurrency
     ? Math.round((paidServices.length / services.length) * 100)
     : groups[0] && groups[0].total > 0
@@ -81,7 +80,6 @@ export function ServiceSummary({ services, isFetching }: ServiceSummaryProps) {
                 style={{ margin: 0, color: token.colorTextHeading }}
               >
                 <span style={{ color: accent }}>
-                  {/* Only the amount stays together; the suffix may wrap so it never overflows on phones. */}
                   <span style={{ whiteSpace: "nowrap" }}>{formatAmount(g.pending, g.currency, 2)}</span>{" "}
                   {t("services.summary.pendingSuffix")}
                 </span>{" "}

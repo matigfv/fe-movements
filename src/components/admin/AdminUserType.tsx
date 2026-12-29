@@ -7,12 +7,6 @@ import { UserTypeEnum } from "@/enums/UserTypeEnum";
 
 const { Title, Text } = Typography;
 
-/**
- * Componente para que usuarios ADMIN puedan cambiar su tipo de usuario
- * entre PERSONAL y ENTERPRISE.
- *
- * Llama al endpoint PATCH /v1/users/me/type
- */
 export default function AdminUserType() {
   const { token } = theme.useToken();
   const { t } = useTranslation();
@@ -22,7 +16,6 @@ export default function AdminUserType() {
   const handleChange = (value: string | number) => {
     const newType = value as UserTypeEnum;
 
-    // Si es el mismo tipo, no hacer nada
     if (newType === currentUser?.userType) {
       return;
     }

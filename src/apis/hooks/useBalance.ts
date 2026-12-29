@@ -35,11 +35,6 @@ export const useBalanceMonthlyEvolution = (year: number) =>
     refetchOnMount: "always",
   });
 
-/**
- * Calcula cuántos meses tardarías en recuperarte de un gasto según tu
- * ahorro promedio de los últimos N meses cerrados. Solo se dispara cuando
- * `params` no es null (el usuario ya completó y envió el formulario).
- */
 export const useRecoveryTime = (params: RecoveryTimeParams | null) =>
   useQuery({
     queryKey: ["balance", "recovery-time", params],

@@ -11,7 +11,6 @@ import { getServiceLabels } from "@/utils/serviceLabels";
 
 interface AddServiceModalProps {
   onAddService: (service: ServiceToAdd) => Promise<void> | void;
-  /** Replaces the default trigger button; receives the onClick that opens the modal. */
   trigger?: (onClick: () => void) => React.ReactNode;
 }
 

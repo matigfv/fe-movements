@@ -5,7 +5,6 @@ import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import { Route as IndexRoute } from "@/routes/index";
 
-// Mock de Keycloak
 vi.mock("@react-keycloak/web", () => ({
   useKeycloak: () => ({
     keycloak: {
@@ -165,7 +164,6 @@ describe("Index Route (Home Unificado)", () => {
     const RouteComponent = IndexRoute.options.component!;
     renderWithRouter(<RouteComponent />);
 
-    // El CTA de primer movimiento solo aparece cuando terminó de cargar y no hay categorías
     await waitFor(() => {
       expect(screen.getByText("¿Empezamos?")).toBeInTheDocument();
     });

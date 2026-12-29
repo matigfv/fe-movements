@@ -16,7 +16,6 @@ describe("Odometer", () => {
 
     const units = digits(container)[3];
     rerender(<Odometer value="12.958,00" />);
-    // same node for the units digit, so it rolls instead of being swapped
     expect(digits(container)[4]).toBe(units);
   });
 });

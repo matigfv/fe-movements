@@ -55,8 +55,6 @@ export default function NavTour({ open, onClose, navRefsMap }: NavTourProps) {
     onClose();
   };
 
-  // Use functions to access refs - this is the recommended pattern for Tour
-  // Cast to the expected type since we know the refs will be populated when tour opens
   const steps: NonNullable<TourProps["steps"]> = [
     {
       target: () => navRefsMap.current.servicios as HTMLElement,

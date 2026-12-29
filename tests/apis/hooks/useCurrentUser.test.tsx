@@ -7,7 +7,6 @@ import type { ReactNode } from "react";
 import type { CurrentUser } from "@/models/CurrentUser";
 import { useCurrentUser, CURRENT_USER_QUERY_KEY } from "@/apis/hooks/useCurrentUser";
 
-// Mock @react-keycloak/web
 vi.mock("@react-keycloak/web", () => ({
   useKeycloak: vi.fn(),
 }));
@@ -78,7 +77,6 @@ describe("useCurrentUser", () => {
       wrapper: makeWrapper(),
     });
 
-    // enabled: false → query stays in idle/pending, never fires
     expect(result.current.isFetching).toBe(false);
     expect(result.current.data).toBeUndefined();
   });
@@ -89,13 +87,10 @@ describe("useCurrentUser", () => {
     });
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
-    // CURRENT_USER_QUERY_KEY is ["current-user"]
     expect(CURRENT_USER_QUERY_KEY).toEqual(["current-user"]);
   });
 
   it("sets staleTime and gcTime to Infinity", async () => {
-    // We verify indirectly: after a successful fetch, data is available
-    // and no refetch is triggered (isStale remains false)
     const { result } = renderHook(() => useCurrentUser(), {
       wrapper: makeWrapper(),
     });

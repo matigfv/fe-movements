@@ -43,7 +43,6 @@ describe("getEntityLabels", () => {
   it("retorna un objeto con todos los campos esperados", () => {
     const labels = getEntityLabels(UserTypeEnum.PERSONAL, t);
 
-    // Verificar que existan los campos principales
     expect(labels).toHaveProperty("workspace");
     expect(labels).toHaveProperty("workspaces");
     expect(labels).toHaveProperty("miembro");
@@ -59,7 +58,6 @@ describe("getEntityLabels", () => {
     expect(labels).toHaveProperty("miembroInvitar");
     expect(labels).toHaveProperty("onboardingBienvenida");
 
-    // Verificar que todos son strings
     Object.values(labels).forEach((value) => {
       expect(typeof value).toBe("string");
     });

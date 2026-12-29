@@ -63,7 +63,6 @@ describe("SettingIncome", () => {
     await user.click(screen.getByRole("button", { name: /Agregar ingreso/ }));
 
     await waitFor(() => expect(addIncome).toHaveBeenCalledTimes(1));
-    // Espera a que la mutación termine (error) y verifica que el input sigue intacto.
     await waitFor(() =>
       expect(screen.getByRole("button", { name: /Agregar ingreso/ })).not.toHaveClass(
         "ant-btn-loading",

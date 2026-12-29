@@ -5,13 +5,10 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import React from "react";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@/apis/auth/protectedRouteGuard", () => ({
   protectedRouteGuard: () => () => undefined,
 }));
 
-// Link mínimo: expone el destino como href, sin montar un router real.
 vi.mock("@tanstack/react-router", () => ({
   createFileRoute: () => (opts: { component: ReactNode }) => opts,
   Link: ({
@@ -35,13 +32,9 @@ vi.mock("@/apis/hooks/useUserRoles", () => ({
   useUserRoles: () => ({ isAdmin: roles.isAdmin }),
 }));
 
-// ── Import después de mocks ────────────────────────────────────────────────
-
 const { Route } = await import("@/routes/help");
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const RouteComponent = (Route as any).component as React.FC;
-
-// ── Helpers ────────────────────────────────────────────────────────────────
 
 function makeWrapper() {
   const queryClient = new QueryClient({
@@ -57,8 +50,6 @@ function renderHelp() {
 }
 
 const searchBox = () => screen.getByRole("textbox", { name: "Buscar en la ayuda" });
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -357,7 +348,6 @@ describe("Help route — estado de la búsqueda", () => {
 
     await user.click(screen.getByText("Cómo invitar miembros"));
     await user.type(searchBox(), "flechita");
-    // the panel opens with a motion, so it is not visible on the very first frame
     await waitFor(() =>
       expect(screen.getByText(/Podés bajar tus movimientos en CSV/)).toBeVisible(),
     );

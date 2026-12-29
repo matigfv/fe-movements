@@ -18,8 +18,6 @@ export function AppsGrid() {
   const { token } = theme.useToken();
   const { hasAnyRole } = useUserRoles();
 
-  // Keep es exclusivo de familias — un usuario GUEST no tiene workspace ahí, así que mostrarle
-  // el link solo lleva a un 403 del otro lado.
   const visibleApps = EXTERNAL_APPS.filter((app) => (app.key === "keep" ? hasAnyRole("FAMILY", "ADMIN") : true));
 
   if (visibleApps.length === 0) return null;

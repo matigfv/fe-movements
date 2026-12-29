@@ -4,8 +4,6 @@ import userEvent from "@testing-library/user-event";
 import { ThemeProvider } from "@/apis/theme/ThemeProvider";
 import { useTheme } from "@/apis/theme/ThemeContext";
 
-// ── Consumer component ──────────────────────────────────────────────────────
-
 function ThemeConsumer() {
   const { isDark, toggleTheme } = useTheme();
   return (
@@ -24,8 +22,6 @@ function renderWithProvider() {
   );
 }
 
-// ── Setup ───────────────────────────────────────────────────────────────────
-
 beforeEach(() => {
   localStorage.clear();
   document.body.removeAttribute("data-theme");
@@ -35,8 +31,6 @@ afterEach(() => {
   localStorage.clear();
   vi.restoreAllMocks();
 });
-
-// ── Tests ───────────────────────────────────────────────────────────────────
 
 describe("ThemeProvider / useTheme", () => {
   describe("valor inicial — localStorage", () => {

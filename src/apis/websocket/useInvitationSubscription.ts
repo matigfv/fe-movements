@@ -1,4 +1,3 @@
-// useInvitationSubscription.ts
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
@@ -21,7 +20,6 @@ export const useInvitationSubscription = () => {
   const userEmail = currentUser?.email;
   const { t } = useTranslation();
 
-  // callbackRef evita stale closures: siempre lee los valores más recientes
   const callbackRef = useRef<((event: EventWrapper<Invitations>) => void) | null>(null);
   useLayoutEffect(() => {
     callbackRef.current = (event: EventWrapper<Invitations>) => {
@@ -90,21 +88,17 @@ export const useInvitationSubscription = () => {
 
     const callback = (event: EventWrapper<Invitations>) => callbackRef.current!(event);
 
-    // api-movements direcciona estos topics por email (ver WebSocketTopics.invitationsNew), no
-    // por userId — es lo único que el evento de api-identity trae sobre el invitado.
     const topics = [
       `/topic/invitations/${userEmail}/new`,
       `/topic/invitations/${userEmail}/update`,
     ];
 
-    // Suscribimos una vez por montaje
     topics.forEach((topic) => ws.subscribe(topic, callback));
 
-    // Cleanup: desuscribimos solo cuando el hook se desmonta o el socket cambia
     return () => {
       topics.forEach((topic) => ws.unsubscribe(topic, callback));
     };
-  }, [ws, ws.isConnected, userEmail]); // se re-suscribe si el socket o el email cambia
+  }, [ws, ws.isConnected, userEmail]);
 
   return null;
 };

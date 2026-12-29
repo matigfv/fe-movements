@@ -64,7 +64,6 @@ function RouteComponent() {
     },
   });
 
-  // Owner tags only help when several people share the workspace.
   const showOwner = useMemo(
     () => new Set(services.map((s) => s.user)).size > 1,
     [services],
@@ -75,7 +74,6 @@ function RouteComponent() {
   };
   return (
     <div style={{ paddingTop: 30 }}>
-      {/* Page heading for the card titles (h5) to hang from; visually hidden to keep the layout. */}
       <Typography.Title level={1} style={visuallyHidden}>
         {labels.plural}
       </Typography.Title>

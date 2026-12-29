@@ -11,10 +11,6 @@ import {
 
 const CATEGORIES_QUERY_KEY = "categories" as const;
 
-/**
- * Hook para obtener categorías del workspace activo del usuario.
- * El backend determina el workspace automáticamente desde DEFAULT_WORKSPACE.
- */
 export const useCategory = () =>
   useQuery({
     queryKey: [CATEGORIES_QUERY_KEY],

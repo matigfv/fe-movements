@@ -51,7 +51,6 @@ const { Text } = Typography;
 interface AddMovementExpenseTabProps {
   onSuccess?: () => void;
   movementToEdit?: Movement;
-  /** Avisa al modal cuando se está guardando, para que su botón de confirmar muestre el loading. */
   onPendingChange?: (pending: boolean) => void;
 }
 
@@ -66,11 +65,8 @@ const AddMovementExpenseTab = forwardRef<
   const { t } = useTranslation();
   const typeEnumLabel = getTypeEnumLabel(t);
   const unitLabel = getMovementItemUnitLabel(t);
-  // null = todavía no lo tocó el usuario: se muestra según si el movimiento ya tiene items
-  // cargados. Una vez que el usuario lo toca, su elección manda (ver Switch más abajo).
   const [userToggledBreakdown, setUserToggledBreakdown] = useState<boolean | null>(null);
 
-  // Las categorías se obtienen del workspace activo del usuario (DEFAULT_WORKSPACE)
   const { data: categories = [] } = useCategory();
 
   const { data: currencies = [] } = useCurrency();
@@ -122,9 +118,6 @@ const AddMovementExpenseTab = forwardRef<
     movementToEdit,
   ]);
 
-  // handleConfirm hace `await form.validateFields()` antes de llamar a mutate, así que
-  // uploadMutation.isPending tarda en pasar a true: dos clics seguidos entran los dos y crean el
-  // movimiento dos veces. La ref bloquea en forma síncrona; el estado pinta el loading del botón.
   const [isSaving, setIsSaving] = useState(false);
   const submitting = useRef(false);
   const finishSubmit = () => {
@@ -135,8 +128,6 @@ const AddMovementExpenseTab = forwardRef<
   useEffect(() => {
     onPendingChange?.(isSaving);
   }, [isSaving, onPendingChange]);
-  // Si el modal se cierra (se desmonta la pestaña) con el guardado en curso, el padre no se
-  // puede quedar con el botón en loading para la próxima vez que se abra.
   useEffect(() => () => onPendingChange?.(false), [onPendingChange]);
 
   const queryClient = useQueryClient();
@@ -147,8 +138,6 @@ const AddMovementExpenseTab = forwardRef<
         : uploadExpense(values),
     onSuccess: () => {
       console.debug("✅ Movimiento cargado correctamente");
-      // Al corregir la categoría el backend aprende la regla del comercio y recategoriza los
-      // demás movimientos de ese comercio que seguían "Sin categoría": hay que refrescar la lista.
       if (movementToEdit) {
         void queryClient.invalidateQueries({ queryKey: ["movement-history"] });
       }
@@ -165,9 +154,6 @@ const AddMovementExpenseTab = forwardRef<
       setIsSaving(true);
       try {
         const values = await form.validateFields();
-        // Con el toggle apagado no se manda desglose: en alta simplemente no viaja (nunca hubo
-        // items); en edición viaja como [] para que el backend borre el desglose que pudiera
-        // existir — ver ExpenseToUpdate.items en api-movements (null = no tocar, [] = vaciar).
         const items = showBreakdown ? (values.items ?? []) : (movementToEdit ? [] : undefined);
         uploadMutation.mutate({ ...values, items } as CreateMovementForm);
       } catch (err) {
@@ -195,7 +181,6 @@ const AddMovementExpenseTab = forwardRef<
         currency: currencies.find((c) => c.id === defaultCurrency?.value)?.symbol,
       }}
     >
-      {/* ── Sección 1: Pago ───────────────────────────────────────────── */}
       <Divider
         titlePlacement="left"
         style={{ marginTop: 4, marginBottom: 16, borderColor: token.colorBorderSecondary }}
@@ -206,7 +191,6 @@ const AddMovementExpenseTab = forwardRef<
       </Divider>
 
       <Row gutter={[12, 4]}>
-        {/* Monto + Moneda */}
         <Col xs={24} sm={14}>
           <Form.Item
             label={t("movements.form.amountLabel")}
@@ -238,7 +222,6 @@ const AddMovementExpenseTab = forwardRef<
           </Form.Item>
         </Col>
 
-        {/* Banco + Tipo */}
         <Col xs={24} sm={12}>
           <Form.Item
             name="bank"
@@ -276,7 +259,6 @@ const AddMovementExpenseTab = forwardRef<
           </Form.Item>
         </Col>
 
-        {/* Cuotas — solo si es CREDITO */}
         {isCreditType && (
           <Col xs={24}>
             <Alert
@@ -354,7 +336,6 @@ const AddMovementExpenseTab = forwardRef<
           </Col>
         )}
 
-        {/* Fecha */}
         <Col xs={24}>
           <Form.Item
             label={t("movements.form.dateLabel")}
@@ -370,7 +351,6 @@ const AddMovementExpenseTab = forwardRef<
         </Col>
       </Row>
 
-      {/* ── Sección 2: Clasificación ──────────────────────────────────── */}
       <Divider
         titlePlacement="left"
         style={{ marginTop: 4, marginBottom: 16, borderColor: token.colorBorderSecondary }}
@@ -381,7 +361,6 @@ const AddMovementExpenseTab = forwardRef<
       </Divider>
 
       <Row gutter={[12, 4]}>
-        {/* Descripción + Categoría */}
         <Col xs={24} sm={12}>
           <Form.Item
             label={t("movements.form.descriptionLabel")}
@@ -390,7 +369,6 @@ const AddMovementExpenseTab = forwardRef<
               { required: true, message: t("movements.form.descriptionRequired") },
             ]}
           >
-            {/* Sin opción activa por defecto: Enter no debe pisar lo que el usuario escribió. */}
             <AutoComplete
               options={descriptionOptions}
               filterOption={matchesInput}
@@ -427,7 +405,6 @@ const AddMovementExpenseTab = forwardRef<
         </Col>
       </Row>
 
-      {/* ── Sección 3: Desglose ───────────────────────────────────────── */}
       <Divider
         titlePlacement="left"
         style={{ marginTop: 4, marginBottom: 16, borderColor: token.colorBorderSecondary }}

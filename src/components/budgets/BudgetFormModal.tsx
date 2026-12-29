@@ -20,8 +20,6 @@ import type { BudgetRecord, BudgetToAdd } from "@/models/Budget";
 
 const { Text } = Typography;
 
-// ── Add form ────────────────────────────────────────────────────────────────
-
 type BudgetType = "RECURRING" | "ONE_TIME" | "ANNUAL";
 
 interface AddBudgetForm {
@@ -50,7 +48,6 @@ export function AddBudgetModal({ open, onClose }: AddBudgetModalProps) {
 
   const addBudget = useAddBudget();
 
-  // Las categorías se obtienen del workspace activo del usuario (DEFAULT_WORKSPACE)
   const { data: categories = [] } = useCategory();
 
   const { data: currencies = [] } = useCurrency();
@@ -202,8 +199,6 @@ export function AddBudgetModal({ open, onClose }: AddBudgetModalProps) {
   );
 }
 
-// ── Edit form ───────────────────────────────────────────────────────────────
-
 interface EditBudgetForm {
   amount: number;
 }
@@ -303,8 +298,6 @@ export function EditBudgetModal({
     </ModalComponent>
   );
 }
-
-// ── Trigger button wrapper ──────────────────────────────────────────────────
 
 export function AddBudgetButton() {
   const { t } = useTranslation();

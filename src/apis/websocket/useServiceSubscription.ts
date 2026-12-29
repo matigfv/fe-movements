@@ -1,4 +1,3 @@
-// useServiceSubscription.ts
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useWebSocket } from "@/apis/websocket/WebSocketProvider";
@@ -23,7 +22,6 @@ export const useServiceSubscription = () => {
     [memberships]
   );
 
-  // callbackRef evita stale closures: siempre lee los valores más recientes
   const callbackRef = useRef<((event: EventWrapper<Service>) => void) | null>(null);
   useLayoutEffect(() => {
     callbackRef.current = (event: EventWrapper<Service>) => {
@@ -54,10 +52,8 @@ export const useServiceSubscription = () => {
 
     const callback = (event: EventWrapper<Service>) => callbackRef.current!(event);
 
-    // Suscribimos una vez por montaje
     topics.forEach((topic) => ws.subscribe(topic, callback));
 
-    // Cleanup: desuscribimos solo cuando el hook se desmonta o el socket cambia
     return () => {
       topics.forEach((topic) => ws.unsubscribe(topic, callback));
     };

@@ -29,10 +29,6 @@ const LABEL_MIN_GAP = 14;
 
 type EndLabelSeries = { key: string; name: string; color: string };
 
-/**
- * End-of-line series names, spread vertically so near-equal end values do not overprint.
- * Labels that no longer fit in the plot are dropped; the legend still names every series.
- */
 function EndLabels({
   series,
   rows,
@@ -94,7 +90,6 @@ export default function AnnualEvolution({ year }: Props) {
   const { t } = useTranslation();
   const [showTable, setShowTable] = useState(false);
   const MONTH_LABELS = t("home.monthsShort", { returnObjects: true }) as string[];
-  // Los datos de evolución se obtienen del workspace activo del usuario (DEFAULT_WORKSPACE)
   const { data = [], isFetching } = useBalanceMonthlyEvolution(year);
 
   const currencies = useMemo(
@@ -126,11 +121,9 @@ export default function AnnualEvolution({ year }: Props) {
       },
       {} as Record<string, Record<string, unknown>>,
     );
-    // Garantizar los 12 meses en el frontend como fallback defensivo
     return MONTH_LABELS.map((label) => byMonth[label] ?? { month: label });
   }, [data, MONTH_LABELS]);
 
-  // One entry per plotted line, shared by the chart, its end labels and the table twin.
   const series = currencies
     .filter((currency) => selectedCurrencies.includes(currency))
     .flatMap((currency) => [
@@ -157,7 +150,6 @@ export default function AnnualEvolution({ year }: Props) {
   return (
     <Card
       title={t("home.annualEvolutionTitle")}
-      // Currencies are picked inside the card, so only the period is shown here.
       extra={
         <Space size="small" wrap>
           {data.length > 0 && !isFetching && (

@@ -26,11 +26,9 @@ describe("CategoryCircleTable", () => {
       <CategoryCircleTable categories={[category]} />,
     );
 
-    // Verifica que existe el div circular con el ícono
     const circle = container.querySelector("div[style*='border-radius']") as HTMLElement;
     expect(circle).toBeTruthy();
-    // Verifica que el color es el correcto
-    expect(circle.style.backgroundColor).toBe("rgb(250, 173, 20)"); // #faad14 en RGB
+    expect(circle.style.backgroundColor).toBe("rgb(250, 173, 20)");
   });
 
   it("usa iconName e iconColor personalizados", () => {
@@ -45,8 +43,7 @@ describe("CategoryCircleTable", () => {
 
     const circle = container.querySelector("div[style*='border-radius']") as HTMLElement;
     expect(circle).toBeTruthy();
-    // Verifica que el color es el correcto
-    expect(circle.style.backgroundColor).toBe("rgb(146, 84, 222)"); // #9254de en RGB
+    expect(circle.style.backgroundColor).toBe("rgb(146, 84, 222)");
   });
 
   it("usa defaults cuando iconName e iconColor son null", () => {
@@ -61,8 +58,7 @@ describe("CategoryCircleTable", () => {
 
     const circle = container.querySelector("div[style*='border-radius']") as HTMLElement;
     expect(circle).toBeTruthy();
-    // Verifica que usa el color por defecto #d9d9d9
-    expect(circle.style.backgroundColor).toBe("rgb(217, 217, 217)"); // #d9d9d9 en RGB
+    expect(circle.style.backgroundColor).toBe("rgb(217, 217, 217)");
   });
 
   it("capitaliza correctamente el nombre de la categoría en el Popover", async () => {
@@ -77,10 +73,8 @@ describe("CategoryCircleTable", () => {
     const circle = container.querySelector("div[style*='border-radius']");
     expect(circle).toBeTruthy();
 
-    // Hacer hover para mostrar el Popover
     await user.hover(circle!);
 
-    // El Popover debe mostrar "Hogar" (capitalizado)
     await screen.findByText("Hogar");
   });
 
@@ -98,7 +92,6 @@ describe("CategoryCircleTable", () => {
 
     await user.hover(circle!);
 
-    // Debe mostrar "Sin categoria" (primera mayúscula, resto minúscula)
     await screen.findByText("Sin categoria");
   });
 
@@ -116,7 +109,6 @@ describe("CategoryCircleTable", () => {
 
     await user.hover(circle!);
 
-    // Debe mostrar "Supermercado"
     await screen.findByText("Supermercado");
   });
 
@@ -129,7 +121,6 @@ describe("CategoryCircleTable", () => {
 
     await user.hover(circle!);
 
-    // Debe mostrar "Sin categoría" cuando la lista está vacía
     await screen.findByText("Sin categoría");
   });
 
@@ -184,7 +175,6 @@ describe("CategoryCircleTable", () => {
       <CategoryCircleTable categories={categories} />,
     );
 
-    // Solo un círculo exterior (border-radius 50%)
     const circles = container.querySelectorAll("div[style*='border-radius: 50%']");
     expect(circles).toHaveLength(1);
     expect(circles[0].getAttribute("title")).toBe("Supermercado / Transporte");

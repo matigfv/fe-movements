@@ -12,8 +12,6 @@ import {
   useMigrateCategory,
 } from "@/apis/hooks/useCategory";
 
-// ── MSW server ─────────────────────────────────────────────────────────────
-
 const mockCategories: Category[] = [
   { id: 1, description: "COMIDA", isActive: true, isDeletable: false },
   { id: 2, description: "transporte", isActive: true, isDeletable: true },
@@ -28,19 +26,15 @@ const newCategory: Category = {
 };
 
 const server = setupServer(
-  // GET /workspace/categories (sin workspaceId - usa DEFAULT_WORKSPACE del usuario)
   http.get("http://localhost:8080/workspace/categories", () =>
     HttpResponse.json(mockCategories),
   ),
-  // POST /workspace/categories?description=...
   http.post("http://localhost:8080/workspace/categories", () =>
     HttpResponse.json(newCategory, { status: 201 }),
   ),
-  // DELETE /workspace/categories/{categoryId}
   http.delete("http://localhost:8080/workspace/categories/:categoryId", () =>
     new HttpResponse(null, { status: 204 }),
   ),
-  // PATCH /workspace/categories/migrate
   http.patch("http://localhost:8080/workspace/categories/migrate", () =>
     new HttpResponse(null, { status: 200 }),
   ),
@@ -49,8 +43,6 @@ const server = setupServer(
 beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
-
-// ── Helpers ────────────────────────────────────────────────────────────────
 
 function makeWrapper() {
   const queryClient = new QueryClient({
@@ -63,8 +55,6 @@ function makeWrapper() {
     ),
   };
 }
-
-// ── useCategory ────────────────────────────────────────────────────────────
 
 describe("useCategory", () => {
   it("calls GET /workspace/categories and returns the category list", async () => {
@@ -136,8 +126,6 @@ describe("useCategory", () => {
   });
 });
 
-// ── useAddCategory ─────────────────────────────────────────────────────────
-
 describe("useAddCategory", () => {
   it("calls POST /workspace/categories and returns the created category", async () => {
     const { wrapper } = makeWrapper();
@@ -207,8 +195,6 @@ describe("useAddCategory", () => {
   });
 });
 
-// ── useDeleteCategory ──────────────────────────────────────────────────────
-
 describe("useDeleteCategory", () => {
   it("calls DELETE /workspace/categories/{categoryId} and resolves successfully", async () => {
     let capturedCategoryId: string | null = null;
@@ -263,8 +249,6 @@ describe("useDeleteCategory", () => {
     await waitFor(() => expect(result.current.isError).toBe(true));
   });
 });
-
-// ── useMigrateCategory ─────────────────────────────────────────────────────
 
 describe("useMigrateCategory", () => {
   it("calls PATCH /workspace/categories/migrate with the correct payload", async () => {

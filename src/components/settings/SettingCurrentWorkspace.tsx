@@ -25,14 +25,11 @@ export function SettingCurrentWorkspace() {
   const { token } = theme.useToken();
   const { t } = useTranslation();
   const { currentWorkspace, workspaces, isLoading } = useCurrentWorkspace();
-  // Los miembros vienen incluidos en el workspace activo (metadata.memberDetails)
   const memberDetails = currentWorkspace?.metadata.memberDetails ?? [];
   const { data: currentUser } = useCurrentUser();
   const { hasAnyRole } = useUserRoles();
   const labels = getEntityLabels(currentUser?.userType ?? null, t);
 
-  // Solo el OWNER del workspace o un administrador global pueden eliminar miembros — mismo
-  // criterio que ya valida el backend (WorkspaceMembershipService.removeMembership).
   const canRemoveMembers =
     currentWorkspace?.metadata.role === "OWNER" || hasAnyRole(RoleEnum.ADMIN);
 
@@ -41,7 +38,6 @@ export function SettingCurrentWorkspace() {
 
   useWorkspacesSubscription();
 
-  // Solo mostrar botón de salir si hay más de un workspace
   const canLeave = workspaces.length > 1;
 
   if (!currentWorkspace) {
@@ -85,7 +81,6 @@ export function SettingCurrentWorkspace() {
       subtitle={labels.workspaceGestionar}
       extra={canLeave && <ExitWorkspaceModal group={currentWorkspace} />}
     >
-      {/* Lista de miembros con botón invitar */}
       <div>
         <Flex align="center" justify="space-between" style={{ marginBottom: 12 }}>
           <Flex align="center" gap={8}>

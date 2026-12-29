@@ -3,7 +3,6 @@ import { theme } from "antd";
 import type { ReactNode } from "react";
 import { HELP_LINK_PATTERN, parseHelpLink } from "@/components/help/helpContent";
 
-/** Renderiza `[etiqueta](/ruta)` como link interno; todo lo demás (o una ruta no permitida) queda como texto. */
 export function HelpRichText({ text }: { text: string }) {
   const { token } = theme.useToken();
   const nodes: ReactNode[] = [];

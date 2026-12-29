@@ -9,8 +9,6 @@ import type { EventWrapper } from "@/apis/websocket/EventWrapper";
 import { EventType } from "@/apis/websocket/EventWrapper";
 import { useMovementSubscription } from "@/apis/websocket/useMovementSubscription";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@/apis/hooks/useWorkspaces", () => ({
   useWorkspaces: vi.fn(),
 }));
@@ -21,8 +19,6 @@ vi.mock("@/apis/websocket/WebSocketProvider", () => ({
 
 import { useWorkspaces } from "@/apis/hooks/useWorkspaces";
 import { useWebSocket } from "@/apis/websocket/WebSocketProvider";
-
-// ── Helpers ────────────────────────────────────────────────────────────────
 
 function makeWsMock() {
   const subscriptions = new Map<string, (event: EventWrapper<unknown>) => void>();
@@ -47,8 +43,6 @@ function makeWrapper(queryClient: QueryClient) {
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 }
-
-// ── Fixtures ───────────────────────────────────────────────────────────────
 
 const memberships: Workspace[] = [
   {
@@ -101,8 +95,6 @@ function makePageResponse(movements: Movement[]): PageResponse<Movement> {
   };
 }
 
-// ── Tests ──────────────────────────────────────────────────────────────────
-
 describe("useMovementSubscription", () => {
   let queryClient: QueryClient;
   let wsMock: ReturnType<typeof makeWsMock>;
@@ -147,7 +139,6 @@ describe("useMovementSubscription", () => {
       `/topic/movimientos/${memberships[1].workspaceId}/delete`,
       expect.any(Function),
     );
-    // 2 memberships × 2 topics = 4
     expect(wsMock.subscribe).toHaveBeenCalledTimes(4);
   });
 
@@ -284,7 +275,7 @@ describe("useMovementSubscription", () => {
 
     const event: EventWrapper<number> = {
       eventType: EventType.MOVEMENT_DELETED,
-      message: 999, // not in cache
+      message: 999,
     };
 
     act(() => {

@@ -39,7 +39,6 @@ export function IconPicker({ value, onChange, selectedColor }: IconPickerProps) 
         {t("settings.iconPicker.label")}
       </Text>
 
-      {/* Buscador */}
       <Input
         prefix={<SearchOutlined />}
         placeholder={t("settings.iconPicker.searchPlaceholder")}
@@ -52,7 +51,6 @@ export function IconPicker({ value, onChange, selectedColor }: IconPickerProps) 
         allowClear
       />
 
-      {/* Grid de iconos */}
       <div
         style={{
           maxHeight: 320,
@@ -132,7 +130,6 @@ export function IconPicker({ value, onChange, selectedColor }: IconPickerProps) 
         )}
       </div>
 
-      {/* Info sobre el ícono seleccionado */}
       {value && (
         <Text
           type="secondary"
@@ -146,7 +143,6 @@ export function IconPicker({ value, onChange, selectedColor }: IconPickerProps) 
         </Text>
       )}
 
-      {/* Contador de resultados */}
       <Text
         type="secondary"
         style={{

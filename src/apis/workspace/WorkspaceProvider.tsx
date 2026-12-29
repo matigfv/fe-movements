@@ -14,10 +14,8 @@ export function WorkspaceProvider({ children }: WorkspaceProviderProps) {
     useUserDefault("DEFAULT_WORKSPACE");
   const { mutate: setDefaultWorkspace } = useSetUserDefault();
 
-  // Estado local para override manual (solo se usa cuando el usuario cambia el workspace)
   const [manualWorkspaceId, setManualWorkspaceId] = useState<number | null>(null);
 
-  // Derivar el workspaceId efectivo: manual > default del backend > primer workspace
   const effectiveWorkspaceId = useMemo(() => {
     if (manualWorkspaceId !== null) {
       return manualWorkspaceId;
@@ -39,7 +37,6 @@ export function WorkspaceProvider({ children }: WorkspaceProviderProps) {
   const setCurrentWorkspace = useCallback(
     (workspaceId: number) => {
       setManualWorkspaceId(workspaceId);
-      // Persistir en backend como default
       setDefaultWorkspace({ key: "DEFAULT_WORKSPACE", value: workspaceId });
     },
     [setDefaultWorkspace],

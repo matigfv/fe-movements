@@ -8,7 +8,6 @@ import type { Movement } from "@/models/Movement";
 
 interface EditMovementModalProps {
   movement: Movement;
-  /** Trigger at least 44x44px for touch layouts. */
   touch?: boolean;
 }
 

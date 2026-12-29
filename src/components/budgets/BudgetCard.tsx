@@ -73,7 +73,6 @@ export function BudgetCard({
     >
       {isPendingRemoval && <PendingDeleteIndicator />}
       <Flex align="flex-start" justify="space-between" gap={12}>
-        {/* Icon + Info */}
         <Flex align="flex-start" gap={14} style={{ flex: 1, minWidth: 0 }}>
           <div
             style={{
@@ -164,7 +163,6 @@ export function BudgetCard({
           </div>
         </Flex>
 
-        {/* Actions */}
         <Space size={4} style={{ flexShrink: 0 }}>
           <Tooltip title={t("budgets.card.editAmountTooltip")}>
             <Button

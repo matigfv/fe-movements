@@ -7,8 +7,6 @@ import type { ReactNode } from "react";
 import type { RecoveryTimeRecord } from "@/models/RecoveryTime";
 import { useRecoveryTime } from "@/apis/hooks/useBalance";
 
-// ── MSW server ─────────────────────────────────────────────────────────────
-
 const mockRecoverable: RecoveryTimeRecord = {
   monto: 2000,
   moneda: "ARS",
@@ -33,8 +31,6 @@ beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
 function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -43,8 +39,6 @@ function makeWrapper() {
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 }
-
-// ── useRecoveryTime ────────────────────────────────────────────────────────
 
 describe("useRecoveryTime", () => {
   it("no dispara la request cuando params es null", () => {

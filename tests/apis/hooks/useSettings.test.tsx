@@ -10,8 +10,6 @@ import {
   useSetUserDefault,
 } from "@/apis/hooks/useSettings";
 
-// ── MSW server ──────────────────────────────────────────────────────────────
-
 const server = setupServer(
   http.get("http://localhost:8080/settings/defaults", () =>
     HttpResponse.json([
@@ -38,8 +36,6 @@ beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-// ── Helpers ─────────────────────────────────────────────────────────────────
-
 function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -52,8 +48,6 @@ function makeWrapper() {
   };
 }
 
-// ── useUserDefaults ─────────────────────────────────────────────────────────
-
 describe("useUserDefaults", () => {
   it("fetches all user defaults", async () => {
     const { wrapper } = makeWrapper();
@@ -63,8 +57,6 @@ describe("useUserDefaults", () => {
     expect(result.current.data).toHaveLength(2);
   });
 });
-
-// ── useUserDefault ──────────────────────────────────────────────────────────
 
 describe("useUserDefault", () => {
   it("fetches a specific user default by key", async () => {
@@ -78,8 +70,6 @@ describe("useUserDefault", () => {
     expect(result.current.data).toEqual({ key: "DEFAULT_WORKSPACE", value: 10 });
   });
 });
-
-// ── useSetUserDefault ───────────────────────────────────────────────────────
 
 describe("useSetUserDefault", () => {
   it("invalidates user-defaults queries on success", async () => {
@@ -114,7 +104,6 @@ describe("useSetUserDefault", () => {
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
-    // Debe invalidar las queries dependientes del workspace
     expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ["categories"] });
     expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ["budgets"] });
     expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ["movement-history"] });
@@ -133,7 +122,6 @@ describe("useSetUserDefault", () => {
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
-    // NO debe invalidar las queries dependientes del workspace cuando cambia otra setting
     expect(invalidateSpy).not.toHaveBeenCalledWith({ queryKey: ["categories"] });
     expect(invalidateSpy).not.toHaveBeenCalledWith({ queryKey: ["budgets"] });
     expect(invalidateSpy).not.toHaveBeenCalledWith({ queryKey: ["movement-history"] });

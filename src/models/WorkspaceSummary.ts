@@ -23,7 +23,6 @@ export interface WorkspaceSummaryUserPerCurrency {
   totalSpent: number;
 }
 
-// Espeja MonthlySummaryUserRecord (api-movements). Solo trae usuarios con al menos un movimiento.
 export interface WorkspaceSummaryUser {
   userId: number;
   name: string;

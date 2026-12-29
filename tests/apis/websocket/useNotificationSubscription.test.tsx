@@ -10,8 +10,6 @@ import { EventType } from "@/apis/websocket/EventWrapper";
 import { useNotificationSubscription } from "@/apis/websocket/useNotificationSubscription";
 import { NOTIFICATIONS_QUERY_KEY } from "@/apis/hooks/useNotifications";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@/apis/hooks/useWorkspaces", () => ({
   useWorkspaces: vi.fn(),
 }));
@@ -22,8 +20,6 @@ vi.mock("@/apis/websocket/WebSocketProvider", () => ({
 
 import { useWorkspaces } from "@/apis/hooks/useWorkspaces";
 import { useWebSocket } from "@/apis/websocket/WebSocketProvider";
-
-// ── Helpers ────────────────────────────────────────────────────────────────
 
 function makeWsMock() {
   const subscriptions = new Map<string, (event: EventWrapper<unknown>) => void>();
@@ -48,8 +44,6 @@ function makeWrapper(queryClient: QueryClient) {
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 }
-
-// ── Fixtures ───────────────────────────────────────────────────────────────
 
 const memberships: Workspace[] = [
   {
@@ -76,8 +70,6 @@ function makeNotification(id: string, overrides?: Partial<AppNotification>): App
     ...overrides,
   };
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("useNotificationSubscription", () => {
   let queryClient: QueryClient;

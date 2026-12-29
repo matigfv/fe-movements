@@ -12,8 +12,6 @@ import {
 } from "@/apis/hooks/useCurrency";
 import { CURRENCY_QUERY_KEY } from "@/apis/hooks/currencyQueryKeys";
 
-// ── MSW server ─────────────────────────────────────────────────────────────
-
 const mockCurrencies: Currency[] = [
   { id: 1, symbol: "$", description: "Peso Argentino", workspaceId: null, isDeletable: false },
   { id: 2, symbol: "US$", description: "Dólar estadounidense", workspaceId: null, isDeletable: false },
@@ -43,8 +41,6 @@ beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
 function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -56,8 +52,6 @@ function makeWrapper() {
     ),
   };
 }
-
-// ── useCurrency ────────────────────────────────────────────────────────────
 
 describe("useCurrency", () => {
   it("calls GET /currency and returns the currency list", async () => {
@@ -99,8 +93,6 @@ describe("useCurrency", () => {
     expect(result.current.data).toEqual([]);
   });
 });
-
-// ── useAddCurrency ─────────────────────────────────────────────────────────
 
 describe("useAddCurrency", () => {
   it("calls POST /workspace/currencies with the payload and returns the created currency", async () => {
@@ -147,8 +139,6 @@ describe("useAddCurrency", () => {
     expect(result.current.data).toBeUndefined();
   });
 });
-
-// ── useDeleteCurrency ──────────────────────────────────────────────────────
 
 describe("useDeleteCurrency", () => {
   it("calls DELETE /workspace/currencies/{id} and resolves successfully", async () => {

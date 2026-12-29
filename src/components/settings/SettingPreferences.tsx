@@ -25,7 +25,6 @@ export function SettingPreferences() {
       title={t("settings.preferences.title")}
       subtitle={t("settings.preferences.subtitle")}
     >
-      {/* Ingresos automáticos */}
       <Flex align="center" justify="space-between" gap={16}>
         <Flex vertical gap={2}>
           <Text strong style={{ fontSize: 14 }}>

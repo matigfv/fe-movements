@@ -29,7 +29,6 @@ export type MovementFilters = {
   bank: string[];
   categories: string[];
   isLive: boolean;
-  /** Only the credit purchases of the statement still open; the date range does not apply. */
   currentStatement?: boolean;
   dateFrom: string | null;
   dateTo: string | null;
@@ -39,7 +38,6 @@ export type MovementFilters = {
 function RouteComponent() {
   const { currentWorkspace } = useCurrentWorkspace();
   const workspaceId = currentWorkspace?.workspaceId ?? "none";
-  // Remount per workspace so each one loads its own stored filters.
   return <MovementsContent key={workspaceId} workspaceId={workspaceId} />;
 }
 

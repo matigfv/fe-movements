@@ -17,7 +17,6 @@ const { Text } = Typography;
 
 const COL_PADDING = "8px 16px";
 
-// Gutter between text columns; header and body cells share it so text starts at the same x.
 const TEXT_CELL: CSSProperties = { paddingInlineEnd: 8 };
 const ELLIPSIS: CSSProperties = { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" };
 

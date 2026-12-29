@@ -129,8 +129,6 @@ describe("onboarding route", () => {
     await user.click(await screen.findByText("Personalizar"));
 
     expect(await screen.findByText("Volver")).toBeInTheDocument();
-    // jsdom fuerza el layout mobile: el contador reemplaza a la barra de pasos. "Todo listo" no
-    // cuenta en Personalizar: Bienvenida, Perfil, 4 de configuración e Ingresos = 7.
     expect(screen.getByText(/Paso 3 de 7/)).toBeInTheDocument();
     expect(screen.queryByText(/Todo listo/)).not.toBeInTheDocument();
   });

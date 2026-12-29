@@ -12,8 +12,6 @@ export function SettingSentInvitations() {
   const { token } = theme.useToken();
   const { t } = useTranslation();
 
-  // Solo mostramos las pendientes: son las únicas que se pueden cancelar, y el historial de
-  // aceptadas/rechazadas/canceladas no aporta nada útil en esta vista.
   const pendingSent = invitations?.filter(
     (invite) => invite.status === InvitationStatusEnum.PENDING,
   );

@@ -13,7 +13,6 @@ function setup(onPay = vi.fn().mockResolvedValue(undefined), delayMs = 50) {
 
 describe("useUndoablePay", () => {
   afterEach(async () => {
-    // The static notification renders in its own root; let it settle before teardown.
     await act(async () => {
       notification.destroy();
       await new Promise((resolve) => setTimeout(resolve, 50));

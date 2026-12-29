@@ -4,7 +4,6 @@ import { useContext } from "react";
 import { AuthProvider } from "@/apis/auth/AuthProvider";
 import { AuthContext } from "@/apis/auth/AuthContext";
 
-// Mock @react-keycloak/web
 vi.mock("@react-keycloak/web", () => ({
   useKeycloak: vi.fn(),
 }));
@@ -15,7 +14,6 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-// Consumer component to read context values
 function AuthConsumer() {
   const ctx = useContext(AuthContext);
   return (

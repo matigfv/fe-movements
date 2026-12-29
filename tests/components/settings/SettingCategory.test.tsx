@@ -8,8 +8,6 @@ import type { ReactNode } from "react";
 import type { Category } from "@/models/Category";
 import { SettingCategory } from "@/components/settings/SettingCategory";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@react-keycloak/web", () => ({
   useKeycloak: vi.fn(() => ({
     keycloak: { tokenParsed: { realm_access: { roles: [] } } },
@@ -24,8 +22,6 @@ vi.mock("@/apis/hooks/useCurrentUser", () => ({
   }),
 }));
 
-// ── MSW server ─────────────────────────────────────────────────────────────
-
 const mockCategories: Category[] = [
   { id: 1, description: "SERVICIOS", isActive: true, isDeletable: false },
   { id: 2, description: "HOGAR", isActive: true, isDeletable: true },
@@ -39,7 +35,6 @@ const newCategory: Category = {
 };
 
 const server = setupServer(
-  // Las categorías ahora se obtienen sin workspaceId en el path
   http.get("http://localhost:8080/workspace/categories", () =>
     HttpResponse.json(mockCategories),
   ),
@@ -54,8 +49,6 @@ const server = setupServer(
 beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
-
-// ── Helpers ────────────────────────────────────────────────────────────────
 
 function makeWrapper() {
   const queryClient = new QueryClient({
@@ -74,8 +67,6 @@ function renderSettingCategory() {
   const result = render(<SettingCategory />, { wrapper });
   return { ...result, queryClient };
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("SettingCategory", () => {
   describe("render inicial", () => {
@@ -212,8 +203,8 @@ describe("SettingCategory", () => {
       const deleteHogarBtn = screen.getByRole("button", {
         name: /Eliminar categoría HOGAR/i,
       });
-      expect(deleteServiciosBtn).toBeDisabled(); // SERVICIOS — isDeletable: false
-      expect(deleteHogarBtn).not.toBeDisabled(); // HOGAR — isDeletable: true
+      expect(deleteServiciosBtn).toBeDisabled();
+      expect(deleteHogarBtn).not.toBeDisabled();
     });
 
     it("el botón de eliminar está habilitado para categorías con isDeletable: true", async () => {
@@ -246,17 +237,14 @@ describe("SettingCategory", () => {
         expect(screen.getByText("Hogar")).toBeInTheDocument(),
       );
 
-      // Click el botón delete de HOGAR (isDeletable: true, no está disabled)
       const deleteHogarBtn = screen.getByRole("button", {
         name: /Eliminar categoría HOGAR/i,
       });
       await user.click(deleteHogarBtn);
 
-      // Confirmar en el Popconfirm
       const confirmBtn = await screen.findByText("Eliminar");
       await user.click(confirmBtn);
 
-      // El borrado real recién se dispara tras la ventana de "deshacer" (~7s)
       await waitFor(() => expect(deletedId).toBe("2"), { timeout: 9000 });
     }, 12000);
   });

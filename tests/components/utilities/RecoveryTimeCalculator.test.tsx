@@ -10,8 +10,6 @@ import type { UserSetting } from "@/models/UserSetting";
 import type { RecoveryTimeRecord } from "@/models/RecoveryTime";
 import { RecoveryTimeCalculator } from "@/components/utilities/RecoveryTimeCalculator";
 
-// ── MSW server ─────────────────────────────────────────────────────────────
-
 const mockCurrencies: Currency[] = [
   { id: 1, symbol: "ARS", description: "Peso Argentino", workspaceId: null, isDeletable: false },
   { id: 2, symbol: "USD", description: "Dólar", workspaceId: null, isDeletable: false },
@@ -53,8 +51,6 @@ beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
 function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -75,8 +71,6 @@ async function fillAmountAndSubmit(user: ReturnType<typeof userEvent.setup>) {
   await user.type(screen.getByPlaceholderText("0.00"), "2000");
   await user.click(screen.getByRole("button", { name: /Calcular/i }));
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("RecoveryTimeCalculator", () => {
   describe("render inicial", () => {

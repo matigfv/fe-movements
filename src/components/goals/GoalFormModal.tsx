@@ -9,8 +9,6 @@ import { useCurrency } from "@/apis/hooks/useCurrency";
 import { useCurrentWorkspace } from "@/apis/workspace/WorkspaceContext";
 import type { GoalRecord } from "@/models/Goal";
 
-// ── Add form ────────────────────────────────────────────────────────────────
-
 interface AddGoalForm {
   name: string;
   currency: string;
@@ -114,8 +112,6 @@ export function AddGoalModal({ open, onClose }: AddGoalModalProps) {
   );
 }
 
-// ── Edit form ───────────────────────────────────────────────────────────────
-
 interface EditGoalForm {
   name: string;
   targetAmount: number;
@@ -209,8 +205,6 @@ export function EditGoalModal({ open, onClose, goal }: EditGoalModalProps) {
   );
 }
 
-// ── Contribute form ─────────────────────────────────────────────────────────
-
 interface ContributeGoalForm {
   amount: number;
 }
@@ -274,8 +268,6 @@ export function ContributeGoalModal({ open, onClose, goal }: ContributeGoalModal
     </ModalComponent>
   );
 }
-
-// ── Trigger button wrapper ──────────────────────────────────────────────────
 
 export function AddGoalButton() {
   const { t } = useTranslation();

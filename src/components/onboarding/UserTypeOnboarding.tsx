@@ -23,7 +23,6 @@ export default function UserTypeOnboarding({
   const { t } = useTranslation();
   const [form] = Form.useForm<{ userType: UserTypeEnum }>();
 
-  // Derivamos el tipo seleccionado directamente del Form — único source of truth.
   const selectedType =
     Form.useWatch("userType", form) ?? initialValues.userType ?? UserTypeEnum.PERSONAL;
   const isPersonal = selectedType === UserTypeEnum.PERSONAL;

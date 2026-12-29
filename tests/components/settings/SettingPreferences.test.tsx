@@ -8,8 +8,6 @@ import type { ReactNode } from "react";
 import type { UserSetting } from "@/models/UserSetting";
 import { SettingPreferences } from "@/components/settings/SettingPreferences";
 
-// ── MSW server ─────────────────────────────────────────────────────────────
-
 const autoIncomeEnabled: UserSetting = { key: "AUTO_INCOME_ENABLED", value: 1 };
 const autoIncomeDisabled: UserSetting = { key: "AUTO_INCOME_ENABLED", value: 0 };
 
@@ -25,8 +23,6 @@ const server = setupServer(
 beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
-
-// ── Helpers ────────────────────────────────────────────────────────────────
 
 function makeWrapper() {
   const queryClient = new QueryClient({
@@ -49,8 +45,6 @@ function renderSettingPreferences() {
 async function getAutoIncomeToggle() {
   return screen.findByRole("switch");
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("SettingPreferences", () => {
   describe("render inicial", () => {

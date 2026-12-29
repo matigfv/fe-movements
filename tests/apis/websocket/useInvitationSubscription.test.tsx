@@ -9,8 +9,6 @@ import { useInvitationSubscription } from "@/apis/websocket/useInvitationSubscri
 import { NOTIFICATIONS_QUERY_KEY } from "@/apis/hooks/useNotifications";
 import type { AppNotificationEntry } from "@/models/AppNotification";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@react-keycloak/web", () => ({
   useKeycloak: vi.fn(),
 }));
@@ -28,9 +26,6 @@ import { useKeycloak } from "@react-keycloak/web";
 import { useCurrentUser } from "@/apis/hooks/useCurrentUser";
 import { useWebSocket } from "@/apis/websocket/WebSocketProvider";
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
-/** Captures the callback registered for each topic so we can trigger events */
 function makeWsMock() {
   const subscriptions = new Map<string, (event: EventWrapper<unknown>) => void>();
 
@@ -54,8 +49,6 @@ function makeWrapper(queryClient: QueryClient) {
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("useInvitationSubscription", () => {
   let queryClient: QueryClient;
@@ -167,10 +160,9 @@ describe("useInvitationSubscription", () => {
       wrapper: makeWrapper(queryClient),
     });
 
-    // Re-render without changing deps — subscribe must not be called again
     rerender();
 
-    expect(wsMock.subscribe).toHaveBeenCalledTimes(2); // only from initial mount
+    expect(wsMock.subscribe).toHaveBeenCalledTimes(2);
   });
 
   it("adds a new invitation to the cache on INVITATION_ADDED", () => {
@@ -317,7 +309,6 @@ describe("useInvitationSubscription", () => {
       wsMock.trigger(`/topic/invitations/${userEmail}/new`, event);
     });
 
-    // Cache should remain empty because the invitation was sent by the current user
     expect(queryClient.getQueryData<Invitations[]>(["workspace-invitations"])).toEqual([]);
     expect(
       queryClient.getQueryData<AppNotificationEntry[]>(NOTIFICATIONS_QUERY_KEY),

@@ -4,8 +4,6 @@ import { setupServer } from "msw/node";
 import { finishOnboarding } from "@/apis/onboarding/OnboardingApi";
 import type { OnboardingForm } from "@/apis/onboarding/OnboardingApi";
 
-// ── MSW ────────────────────────────────────────────────────────────────────
-
 const server = setupServer(
   http.post("http://localhost:8080/onboarding", () =>
     HttpResponse.json({ success: true }, { status: 200 }),
@@ -15,8 +13,6 @@ const server = setupServer(
 beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 const validForm: OnboardingForm = {
   workspacesToAdd: [{ name: "Familia", isDefault: true }],

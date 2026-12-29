@@ -5,8 +5,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import React from "react";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@/apis/auth/protectedRouteGuard", () => ({
   protectedRouteGuard: () => () => undefined,
 }));
@@ -23,13 +21,9 @@ vi.mock("@/components/admin/AdminMaintenance", () => ({
   default: () => <div>Mocked AdminMaintenance Component</div>,
 }));
 
-// ── Import después de mocks ────────────────────────────────────────────────
-
 const { Route } = await import("@/routes/admin");
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const RouteComponent = (Route as any).component as React.FC;
-
-// ── Helpers ────────────────────────────────────────────────────────────────
 
 function makeWrapper() {
   const queryClient = new QueryClient({
@@ -43,8 +37,6 @@ function makeWrapper() {
 function renderAdmin() {
   return render(<RouteComponent />, { wrapper: makeWrapper() });
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -95,8 +87,6 @@ describe("Admin route", () => {
 
   describe("guard de rol", () => {
     it("protectedRouteGuard se configura con roles: [ADMIN] — el beforeLoad del Route existe", () => {
-      // El mock de protectedRouteGuard devuelve () => undefined.
-      // Si el beforeLoad está definido, el guard fue invocado al importar la ruta.
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       expect(typeof (Route as any).beforeLoad).toBe("function");
     });

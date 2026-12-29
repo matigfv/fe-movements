@@ -1,4 +1,3 @@
-// enums/UserTypeEnum.ts
 export const UserTypeEnum = {
   PERSONAL: "PERSONAL",
   ENTERPRISE: "ENTERPRISE",

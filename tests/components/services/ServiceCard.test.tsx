@@ -9,8 +9,6 @@ import type { ReactNode } from "react";
 import type { Service, ServiceToUpdate } from "@/models/Service";
 import { ServiceCard } from "@/components/services/ServiceCard";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@/apis/hooks/useWorkspaces", () => ({
   useWorkspaces: vi.fn(),
 }));
@@ -24,8 +22,6 @@ vi.mock("@/apis/hooks/useCurrentUser", () => ({
 
 import { useWorkspaces } from "@/apis/hooks/useWorkspaces";
 
-// ── MSW server ─────────────────────────────────────────────────────────────
-
 const server = setupServer(
   http.delete("http://localhost:8080/subscriptions/:id", () =>
     HttpResponse.json({}, { status: 200 }),
@@ -35,8 +31,6 @@ const server = setupServer(
 beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
-
-// ── Fixtures ───────────────────────────────────────────────────────────────
 
 function makeService(overrides?: Partial<Service>): Service {
   return {
@@ -54,8 +48,6 @@ function makeService(overrides?: Partial<Service>): Service {
   };
 }
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
 function makeWrapper(queryClient: QueryClient) {
   return ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={queryClient}>
@@ -64,10 +56,7 @@ function makeWrapper(queryClient: QueryClient) {
   );
 }
 
-// Icon-only buttons now carry a descriptive aria-label (accessibility pass).
-// The Tooltip title is not reflected in the button role — use the aria-label instead.
 const moreBtn = () => screen.getByRole("button", { name: "Más acciones" });
-// Opens the "⋯" menu and picks "Editar" (it is a menu item, so the click has to be async).
 const clickEdit = async () => {
   await userEvent.click(moreBtn());
   await userEvent.click(await screen.findByRole("menuitem", { name: /Editar/ }));
@@ -102,14 +91,11 @@ describe("ServiceCard", () => {
 
   afterEach(async () => {
     vi.clearAllMocks();
-    // Static notifications render in their own root; settle them before teardown.
     await act(async () => {
       notification.destroy();
       await new Promise((resolve) => setTimeout(resolve, 50));
     });
   });
-
-  // ── Servicio pendiente (isPaid: false) ────────────────────────────────────
 
   describe("servicio pendiente (isPaid: false)", () => {
     it("muestra el botón de más acciones", () => {
@@ -215,7 +201,6 @@ describe("ServiceCard", () => {
       const dialog = await screen.findByRole("dialog");
       await userEvent.click(within(dialog).getByRole("button", { name: "Cancelar" }));
 
-      // jsdom never finishes the leave animation, so the leave class is the close signal.
       await waitFor(() => expect(dialog).toHaveClass("ant-zoom-leave"));
       expect(screen.queryByText("Netflix eliminado")).not.toBeInTheDocument();
     });
@@ -282,8 +267,6 @@ describe("ServiceCard", () => {
     });
   });
 
-  // ── Formato (S4) ──────────────────────────────────────────────────────────
-
   describe("formato de monto y fecha", () => {
     const renderWith = (over: Partial<Service>) =>
       render(
@@ -316,11 +299,8 @@ describe("ServiceCard", () => {
     });
   });
 
-  // ── Colores de estado (S1: sin rojo, neutro + ámbar/verde) ────────────────
-
   describe("colores de estado", () => {
     const tokens = theme.getDesignToken();
-    // jsdom keeps the background shorthand, so compare against a probe element.
     const expectNeutralSurface = (card: HTMLElement) => {
       const probe = document.createElement("div");
       probe.style.background = tokens.colorBgContainer;
@@ -358,8 +338,6 @@ describe("ServiceCard", () => {
       expect(container.querySelectorAll(".ant-tag-has-color")).toHaveLength(0);
     });
   });
-
-  // ── Servicio pagado (isPaid: true) ────────────────────────────────────────
 
   describe("servicio pagado (isPaid: true)", () => {
     it("muestra el botón de editar aunque el servicio esté pagado", () => {
@@ -433,7 +411,6 @@ describe("ServiceCard", () => {
 
       await clickEdit();
 
-      // Cambiar el monto
       const amountInput = screen.getByRole("spinbutton");
       await userEvent.clear(amountInput);
       await userEvent.type(amountInput, "2000");
@@ -463,7 +440,6 @@ describe("ServiceCard", () => {
       await clickEdit();
       await userEvent.click(saveBtn());
 
-      // Verificar que se llamó con los cambios esperados (sin workspace)
       expect(handleUpdate).toHaveBeenCalledWith(
         expect.objectContaining<Partial<ServiceToUpdate>>({
           id: service.id,
@@ -485,12 +461,10 @@ describe("ServiceCard", () => {
       await clickEdit();
       await userEvent.click(cancelBtn());
 
-      // Volvió al estado normal, el botón de editar debe estar de nuevo visible
       expect(moreBtn()).toBeInTheDocument();
       expect(querySaveBtn()).not.toBeInTheDocument();
     });
   });
-  // ── Marcar como pagado con deshacer (S3) ──────────────────────────────────
 
   describe("marcar como pagado con deshacer", () => {
     const renderPending = (delay = 100) =>
@@ -566,7 +540,6 @@ describe("ServiceCard", () => {
       expect(payBtn()).toBeInTheDocument();
     });
   });
-  // Last on purpose: the undo notification it triggers outlives jsdom's exit animation.
   describe("eliminar", () => {
     it("pide confirmación centrada y borra solo tras confirmar", async () => {
       render(

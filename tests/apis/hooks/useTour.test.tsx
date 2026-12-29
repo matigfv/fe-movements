@@ -35,7 +35,6 @@ function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
   });
-  // Pre-populate cache with currentUser
   queryClient.setQueryData(CURRENT_USER_QUERY_KEY, mockCurrentUser);
 
   return {
@@ -70,7 +69,6 @@ describe("useMarkTourSeen", () => {
     const { wrapper, queryClient } = makeWrapper();
     const { result } = renderHook(() => useMarkTourSeen(), { wrapper });
 
-    // Verify initial state
     const initialUser = queryClient.getQueryData<CurrentUser>(CURRENT_USER_QUERY_KEY);
     expect(initialUser?.metadata.hasSeenTour).toBe(false);
 
@@ -80,7 +78,6 @@ describe("useMarkTourSeen", () => {
       expect(result.current.isSuccess).toBe(true);
     });
 
-    // Verify cache was updated
     const updatedUser = queryClient.getQueryData<CurrentUser>(CURRENT_USER_QUERY_KEY);
     expect(updatedUser?.metadata.hasSeenTour).toBe(true);
   });
@@ -89,7 +86,6 @@ describe("useMarkTourSeen", () => {
     const queryClient = new QueryClient({
       defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
     });
-    // Don't pre-populate cache
 
     const wrapper = ({ children }: { children: ReactNode }) => (
       <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
@@ -103,7 +99,6 @@ describe("useMarkTourSeen", () => {
       expect(result.current.isSuccess).toBe(true);
     });
 
-    // Cache should still be undefined
     const user = queryClient.getQueryData<CurrentUser>(CURRENT_USER_QUERY_KEY);
     expect(user).toBeUndefined();
   });

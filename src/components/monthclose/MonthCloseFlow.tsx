@@ -44,7 +44,6 @@ function money(amount: number, symbol = "$"): string {
   const formatted = new Intl.NumberFormat("es-AR", {
     maximumFractionDigits: 2,
   }).format(Math.abs(amount));
-  // Símbolos de un solo carácter ("$", "€") pegados; códigos ("ARS", "EUR") con espacio.
   const sep = symbol.length > 1 ? " " : "";
   return `${amount < 0 ? "-" : ""}${symbol}${sep}${formatted}`;
 }
@@ -52,8 +51,6 @@ function money(amount: number, symbol = "$"): string {
 function serviceAmount(service: Service): string {
   return money(service.amount, service.currency?.symbol ?? "$");
 }
-
-// ── Paso 1: conciliación ──────────────────────────────────────────────────────
 
 function ReconcileStep({
   year,
@@ -151,9 +148,6 @@ function ReconcileStep({
   );
 }
 
-// ── Paso 2: recap ─────────────────────────────────────────────────────────────
-
-// Un bloque por moneda — solo se rinden las que tuvieron actividad (ver el filtro en WorkspaceTab).
 function CurrencyRecap({ data }: { data: WorkspaceSummaryPerCurrency }) {
   const { t } = useTranslation();
   const { token } = theme.useToken();
@@ -355,8 +349,6 @@ function RecapStep({
     </>
   );
 }
-
-// ── Flujo completo (guard a pantalla completa) ────────────────────────────────
 
 export default function MonthCloseFlow({ year, month }: MonthCloseFlowProps) {
   const { t, i18n } = useTranslation();

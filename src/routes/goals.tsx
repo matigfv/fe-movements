@@ -53,7 +53,6 @@ function RouteComponent() {
 
   return (
     <div style={{ paddingTop: 24, paddingBottom: 40 }}>
-      {/* Page header */}
       <div className="fade-in-up" style={{ marginBottom: 20, animationDelay: "0ms" }}>
         <Flex justify="space-between" align={isMobile ? "flex-start" : "center"} gap={12} vertical={isMobile}>
           <div>
@@ -69,10 +68,8 @@ function RouteComponent() {
         </Flex>
       </div>
 
-      {/* Streak: hides itself when there is nothing to show */}
       <StreakBanner />
 
-      {/* Goal list */}
       {!workspaceId ? (
         <Flex justify="center" style={{ padding: 60 }}>
           <Spin indicator={<LoadingOutlined spin />} size="large" />
@@ -109,7 +106,6 @@ function RouteComponent() {
         </Row>
       )}
 
-      {/* Badges: hides itself when there are none */}
       <BadgesPanel />
 
       {editingGoal && (

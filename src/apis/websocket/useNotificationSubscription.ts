@@ -1,4 +1,3 @@
-// useNotificationSubscription.ts
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useWebSocket } from "@/apis/websocket/WebSocketProvider";
@@ -19,7 +18,6 @@ export const useNotificationSubscription = () => {
     [memberships],
   );
 
-  // callbackRef evita stale closures: siempre lee los valores más recientes
   const callbackRef = useRef<((event: EventWrapper<AppNotification>) => void) | null>(null);
   useLayoutEffect(() => {
     callbackRef.current = (event: EventWrapper<AppNotification>) => {

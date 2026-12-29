@@ -83,7 +83,7 @@ describe("TopCategories", () => {
   it("muestra skeleton mientras carga los datos", () => {
     server.use(
       http.get("*/balance/category", () => {
-        return new Promise(() => {}); // Never resolves
+        return new Promise(() => {});
       }),
       http.get("*/currencies", () => HttpResponse.json(mockCurrencies)),
       http.get("*/settings/default/DEFAULT_CURRENCY", () =>
@@ -150,7 +150,6 @@ describe("TopCategories", () => {
       expect(screen.getByText(/Salud/)).toBeInTheDocument();
     });
 
-    // No debe mostrar la 6ta categoría (Educación)
     expect(screen.queryByText(/Educación/)).not.toBeInTheDocument();
   });
 
@@ -168,7 +167,6 @@ describe("TopCategories", () => {
     renderWithProviders(<TopCategories />);
 
     await waitFor(() => {
-      // Vivienda: 50000 / (50000+30000+20000+15000+10000) = 40%
       expect(screen.getByText(/ARS 50\.000/)).toBeInTheDocument();
       expect(screen.getByText(/\(40\.0%\)/)).toBeInTheDocument();
     });
@@ -211,7 +209,6 @@ describe("TopCategories", () => {
       return el.style.backgroundColor;
     };
     const names = ["Vivienda", "Alimentación", "Transporte", "Entretenimiento", "Salud"];
-    // Same map the donut builds from the full list (6 categories, including Educación).
     const map = buildCategoryColorMap([...names, "Educación"], palette);
     expect(new Set(names.map((n) => map[n])).size).toBe(5);
     items.forEach((li, i) => {

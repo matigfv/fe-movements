@@ -39,7 +39,6 @@ export default function CategoryOnboarding({ initialValues, onNext, onPrev, onFi
   const { t } = useTranslation();
   const labels = getEntityLabels(initialValues.userType ?? null, t);
 
-  // Incluye el texto escrito pero aún no agregado, si es válido y no duplicado
   const collectCategories = () => {
     const pending = (
       (form.getFieldValue("description") as string | undefined) ?? ""
@@ -126,7 +125,6 @@ export default function CategoryOnboarding({ initialValues, onNext, onPrev, onFi
         </Row>
       </Form>
 
-      {/* Lista de categorías agregadas */}
       <div
         style={{
           minHeight: 80,

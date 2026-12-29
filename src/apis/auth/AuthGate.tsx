@@ -4,10 +4,6 @@ import LandingPage from "@/components/landing/LandingPage";
 import CookieNotice from "@/components/legal/CookieNotice";
 import LegalPage from "@/components/legal/LegalPage";
 
-/**
- * Keycloak runs with `check-sso`, so visitors without a session reach the app. "/" shows the public
- * landing; any other route sends them straight to the login and comes back to it afterwards.
- */
 export function AuthGate(props: { children: ReactNode }) {
   return (
     <>
@@ -22,7 +18,6 @@ function Gate({ children }: { children: ReactNode }) {
   const needsLogin = initialized && !keycloak.authenticated;
   const path = window.location.pathname;
   const isLanding = path === "/";
-  // La política y las condiciones se pueden leer con o sin sesión.
   const legalDoc = path === "/privacy" ? "privacy" : path === "/terms" ? "terms" : null;
 
   useEffect(() => {

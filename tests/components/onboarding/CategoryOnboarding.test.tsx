@@ -92,7 +92,6 @@ describe("CategoryOnboarding", () => {
       await user.type(screen.getByPlaceholderText("Ej: Hogar, Transporte, Entretenimiento..."), "Viajes");
       await user.click(screen.getByRole("button", { name: /agregar/i }));
 
-      // Re-query after re-render to avoid stale ref
       await waitFor(() =>
         expect(screen.getByPlaceholderText("Ej: Hogar, Transporte, Entretenimiento...")).toHaveValue(""),
       );
@@ -159,15 +158,12 @@ describe("CategoryOnboarding", () => {
       const user = userEvent.setup();
       renderCategoria(vi.fn(), vi.fn(), { categoriesToAdd: ["COMIDA", "TRANSPORTE"] });
 
-      // Ant Design 6.6+ renderiza el closeIcon del Tag como un role="button" con aria-label "Quitar categoría ..."
       const closeIcons = screen.getAllByRole("button", { name: /quitar categoría/i });
-      // El primer close pertenece al tag "Comida"
       await user.click(closeIcons[0]);
 
       await waitFor(() =>
         expect(screen.queryByText("Comida")).not.toBeInTheDocument(),
       );
-      // El segundo tag sigue en el DOM
       expect(screen.getByText("Transporte")).toBeInTheDocument();
     });
   });

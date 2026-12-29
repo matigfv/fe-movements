@@ -104,7 +104,6 @@ export default function ProjectionChart() {
   );
 }
 
-// Loading skeleton exportado para el Suspense boundary del home
 export function ProjectionChartSkeleton() {
   return (
     <div style={{ padding: 20, minHeight: 280 }}>

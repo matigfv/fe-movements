@@ -19,7 +19,6 @@ const { Text } = Typography;
 
 interface Props {
   initialValues: Partial<OnboardingForm>;
-  /** Values typed in this step before going back, restored when the user returns. */
   draft?: Partial<OnboardingIngresoForm>;
   onFinish: (values: OnboardingIngresoForm) => void;
   onPrev: (values: Partial<OnboardingIngresoForm>) => void;
@@ -41,19 +40,16 @@ export default function IncomeOnboarding({
   const { t } = useTranslation();
   const labels = getEntityLabels(initialValues.userType ?? null, t);
 
-  // Usamos los bancos, monedas y workspaces ingresados en los pasos anteriores (si los hay)
   const banksToAdd: OnboardingBankEntry[] = initialValues.banksToAdd ?? [];
   const currenciesToAdd: OnboardingCurrencyEntry[] = initialValues.currenciesToAdd ?? [];
   const workspacesToAddOptions: OnboardingWorkspaceEntry[] = (
     initialValues.workspacesToAdd || []
   ).filter((w) => w.name && w.name.trim());
 
-  // Default bank / workspace pre-seleccionados si hay uno marcado como default
   const defaultBank = banksToAdd.find((b) => b.isDefault)?.description;
   const defaultWorkspaceName =
     workspacesToAddOptions.find((w) => w.isDefault)?.name ?? workspacesToAddOptions[0]?.name;
 
-  // Finalizar: los campos son opcionales, pero un monto necesita su moneda (ver regla de `currency`)
   const handleSubmit = () => {
     form
       .validateFields()

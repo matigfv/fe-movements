@@ -10,7 +10,6 @@ import { useCurrentUser } from "@/apis/hooks/useCurrentUser";
 import { getEntityLabels } from "@/utils/entityLabels";
 
 interface CreateWorkspaceModalProps {
-  /** Render prop for the trigger element */
   children: (openModal: () => void) => React.ReactNode;
 }
 

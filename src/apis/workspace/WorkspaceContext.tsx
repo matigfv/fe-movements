@@ -2,13 +2,9 @@ import { createContext, useContext } from "react";
 import type { Workspace } from "@/models/UserWorkspace";
 
 export interface WorkspaceContextValue {
-  /** Workspace actualmente seleccionado */
   currentWorkspace: Workspace | null;
-  /** Lista de workspaces disponibles para el usuario */
   workspaces: Workspace[];
-  /** Cambiar el workspace actual (persiste en backend) */
   setCurrentWorkspace: (workspaceId: number) => void;
-  /** Indica si los datos están cargando */
   isLoading: boolean;
 }
 

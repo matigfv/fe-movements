@@ -103,7 +103,6 @@ describe("BankOnboarding", () => {
       await user.click(screen.getByRole("button", { name: /agregar/i }));
       await waitFor(() => expect(screen.getByText("Santander")).toBeInTheDocument());
 
-      // Solo debe haber un badge "Default"
       expect(screen.getAllByText("Principal")).toHaveLength(1);
     });
 
@@ -114,7 +113,6 @@ describe("BankOnboarding", () => {
       await user.type(screen.getByPlaceholderText("Nombre del banco..."), "Galicia");
       await user.click(screen.getByRole("button", { name: /agregar/i }));
 
-      // Re-query after re-render to avoid stale ref
       await waitFor(() =>
         expect(screen.getByPlaceholderText("Nombre del banco...")).toHaveValue(""),
       );
@@ -167,7 +165,6 @@ describe("BankOnboarding", () => {
       await user.click(starBtn);
 
       await waitFor(() => {
-        // El botón de estrella de SANTANDER ahora debe estar deshabilitado (ya es default)
         expect(
           screen.getByRole("button", { name: /marcar banco SANTANDER como principal/i }),
         ).toBeDisabled();
@@ -219,7 +216,6 @@ describe("BankOnboarding", () => {
 
       await waitFor(() => {
         expect(screen.queryByText("Galicia")).not.toBeInTheDocument();
-        // SANTANDER ahora debe ser default
         expect(
           screen.getByRole("button", { name: /marcar banco SANTANDER como principal/i }),
         ).toBeDisabled();

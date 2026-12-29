@@ -31,7 +31,6 @@ export const WebSocketProvider = ({
   const [isConnected, setIsConnected] = useState(false);
 
   useEffect(() => {
-    // CRÍTICO: Espera a que Keycloak esté inicializado y autenticado
     if (!initialized || !keycloak.authenticated || !keycloak.token) {
       return;
     }
@@ -59,7 +58,6 @@ export const WebSocketProvider = ({
               const payload = JSON.parse(message.body) as unknown;
               callbacks.forEach((cb) => cb(payload));
             } catch {
-              // mensaje malformado — ignorar silenciosamente
             }
           });
           activeSubscriptionsRef.current.set(topic, subscription);
@@ -103,12 +101,10 @@ export const WebSocketProvider = ({
             const payload = JSON.parse(message.body) as unknown;
             subscriptionsRef.current.get(topic)?.forEach((cb) => cb(payload));
           } catch {
-            // mensaje malformado — ignorar
           }
         });
         activeSubscriptionsRef.current.set(topic, subscription);
       } catch {
-        // error al suscribir — se reintentará en onConnect
       }
     }
   }, []);
@@ -127,7 +123,6 @@ export const WebSocketProvider = ({
             subscription.unsubscribe();
             activeSubscriptionsRef.current.delete(topic);
           } catch {
-            // ignorar error al desuscribir
           }
         }
       }

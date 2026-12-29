@@ -7,7 +7,6 @@ body {
   background-color: var(--completed-row-bg) !important;
 }
 
-/* Enlace "saltar al contenido": visible solo al recibir foco con el teclado. */
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -140,7 +139,6 @@ body {
   animation: fade-in 0.22s ease both;
 }
 
-/* Opacity-only entrance for list rows: no transform, so no overflow/scrollbar flash. */
 @keyframes list-row-fade-in {
   from {
     opacity: 0;
@@ -166,20 +164,17 @@ body {
     transform: none;
   }
 
-  /* Beats the inline row transition so the bulk-categorize highlight appears and fades without motion. */
   .row-highlighted {
     transition: none !important;
   }
 }
 
-/* Theme switch wipe (ThemeProvider): replace the default cross-fade. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
 
-/* FoldRow: a row being deleted folds away and the list closes the gap. */
 .fold-row {
   display: grid;
   grid-template-rows: 1fr;
@@ -189,7 +184,6 @@ body {
     opacity 0.25s ease-out;
 }
 
-/* Clip only while folding/unfolding, so hover shadows are not cut at rest. */
 .fold-row > div {
   min-height: 0;
   overflow: visible;
@@ -214,7 +208,6 @@ body {
   }
 }
 
-/* Odometer: each digit is a 0-9 column that slides to its value. */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -229,7 +222,6 @@ body {
   white-space: nowrap;
 }
 
-/* clip (unlike hidden) keeps the text baseline; the invisible 0 provides it and the width. */
 .odometer-digit {
   position: relative;
   display: inline-block;
@@ -257,7 +249,6 @@ body {
   white-space: pre;
 }
 
-/* Roll up from zero the first time the number shows. */
 @starting-style {
   .odometer-digit::before {
     transform: translateY(0);

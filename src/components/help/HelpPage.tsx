@@ -32,12 +32,9 @@ import {
 const { Title, Text, Paragraph } = Typography;
 const { useBreakpoint } = Grid;
 
-// Con búsqueda activa solo se abren las primeras coincidencias; el resto con "Mostrar todo".
 const MAX_AUTO_OPEN = 3;
-// Temas de entrada que se ofrecen cuando la búsqueda no encuentra nada.
 const FREQUENT_IDS = ["exportar-movimientos", "invitar-miembros", "roles-y-permisos"];
 
-// Mapa de iconos por key
 const ICON_MAP: Record<string, React.ReactNode> = {
   TeamOutlined: <TeamOutlined />,
   UserAddOutlined: <UserAddOutlined />,
@@ -56,7 +53,6 @@ const ICON_MAP: Record<string, React.ReactNode> = {
   SafetyOutlined: <SafetyOutlined />,
 };
 
-// Un hash mal formado (%) no debe romper la página.
 const readHash = (): string => {
   const raw = window.location.hash.slice(1);
   try {
@@ -66,7 +62,6 @@ const readHash = (): string => {
   }
 };
 
-// replaceState conserva el state del router (key/índice) para no romper su navegación.
 const writeHash = (id: string | null) => {
   const { pathname, search } = window.location;
   window.history.replaceState(window.history.state, "", `${pathname}${search}${id ? `#${id}` : ""}`);
@@ -157,7 +152,6 @@ export function HelpPage() {
   const { t } = useTranslation();
   const { isAdmin } = useUserRoles();
 
-  // El panel de administración solo existe para ADMIN; el resto de roles lo ve en "Roles y permisos".
   const groups = useMemo(
     () =>
       getHelpGroups(t)
@@ -171,7 +165,6 @@ export function HelpPage() {
     [allSections],
   );
 
-  // Con hash abre esa sección; sin hash deja abierta la primera para que no sea una pared de filas cerradas.
   const defaultOpen = (): string[] => {
     const hash = readHash();
     if (allSections.some((s) => s.id === hash)) return [hash];
@@ -179,8 +172,6 @@ export function HelpPage() {
   };
 
   const [query, setQuery] = useState("");
-  // Lo que el usuario abrió a mano se guarda aparte de lo que abre la búsqueda, para poder
-  // restaurarlo al borrarla.
   const [manualOpen, setManualOpen] = useState<string[]>(defaultOpen);
   const [searchOpen, setSearchOpen] = useState<string[]>([]);
   const pendingScroll = useRef<string | null>(null);
@@ -193,7 +184,6 @@ export function HelpPage() {
   const isSearching = normalizedQuery !== "";
   const openIds = isSearching ? searchOpen : manualOpen;
 
-  // Al cargar, lleva a la sección del hash; si el hash cambia con la página abierta, también la abre.
   useEffect(() => {
     const hash = readHash();
     if (allSections.some((s) => s.id === hash)) scrollToSection(hash);
@@ -207,7 +197,6 @@ export function HelpPage() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, [allSections]);
 
-  // Termina de llevar a la sección elegida desde el estado vacío, cuando ya se renderizó.
   useEffect(() => {
     if (pendingScroll.current) {
       scrollToSection(pendingScroll.current);
@@ -257,7 +246,6 @@ export function HelpPage() {
         className="fade-in-up"
         style={{ animationDelay: "0ms", minWidth: 0 }}
       >
-        {/* Header */}
         <Flex align="center" gap={12} style={{ marginBottom: token.marginLG }}>
           <div
             data-testid="help-header-icon"
@@ -284,8 +272,6 @@ export function HelpPage() {
           </div>
         </Flex>
 
-        {/* Búsqueda */}
-        {/* El placeholder por defecto de Ant Design (25% de opacidad) no llega a 4.5:1. */}
         <ConfigProvider theme={{ token: { colorTextPlaceholder: token.colorTextSecondary } }}>
           <Input
             allowClear
@@ -331,7 +317,6 @@ export function HelpPage() {
           </div>
         )}
 
-        {/* Grupos de secciones */}
         {visibleGroups.map((group) => {
           const groupIds = group.sections.map((s) => s.id);
           return (

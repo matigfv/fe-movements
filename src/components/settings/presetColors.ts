@@ -1,8 +1,3 @@
-/**
- * Paleta de colores predefinidos para categorías.
- * Basado en la paleta de colores de Ant Design.
- * Los nombres se traducen en el componente vía settings.colorPicker.colors.*
- */
 export const PRESET_COLORS = [
   { key: "red", value: "#f5222d" },
   { key: "darkOrange", value: "#fa541c" },

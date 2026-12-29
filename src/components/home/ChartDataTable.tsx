@@ -9,7 +9,6 @@ type ChartViewToggleProps = {
   onToggle: () => void;
 };
 
-/** Link-style button that swaps a chart for its data table (and back). */
 export function ChartViewToggle({ showingTable, onToggle }: ChartViewToggleProps) {
   const { t } = useTranslation();
   return (
@@ -26,7 +25,6 @@ type ChartDataTableProps = {
   rowKey: string;
 };
 
-/** Small table twin of a chart; the region name tells assistive tech what it mirrors. */
 export default function ChartDataTable({
   label,
   columns,

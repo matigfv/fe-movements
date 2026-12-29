@@ -1,5 +1,5 @@
 import { createRootRouteWithContext, Outlet } from "@tanstack/react-router";
-import { Layout, Grid } from "antd"; // 👈 Importar Grid
+import { Layout, Grid } from "antd";
 import { Content, Footer } from "antd/es/layout/layout";
 import NavHeader from "@/components/NavHeader";
 import type { QueryClient } from "@tanstack/react-query";
@@ -49,10 +49,6 @@ function RootComponent() {
   const { data: currentUser } = useCurrentUser();
   const showChrome = !auth.firstLogin;
 
-  // Compuerta a pantalla completa: mientras haya un cierre de mes pendiente (metadata.
-  // pendingMonthlySummary, que api-movements computa en /users/me), no importa en qué ruta
-  // esté el usuario — se muestra el flujo de cierre en lugar de cualquier otra cosa. Después
-  // del onboarding (firstLogin) para no pisar ese flujo.
   const pendingMonthClose = !auth.firstLogin
     ? currentUser?.metadata?.pendingMonthlySummary ?? null
     : null;

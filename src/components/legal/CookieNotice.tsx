@@ -11,10 +11,6 @@ function wasDismissed() {
   }
 }
 
-/**
- * Aviso informativo, no de consentimiento: la app solo usa almacenamiento necesario. Si se suma
- * analítica o publicidad, hace falta un banner con aceptar y rechazar.
- */
 export default function CookieNotice() {
   const { t } = useTranslation();
   const [dismissed, setDismissed] = useState(wasDismissed);
@@ -26,7 +22,6 @@ export default function CookieNotice() {
     try {
       localStorage.setItem(STORAGE_KEY, "1");
     } catch {
-      // sin storage disponible: el aviso vuelve a mostrarse en la próxima visita
     }
   };
 

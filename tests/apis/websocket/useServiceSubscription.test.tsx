@@ -8,8 +8,6 @@ import type { EventWrapper } from "@/apis/websocket/EventWrapper";
 import { EventType } from "@/apis/websocket/EventWrapper";
 import { useServiceSubscription } from "@/apis/websocket/useServiceSubscription";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@/apis/hooks/useWorkspaces", () => ({
   useWorkspaces: vi.fn(),
 }));
@@ -20,8 +18,6 @@ vi.mock("@/apis/websocket/WebSocketProvider", () => ({
 
 import { useWorkspaces } from "@/apis/hooks/useWorkspaces";
 import { useWebSocket } from "@/apis/websocket/WebSocketProvider";
-
-// ── Helpers ────────────────────────────────────────────────────────────────
 
 function makeWsMock() {
   const subscriptions = new Map<string, (event: EventWrapper<unknown>) => void>();
@@ -46,8 +42,6 @@ function makeWrapper(queryClient: QueryClient) {
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 }
-
-// ── Fixtures ───────────────────────────────────────────────────────────────
 
 const memberships: Workspace[] = [
   {
@@ -79,8 +73,6 @@ function makeService(id: number, overrides?: Partial<Service>): Service {
     ...overrides,
   };
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("useServiceSubscription", () => {
   let queryClient: QueryClient;
@@ -122,7 +114,6 @@ describe("useServiceSubscription", () => {
       `/topic/servicios/${memberships[0].workspaceId}/remove`,
       expect.any(Function),
     );
-    // 2 memberships × 3 topics = 6
     expect(wsMock.subscribe).toHaveBeenCalledTimes(6);
   });
 
@@ -277,7 +268,6 @@ describe("useServiceSubscription", () => {
     });
 
     const newService = makeService(3);
-    // Cast to any to simulate an unknown event type
     const event = {
       eventType: "UNKNOWN_EVENT" as EventWrapper<Service>["eventType"],
       message: newService,

@@ -51,7 +51,6 @@ export default function CategoryPieChart({
     [data],
   );
 
-  // Currency and period live in a collapsed filter panel: surface them here.
   const [from, to] = filters.dates.map((d) => dayjs(d).locale("es"));
   const period = from.isSame(to, "month")
     ? from.format("MMMM YYYY")
@@ -176,7 +175,6 @@ export default function CategoryPieChart({
               <Cell key={item.name} fill={colorMap[item.name]} />
             ))}
           </Pie>
-          {/* Total central */}
           <text
             x="50%"
             y="46%"

@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
 
-// jsdom has no layout, so recharts renders nothing. These stubs render children and
-// call the Tooltip formatter so tests can assert how amounts are printed.
 const passthrough = ({ children }: { children?: ReactNode }) => <div>{children}</div>;
 
 export const rechartsStub = {
@@ -14,7 +12,6 @@ export const rechartsStub = {
   Line: ({ dataKey, stroke }: { dataKey: string; stroke?: string }) => (
     <i data-testid={`line-${dataKey}`} data-stroke={stroke} />
   ),
-  // Fixed fake geometry: y = 300 - value / 10, so series with small values end close together.
   usePlotArea: () => ({ x: 0, y: 0, width: 500, height: 300 }),
   useXAxisScale: () => () => 400,
   useYAxisScale: () => (v: number) => 300 - v / 10,

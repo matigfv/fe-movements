@@ -35,9 +35,6 @@ const queryClient = new QueryClient({
   },
 });
 
-// El router se crea una sola vez como singleton fuera de cualquier componente.
-// El contexto se actualiza via router.update() + router.invalidate() cuando
-// el estado de auth cambia, evitando que los guards queden con el contexto frozen.
 const router = createRouter({
   routeTree,
   context: {
@@ -60,19 +57,11 @@ function RouterWithAuth() {
   const { data: currentUser, isSuccess: userReady } = useCurrentUser();
   const firstLogin = currentUser?.metadata?.isFirstLogin ?? false;
 
-  // authRef permite leer el valor actual de auth dentro del efecto sin convertirlo
-  // en dependencia reactiva — el objeto cambia de referencia en cada render aunque
-  // sus valores primitivos (loading, authenticated) sean los mismos.
   const authRef = useRef(auth);
   useLayoutEffect(() => {
     authRef.current = auth;
   });
 
-  // Cada vez que el estado de auth cambia (loading, firstLogin, authenticated)
-  // actualizamos el contexto del router y lo invalidamos para que los beforeLoad
-  // guards se re-ejecuten con los valores correctos.
-  // IMPORTANTE: solo invalidamos cuando auth Y useCurrentUser están listos para
-  // evitar que los guards corran con firstLogin=false antes de que /me resuelva.
   useEffect(() => {
     const currentAuth = authRef.current;
     router.update({
@@ -99,7 +88,6 @@ function ThemedApp() {
       token: {
         fontFamily: "Inter",
         borderRadius: 10,
-        // Los valores por defecto (45 % y 25 % de opacidad) no llegan al contraste 4.5:1 de WCAG AA.
         colorTextDescription: isDark ? "rgba(255, 255, 255, 0.65)" : "rgba(0, 0, 0, 0.65)",
         colorTextPlaceholder: isDark ? "rgba(255, 255, 255, 0.55)" : "rgba(0, 0, 0, 0.55)",
       },

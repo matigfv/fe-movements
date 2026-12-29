@@ -131,8 +131,6 @@ describe("MovementActionButtons", () => {
     await user.keyboard("{Enter}");
     const menu = await screen.findByRole("menu");
 
-    // Tab moves focus from the trigger into the open menu (rc-dropdown accessibility hook).
-    // Item activation by arrow keys is not asserted: rc-menu skips items without layout in jsdom.
     await user.tab();
     expect(menu).toHaveFocus();
   });

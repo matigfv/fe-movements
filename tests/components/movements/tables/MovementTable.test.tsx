@@ -12,8 +12,6 @@ import type { MovementFilters } from "@/routes/movements";
 import { TypeEnum } from "@/enums/TypeEnum";
 import MovementTable from "@/components/movements/tables/MovementTable";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@/apis/websocket/WebSocketProvider", () => ({
   useWebSocket: vi.fn(() => ({
     isConnected: false,
@@ -26,10 +24,6 @@ vi.mock("@/apis/hooks/useWorkspaces", () => ({
   useWorkspaces: vi.fn(() => ({ data: [], isSuccess: true })),
 }));
 
-// Reemplaza el hook de borrado deshacible por una versión síncrona (sin
-// esperar los 7s reales) que sigue siendo reactiva (isPending refleja el
-// estado inmediatamente tras requestDelete/requestDeleteMany), y expone spies
-// para verificar con qué argumentos se la invoca.
 const requestDeleteSpy = vi.fn();
 const requestDeleteManySpy = vi.fn();
 
@@ -55,8 +49,6 @@ vi.mock("@/utils/useUndoableDelete", () => ({
     };
   },
 }));
-
-// ── Fixtures ────────────────────────────────────────────────────────────────
 
 const defaultFilters: MovementFilters = {
   description: null,
@@ -105,8 +97,6 @@ function makePageResponse(movements: Movement[]): PageResponse<Movement> {
   };
 }
 
-// ── MSW server ─────────────────────────────────────────────────────────────
-
 const emptyPageResponse = makePageResponse([]);
 const filledPageResponse = makePageResponse([makeMovement(1), makeMovement(2)]);
 
@@ -120,8 +110,6 @@ beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
 function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -132,8 +120,6 @@ function makeWrapper() {
     </QueryClientProvider>
   );
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("MovementTable", () => {
   afterEach(() => {

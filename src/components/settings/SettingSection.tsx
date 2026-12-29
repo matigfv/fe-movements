@@ -7,14 +7,12 @@ interface SettingSectionProps {
   icon: ReactNode;
   title: ReactNode;
   subtitle?: ReactNode;
-  /** Right-aligned action area of the header (e.g. an "Agregar" button). */
   extra?: ReactNode;
   loading?: boolean;
   style?: CSSProperties;
   children?: ReactNode;
 }
 
-/** Shared header + body for every card of the settings screen, so they all look alike. */
 export function SettingSection({
   icon,
   title,
@@ -74,7 +72,6 @@ export function SettingSection({
   );
 }
 
-/** Tinted "default" pill shared by the bank and currency rows. */
 export function DefaultPill({ children }: { children: ReactNode }) {
   const { token } = theme.useToken();
   return (

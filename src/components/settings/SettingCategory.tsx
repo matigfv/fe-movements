@@ -58,13 +58,11 @@ function CategoryCard({
   const { token } = theme.useToken();
   const { t } = useTranslation();
 
-  // Usar iconName e iconColor de la categoría, o defaults si no están definidos
   const iconElement = useMemo(() => {
     const IconComponent = getIconComponent(category.iconName ?? "TagOutlined");
     return React.createElement(IconComponent);
   }, [category.iconName]);
 
-  // El color es dato de la categoría (la identifica en el resto de la app): se mantiene, sin gradiente ni glow.
   const iconColor = category.iconColor ?? token.colorPrimary;
 
   return (
@@ -149,7 +147,6 @@ function CategoryCard({
 }
 
 export function SettingCategory() {
-  // Las categorías se obtienen del workspace activo del usuario (DEFAULT_WORKSPACE)
   const { data: categories = [], isLoading } = useCategory();
   const addCategoryMutation = useAddCategory();
   const deleteCategoryMutation = useDeleteCategory();
@@ -164,11 +161,9 @@ export function SettingCategory() {
   const { data: currentUser } = useCurrentUser();
   const labels = getEntityLabels(currentUser?.userType ?? null, t);
 
-  // Estado para el modal de edición
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
-  // null = el usuario todavía no decidió: el form queda abierto solo si no hay categorías.
   const [showForm, setShowForm] = useState<boolean | null>(null);
   const formOpen = showForm ?? (!isLoading && categories.length === 0);
 
@@ -261,7 +256,6 @@ export function SettingCategory() {
 
       <SettingCategoryMigrate />
 
-      {/* Modal de edición */}
       <CategoryEditModal
         category={editingCategory}
         open={isEditModalOpen}

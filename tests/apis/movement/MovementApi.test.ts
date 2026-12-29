@@ -6,12 +6,6 @@ import { getExpenseApi, uploadExpense, updateExpense } from "@/apis/movement/Mov
 import type { CreateMovementForm } from "@/models/Movement";
 import { DEFAULT_MOVEMENT_FILTERS } from "@/utils/movementFilters";
 
-// ── Helpers ─────────────────────────────────────────────────────────────────
-
-/**
- * Construye un CreateMovementForm con la fecha indicada.
- * `date` debe ser un objeto Date con la fecha local deseada.
- */
 function makeForm(date: Date): CreateMovementForm {
   return {
     bank: "GALICIA",
@@ -23,8 +17,6 @@ function makeForm(date: Date): CreateMovementForm {
     categories: ["Supermercado"],
   };
 }
-
-// ── Captura del payload enviado al backend ───────────────────────────────────
 
 let capturedCreateBody: Record<string, unknown> = {};
 let capturedUpdateBody: Record<string, unknown> = {};
@@ -53,13 +45,10 @@ afterEach(() => {
 });
 afterAll(() => server.close());
 
-// ── Tests ────────────────────────────────────────────────────────────────────
-
 describe("ExpenseApi — serialización de fechas", () => {
   describe("uploadExpense (crear movimiento)", () => {
     it("envía la fecha en formato YYYY-MM-DD usando la hora local del dispositivo", async () => {
-      // Fecha local: 31 de marzo de 2026 a las 23:50 (caso crítico para UTC-X)
-      const localDate = new Date(2026, 2, 31, 23, 50, 0); // mes 2 = marzo (0-indexed)
+      const localDate = new Date(2026, 2, 31, 23, 50, 0);
       const form = makeForm(localDate);
 
       await uploadExpense(form);
@@ -68,18 +57,17 @@ describe("ExpenseApi — serialización de fechas", () => {
     });
 
     it("no envía timestamp ni tiempo en la fecha", async () => {
-      const localDate = new Date(2026, 5, 15, 14, 0, 0); // 15 jun 2026 14:00
+      const localDate = new Date(2026, 5, 15, 14, 0, 0);
       const form = makeForm(localDate);
 
       await uploadExpense(form);
 
-      // La fecha enviada debe ser solo YYYY-MM-DD, sin T ni Z
       expect(typeof capturedCreateBody.date).toBe("string");
       expect(capturedCreateBody.date as string).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     });
 
     it("coincide con dayjs(date).format('YYYY-MM-DD') — la fecha del calendario local", async () => {
-      const localDate = new Date(2026, 0, 1, 0, 30, 0); // 1 ene 2026 a las 00:30 local
+      const localDate = new Date(2026, 0, 1, 0, 30, 0);
       const expectedDate = dayjs(localDate).format("YYYY-MM-DD");
       const form = makeForm(localDate);
 
@@ -91,7 +79,7 @@ describe("ExpenseApi — serialización de fechas", () => {
 
   describe("updateExpense (actualizar movimiento)", () => {
     it("envía la fecha en formato YYYY-MM-DD usando la hora local del dispositivo", async () => {
-      const localDate = new Date(2026, 2, 31, 23, 50, 0); // 31 mar 2026 23:50 local
+      const localDate = new Date(2026, 2, 31, 23, 50, 0);
       const form = makeForm(localDate);
 
       await updateExpense(99, form);
@@ -100,7 +88,7 @@ describe("ExpenseApi — serialización de fechas", () => {
     });
 
     it("no envía timestamp ni tiempo en la fecha", async () => {
-      const localDate = new Date(2026, 11, 25, 9, 0, 0); // 25 dic 2026
+      const localDate = new Date(2026, 11, 25, 9, 0, 0);
       const form = makeForm(localDate);
 
       await updateExpense(99, form);
@@ -110,7 +98,7 @@ describe("ExpenseApi — serialización de fechas", () => {
     });
 
     it("coincide con dayjs(date).format('YYYY-MM-DD') — la fecha del calendario local", async () => {
-      const localDate = new Date(2026, 0, 1, 0, 30, 0); // 1 ene 2026 a las 00:30 local
+      const localDate = new Date(2026, 0, 1, 0, 30, 0);
       const expectedDate = dayjs(localDate).format("YYYY-MM-DD");
       const form = makeForm(localDate);
 

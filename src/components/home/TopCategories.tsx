@@ -24,7 +24,6 @@ export default function TopCategories() {
   const { token } = theme.useToken();
   const { t } = useTranslation();
 
-  // Obtener moneda por defecto del usuario
   const { data: currencies = [] } = useCurrency();
   const { data: defaultCurrency } = useUserDefault("DEFAULT_CURRENCY");
 
@@ -34,7 +33,6 @@ export default function TopCategories() {
     return (symbol as CurrencyEnum) ?? CurrencyEnum.ARS;
   }, [currencies, defaultCurrency]);
 
-  // Filtros para el mes actual
   const filters = useMemo(
     () => ({
       currency: currencySymbol,
@@ -46,11 +44,9 @@ export default function TopCategories() {
 
   const { data = [], isFetching } = useBalanceSeparateByCategory(filters);
 
-  // Top 5 categorías con más gastos
   const topCategories = useMemo(() => {
     const sorted = [...data].sort((a, b) => b.total - a.total).slice(0, 5);
     const total = sorted.reduce((sum, item) => sum + item.total, 0);
-    // Map built from the full list (not the top 5) so colors match the donut.
     const colorMap = buildCategoryColorMap(
       data.map((d) => d.category),
       getChartColors(token),
@@ -150,7 +146,6 @@ export default function TopCategories() {
               justify="space-between"
             >
               <Flex align="center" gap={12} style={{ flex: 1, minWidth: 0 }}>
-                {/* Color badge */}
                 <div
                   style={{
                     width: 8,
@@ -160,14 +155,12 @@ export default function TopCategories() {
                     flexShrink: 0,
                   }}
                 />
-                {/* Ranking */}
                 <Text
                   type="secondary"
                   style={{ fontSize: 13, width: 20, flexShrink: 0 }}
                 >
                   {index + 1}.
                 </Text>
-                {/* Categoría */}
                 <Text
                   strong
                   style={{
@@ -182,7 +175,6 @@ export default function TopCategories() {
                   {item.category}
                 </Text>
               </Flex>
-              {/* Monto y porcentaje */}
               <Flex align="baseline" gap={6} style={{ flexShrink: 0 }}>
                 <Text strong style={{ fontSize: 15, fontVariantNumeric: "tabular-nums" }}>
                   <Odometer value={formatAmount(item.total, currencySymbol)} />

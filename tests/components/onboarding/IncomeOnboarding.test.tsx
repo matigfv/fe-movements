@@ -7,8 +7,6 @@ import type { ReactNode } from "react";
 import IncomeOnboarding from "@/components/onboarding/IncomeOnboarding";
 import type { OnboardingBankEntry, OnboardingCurrencyEntry, OnboardingWorkspaceEntry } from "@/apis/onboarding/OnboardingApi";
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
 function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } },
@@ -39,8 +37,6 @@ function renderIngreso(
     { wrapper: makeWrapper() },
   );
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("IncomeOnboarding", () => {
   describe("render inicial", () => {
@@ -98,7 +94,6 @@ describe("IncomeOnboarding", () => {
         ],
       });
 
-      // El label del campo Banco debe estar presente
       expect(screen.getByText("Banco")).toBeInTheDocument();
     });
 

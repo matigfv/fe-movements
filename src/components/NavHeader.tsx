@@ -89,7 +89,6 @@ const getNavItems = (userType: UserTypeEnum | null, t: TFunction): SideBarItem[]
   ];
 };
 
-// Items que van en el dropdown del usuario
 const getUserMenuItems = (t: TFunction): SideBarItem[] => [
   {
     key: "settings",
@@ -203,8 +202,6 @@ function ProfileTile({ icon, label, onClick }: Omit<ProfileMenuItemProps, "dange
   );
 }
 
-// ── NavSlider ──────────────────────────────────────────────────────────────
-
 interface NavSliderProps {
   items: SideBarItem[];
   activeKey: string;
@@ -231,11 +228,9 @@ function NavSlider({ items, activeKey, onSelect, token, onRefRegister }: NavSlid
     }
 
     if (!mountedRef.current) {
-      // Primera vez: posicionar sin transición
       bar.style.transition = "none";
       bar.style.left = `${el.offsetLeft}px`;
       bar.style.width = `${el.offsetWidth}px`;
-      // Forzar reflow para que el siguiente cambio de transition se aplique
       bar.getBoundingClientRect();
       bar.style.transition =
         "left 0.35s cubic-bezier(0.25, 1, 0.5, 1), width 0.35s cubic-bezier(0.25, 1, 0.5, 1)";
@@ -298,7 +293,6 @@ function NavSlider({ items, activeKey, onSelect, token, onRefRegister }: NavSlid
         );
       })}
 
-      {/* Sliding indicator bar */}
       <div
         ref={barRef}
         style={{
@@ -315,8 +309,6 @@ function NavSlider({ items, activeKey, onSelect, token, onRefRegister }: NavSlid
     </nav>
   );
 }
-
-// ── NavHeader ──────────────────────────────────────────────────────────────
 
 export default function NavHeader() {
   const { t } = useTranslation();
@@ -336,18 +328,15 @@ export default function NavHeader() {
 
   useNotificationSubscription();
 
-  // Nombre y email del usuario - usa currentUser con fallback
   const displayName = currentUser ? getUserDisplayName(currentUser) : null;
   const email = currentUser?.email;
 
-  // Generar items de navegación dinámicamente según el tipo de usuario
   const navItems = useMemo(
     () => getNavItems(currentUser?.userType ?? null, t),
     [currentUser?.userType, t],
   );
   const userMenuItems = useMemo(() => getUserMenuItems(t), [t]);
 
-  // Tour state and refs
   const [tourOpen, setTourOpen] = useState(false);
   const navRefsMap = useRef<Record<string, HTMLButtonElement | null>>({});
 
@@ -358,12 +347,10 @@ export default function NavHeader() {
     [],
   );
 
-  // Show tour only on desktop when user hasn't seen it
   const shouldShowTour = !isMobile && currentUser?.metadata?.hasSeenTour === false;
 
   useEffect(() => {
     if (shouldShowTour && !tourOpen) {
-      // Small delay for DOM to be ready
       const timer = setTimeout(() => setTourOpen(true), 500);
       return () => clearTimeout(timer);
     }
@@ -376,9 +363,6 @@ export default function NavHeader() {
   const userMenuVisible = userMenuItems.filter(
     (item) => !item.roles?.length || hasAnyRole(...(item.roles ?? [])),
   );
-  // En el popover de perfil (desktop), "admin" se muestra en su propia fila debajo de
-  // Apps en vez de junto con el resto de los tiles — en el drawer mobile (sin sección de
-  // Apps) sigue yendo mezclado con el resto de userMenuVisible.
   const desktopUserMenuTiles = userMenuVisible.filter((item) => item.key !== "admin");
   const adminMenuItem = userMenuVisible.find((item) => item.key === "admin");
 
@@ -546,7 +530,6 @@ export default function NavHeader() {
           height: 56,
         }}
       >
-        {/* Mobile: hamburger + logo + avatar */}
         {isMobile ? (
           <>
             <Button
@@ -582,7 +565,6 @@ export default function NavHeader() {
           </>
         ) : (
           <>
-            {/* Desktop: logo izquierda + workspace selector + nav centrado + avatar */}
             <Flex style={{ flex: 1 }} align="center" gap={12}>
               <button
                 onClick={() => router.navigate({ to: "/" })}
@@ -618,7 +600,6 @@ export default function NavHeader() {
         )}
       </Header>
 
-      {/* Mobile Drawer */}
       <Drawer
         title={
           <Flex vertical>
@@ -686,7 +667,6 @@ export default function NavHeader() {
         </div>
       </Drawer>
 
-      {/* Navigation Tour */}
       {shouldShowTour && (
         <NavTour
           open={tourOpen}

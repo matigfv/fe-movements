@@ -48,7 +48,6 @@ interface Draft {
   incomeDraft: Partial<OnboardingIngresoForm>;
 }
 
-// Un refresh o una interrupción no deberían borrar lo que el usuario ya cargó.
 function loadDraft(): Draft | null {
   try {
     const raw = sessionStorage.getItem(STORAGE_KEY);
@@ -62,7 +61,6 @@ function saveDraft(draft: Draft) {
   try {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
   } catch {
-    // sin storage disponible: el asistente funciona igual, solo no se restaura
   }
 }
 
@@ -70,7 +68,6 @@ function clearDraft() {
   try {
     sessionStorage.removeItem(STORAGE_KEY);
   } catch {
-    // nada que limpiar
   }
 }
 
@@ -96,14 +93,11 @@ function RouteComponent() {
   const { t } = useTranslation();
   const labels = getEntityLabels(formData.userType ?? null, t);
 
-  // "Todo listo" es el camino corto: termina ahí. "Personalizar" suma los pasos de configuración.
   const keys: StepKey[] = customize
     ? ["intro", "profile", "ready", ...CUSTOM_STEPS, "income"]
     : ["intro", "profile", "ready"];
   const currentStep = Math.max(keys.indexOf(stepKey), 0);
 
-  // En Personalizar, "Todo listo" es la bifurcación, no un hito: no aparece en la barra de pasos.
-  // Si el usuario vuelve a esa pantalla, la barra queda marcada en Perfil.
   const displayKeys = customize ? keys.filter((k) => k !== "ready") : keys;
   const displayStep = Math.max(
     displayKeys.indexOf(stepKey === "ready" ? "profile" : stepKey),
@@ -122,7 +116,6 @@ function RouteComponent() {
     goTo(keys[currentStep + 1], "forward", { formData: merged });
   };
 
-  // Volver conserva lo que el usuario cargó en el paso que deja.
   const handlePrev = (values?: Partial<OnboardingForm>) => {
     const merged = { ...formData, ...values };
     if (values) setFormData(merged);
@@ -143,13 +136,8 @@ function RouteComponent() {
       try {
         await keycloak.updateToken(0);
       } catch {
-        // token refresh no crítico, continuar igual
       }
       await queryClient.invalidateQueries({ queryKey: CURRENT_USER_QUERY_KEY });
-      // Actualizamos el contexto del router de forma síncrona antes de navegar:
-      // si esperáramos a que el efecto de RouterWithAuth (App.tsx) detecte el
-      // refetch de useCurrentUser, hay una carrera en la que el guard de "/"
-      // todavía ve firstLogin=true y redirige de nuevo a /onboarding.
       router.update({
         context: {
           ...router.options.context,
@@ -161,7 +149,6 @@ function RouteComponent() {
     },
   });
 
-  // Sin respuesta del servidor es un problema de conexión; con respuesta, el backend rechazó los datos.
   const submitErrorMessage =
     finishMutation.error && isAxiosError(finishMutation.error) && finishMutation.error.response
       ? t("onboarding.income.submitErrorServer")
@@ -196,7 +183,6 @@ function RouteComponent() {
     finishMutation.mutate(finalData);
   };
 
-  // "Terminar ahora con esto": envía lo cargado hasta acá, con valores por defecto para el resto.
   const handleFinishNow = (values: Partial<OnboardingForm>) => {
     const merged = { ...formData, ...values };
     setFormData(merged);
@@ -298,7 +284,6 @@ function RouteComponent() {
   return (
     <Row justify="center">
       <Col xs={24} sm={22} md={19} lg={16}>
-        {/* Los placeholders por defecto de Ant Design (25% de opacidad) no llegan a 4.5:1. */}
         <ConfigProvider
           theme={{
             token: {

@@ -46,7 +46,6 @@ describe("useMovement", () => {
 
     await waitFor(() => expect(result.current.data).toEqual(page(1)));
 
-    // El usuario escribe una letra: nueva query, todavía sin respuesta.
     rerender({ filters: { ...baseFilters, description: "c" } });
 
     expect(result.current.isLoading).toBe(false);

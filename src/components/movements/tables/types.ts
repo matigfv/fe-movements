@@ -11,7 +11,6 @@ export interface FormattedMovement extends Movement {
   typeIndicator: React.ReactNode;
   amountSign: string;
   isPendingRemoval: boolean;
-  /** Briefly true for rows just changed by a bulk categorize. */
   isHighlighted?: boolean;
 }
 
@@ -21,14 +20,11 @@ export interface MovementTableViewProps {
   getCardStyle: (record: FormattedMovement) => React.CSSProperties;
   selectedIds: Set<number>;
   onToggleSelect: (id: number) => void;
-  /** True when every selectable (non-pending) row on the page is selected. */
   allSelected: boolean;
-  /** True when at least one row is selected. */
   someSelected: boolean;
   onToggleSelectAll: () => void;
   expandedIds: Set<number>;
   onToggleExpand: (id: number) => void;
   animateEntrance: boolean;
-  /** Rendered under the empty message (e.g. a clear-filters button). */
   emptyAction?: React.ReactNode;
 }

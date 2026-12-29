@@ -19,9 +19,9 @@ export default tseslint.config([
       ecmaVersion: 2020,
       globals: globals.browser,
     },
+    rules: { 'no-empty': ['error', { allowEmptyCatch: true }] },
   },
   {
-    // Los archivos de rutas de TanStack Router exportan `Route` además del componente, por diseño.
     files: ['src/routes/**/*.{ts,tsx}'],
     rules: { 'react-refresh/only-export-components': 'off' },
   },

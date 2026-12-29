@@ -44,7 +44,6 @@ export default function WorkspaceOnboarding({ initialValues, onNext, onPrev, onF
   const isDuplicate = (name: string) =>
     workspaces.some((w) => w.name.toLowerCase() === name.toLowerCase());
 
-  // Incluye el texto escrito pero aún no agregado, si es válido y no duplicado
   const collectWorkspaces = () => {
     const pending = ((form.getFieldValue("name") as string | undefined) ?? "").trim();
     if (!pending || !NAME_REGEX.test(pending) || isDuplicate(pending)) {
@@ -64,7 +63,6 @@ export default function WorkspaceOnboarding({ initialValues, onNext, onPrev, onF
         ]);
         return;
       }
-      // El primero que se agrega es default automáticamente
       setWorkspaces((prev) => [
         ...prev,
         { name: trimmed, isDefault: prev.length === 0 },
@@ -76,7 +74,6 @@ export default function WorkspaceOnboarding({ initialValues, onNext, onPrev, onF
   const handleRemove = (name: string) => {
     setWorkspaces((prev) => {
       const filtered = prev.filter((w) => w.name !== name);
-      // Si borramos el default y quedan workspaces, el primero pasa a ser default
       const hadDefault = prev.find((w) => w.name === name)?.isDefault;
       if (hadDefault && filtered.length > 0) {
         return filtered.map((w, i) => ({ ...w, isDefault: i === 0 }));
@@ -153,7 +150,6 @@ export default function WorkspaceOnboarding({ initialValues, onNext, onPrev, onF
         </Row>
       </Form>
 
-      {/* Lista de workspaces agregados */}
       <div
         style={{
           minHeight: 80,

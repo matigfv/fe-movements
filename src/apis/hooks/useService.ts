@@ -22,7 +22,6 @@ export const useSubscription = () =>
     staleTime: 5 * 60 * 1000,
   });
 
-// Servicios sin pagar de un mes puntual — usado por el paso de conciliación del cierre de mes.
 export const useUnpaidSubscriptions = (year: number, month: number) =>
   useQuery({
     queryKey: [...UNPAID_SERVICE_KEY, year, month],
@@ -38,7 +37,6 @@ export const usePayService = () => {
   const { t } = useTranslation();
   return useMutation({
     mutationFn: (service: Service) => paySubscriptionApi(service),
-    // Returned so the mutation settles after the refetch: the card keeps its optimistic paid state until then.
     onSuccess: () => queryClient.invalidateQueries({ queryKey: SERVICE_KEY }),
     onError: (err) => {
       console.error("Error pagando el servicio:", err);
@@ -75,7 +73,6 @@ export const useAddService = (options?: {
   });
 };
 
-// Delete failures are surfaced by `useUndoableDelete` (common.undo.deleteFailed); notifying here too would duplicate it.
 export const useDeleteService = () =>
   useMutation({
     mutationFn: (service: Service) => deleteSubscriptionApi(service),

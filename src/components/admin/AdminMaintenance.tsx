@@ -44,12 +44,6 @@ const CRON_JOBS: CronJobConfig[] = [
   },
 ];
 
-/**
- * Panel para que usuarios ADMIN disparen manualmente los crons del sistema.
- *
- * Llama a POST /v1/admin/crons/{jobId} — protegido con ROLE_ADMIN en el backend
- * (ver SecurityConfiguration) además del guard de rol en la ruta /admin.
- */
 export default function AdminMaintenance() {
   const { token } = theme.useToken();
   const { t } = useTranslation();

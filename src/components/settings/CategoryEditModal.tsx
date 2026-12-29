@@ -33,7 +33,6 @@ function CategoryEditModalContent({
   const { t } = useTranslation();
   const updateCategoryMutation = useUpdateCategory();
 
-  // Valores iniciales derivados de category
   const initialValues = useMemo(
     () => ({
       description: category.description,
@@ -45,7 +44,6 @@ function CategoryEditModalContent({
 
   const [form] = Form.useForm<CategoryEditForm>();
 
-  // Obtener valores actuales del form para vista previa
   const formValues = Form.useWatch([], form);
   const previewIcon = formValues?.iconName ?? initialValues.iconName;
   const previewColor = formValues?.iconColor ?? initialValues.iconColor;
@@ -88,7 +86,6 @@ function CategoryEditModalContent({
       <Divider style={{ margin: "12px 0 20px 0" }} />
 
       <Form form={form} layout="vertical" onFinish={handleSubmit} initialValues={initialValues}>
-        {/* Vista previa */}
         <div
           style={{
             marginBottom: 24,
@@ -125,7 +122,6 @@ function CategoryEditModalContent({
           </div>
         </div>
 
-        {/* Nombre de la categoría */}
         <Form.Item
           name="description"
           label={t("settings.categoryEditModal.nameLabel")}
@@ -145,7 +141,6 @@ function CategoryEditModalContent({
           />
         </Form.Item>
 
-        {/* Selector de color */}
         <Form.Item name="iconColor" label=" ">
           <ColorPicker
             value={previewColor}
@@ -155,7 +150,6 @@ function CategoryEditModalContent({
           />
         </Form.Item>
 
-        {/* Selector de ícono */}
         <Form.Item name="iconName" label=" ">
           <IconPicker
             value={previewIcon}
@@ -166,7 +160,6 @@ function CategoryEditModalContent({
           />
         </Form.Item>
 
-        {/* Botones */}
         <Flex gap={8} justify="flex-end" style={{ marginTop: 24 }}>
           <Button onClick={handleCancel} disabled={updateCategoryMutation.isPending}>
             {t("settings.categoryEditModal.cancelButton")}
@@ -198,7 +191,7 @@ export function CategoryEditModal({
       footer={null}
       width={600}
       destroyOnHidden
-      key={category?.id} // Force re-mount cuando cambia la categoría
+      key={category?.id}
     >
       {category && (
         <CategoryEditModalContent category={category} onClose={onClose} />

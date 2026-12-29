@@ -1,6 +1,5 @@
 import type { MovementFilters } from "@/routes/movements";
 
-/** The filters worth remembering per workspace (description and the Actuales/Históricos tab are not). */
 export type PersistedMovementFilters = Pick<
   MovementFilters,
   "type" | "bank" | "categories" | "currency"
@@ -20,7 +19,6 @@ export const DEFAULT_MOVEMENT_FILTERS: MovementFilters = {
 export const movementFiltersStorageKey = (workspaceId: number | string) =>
   `movements.filters.${workspaceId}`;
 
-/** Number of non-empty filter groups. `isLive` is a view switch, not a filter. */
 export function countActiveFilters(filters: MovementFilters): number {
   return (
     (filters.description ? 1 : 0) +
@@ -32,7 +30,6 @@ export function countActiveFilters(filters: MovementFilters): number {
   );
 }
 
-/** Resets every filter group but keeps the selected tab. */
 export function clearMovementFilters(filters: MovementFilters): MovementFilters {
   return {
     ...DEFAULT_MOVEMENT_FILTERS,
@@ -49,7 +46,6 @@ export function toPersistedFilters(filters: MovementFilters): PersistedMovementF
 const asStrings = (value: unknown): string[] =>
   Array.isArray(value) ? value.filter((v): v is string => typeof v === "string") : [];
 
-/** Storage content is untrusted: anything malformed falls back to the defaults. */
 export function restoreFilters(stored: unknown): MovementFilters {
   if (typeof stored !== "object" || stored === null) return DEFAULT_MOVEMENT_FILTERS;
   const s = stored as Record<string, unknown>;

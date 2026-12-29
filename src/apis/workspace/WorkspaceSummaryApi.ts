@@ -15,7 +15,6 @@ export const getWorkspaceMonthlySummary = (
     })
     .then((r) => r.data);
 
-// Desglose "por usuario" — solo miembros con al menos un movimiento ese mes.
 export const getWorkspaceMonthlySummaryByUser = (
   workspaceId: number,
   year: number,
@@ -28,8 +27,6 @@ export const getWorkspaceMonthlySummaryByUser = (
     )
     .then((r) => r.data);
 
-// Marca el cierre de ese mes como visto para el usuario autenticado. A partir de acá,
-// GET /users/me deja de devolverlo en metadata.pendingMonthlySummary.
 export const markMonthlySummarySeen = (
   workspaceId: number,
   year: number,

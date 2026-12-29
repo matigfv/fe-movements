@@ -42,7 +42,6 @@ function toMovementForm(movement: Movement, categories: string[]): CreateMovemen
 interface MovementTableProps {
   filters: MovementFilters;
   onStateChange?: (state: { isLoading: boolean; hasMovements: boolean }) => void;
-  /** Resets the filters; offered in the empty state that filters caused. */
   onClearFilters?: () => void;
 }
 
@@ -56,7 +55,6 @@ export default function MovementTable({ filters, onStateChange, onClearFilters }
   const queryClient = useQueryClient();
   const { token } = theme.useToken();
 
-  // Breakpoints: mobile < 768px, tablet 768-991px, desktop >= 992px
   const isMobile = !screens.md;
   const isTablet = screens.md && !screens.lg;
   const isDesktop = !!screens.lg;
@@ -92,12 +90,9 @@ export default function MovementTable({ filters, onStateChange, onClearFilters }
     filters.categories.length > 0 ||
     filters.currency.length > 0;
 
-  // An empty open statement must keep the tabs, not look like an account with no movements.
   const isNarrowed = hasActiveFilters || !!filters.currentStatement;
   const hasMovements = isNarrowed || movements.totalElements > 0;
 
-  // Rows fade in only on the first load; the class stays until the animation ends so a
-  // re-render can't cancel it, and it never comes back on refetches or page/filter changes.
   const hasRows = movements.content.length > 0;
   const [isFirstLoad, setIsFirstLoad] = useState(true);
   useEffect(() => {
@@ -112,7 +107,6 @@ export default function MovementTable({ filters, onStateChange, onClearFilters }
 
   const handleDelete = (id: number) => requestDelete(id);
 
-  // ── Selección múltiple y acciones en lote ──────────────────────────────────
   const [selectedIds, setSelectedIds] = useState<Set<number>>(new Set());
   const [isBulkCategorizing, setIsBulkCategorizing] = useState(false);
   const [categorizeModalOpen, setCategorizeModalOpen] = useState(false);
@@ -183,7 +177,6 @@ export default function MovementTable({ filters, onStateChange, onClearFilters }
     return movements.content.map((m: Movement) => {
       const isDebit = m.type === TypeEnum.DEBITO || m.type === TypeEnum.CREDITO;
       const amountColor = isDebit ? token.colorErrorText : token.colorSuccessText;
-      // Same convention as the dashboard KPIs: money in points up, money out points down.
       const Arrow = isDebit ? ArrowDownOutlined : ArrowUpOutlined;
       return {
         ...m,
@@ -228,7 +221,6 @@ export default function MovementTable({ filters, onStateChange, onClearFilters }
     });
   }, [movements.content, isPendingRemoval, highlightedIds, token, t]);
 
-  // Select-all only covers the rows on the current page and skips rows already being deleted.
   const selectableIds = formattedMovements.filter((m) => !m.isPendingRemoval).map((m) => m.id);
   const allSelected = selectableIds.length > 0 && selectableIds.every((id) => selectedIds.has(id));
   const someSelected = selectedIds.size > 0;

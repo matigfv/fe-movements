@@ -1,12 +1,10 @@
 import type { TFunction } from "i18next";
 
 export interface HelpSection {
-  /** Clave i18n (`help.sections.<key>`). */
   key: string;
-  /** Id estable usado como ancla (`/help#<id>`). */
   id: string;
   title: string;
-  icon: string; // Nombre del icono de Ant Design
+  icon: string;
   adminOnly: boolean;
   content: HelpParagraph[];
 }
@@ -27,7 +25,6 @@ interface SectionDef {
   id: string;
   icon: string;
   adminOnly?: boolean;
-  /** Bloques i18n de la sección, en orden: textN, listN o tip. */
   parts: string[];
 }
 
@@ -84,8 +81,6 @@ const toParagraph = (t: TFunction, base: string, part: string): HelpParagraph =>
   return { type: part === "tip" ? "tip" : "text", content: t(key) };
 };
 
-// El contenido se genera a partir de las claves i18n `help.groups.*` y `help.sections.*` para
-// poder traducirse. Ver src/components/help/HelpPage.tsx para el uso con useTranslation().
 export const getHelpGroups = (t: TFunction): HelpGroup[] =>
   GROUPS.map((group) => ({
     key: group.key,
@@ -103,14 +98,9 @@ export const getHelpGroups = (t: TFunction): HelpGroup[] =>
     }),
   }));
 
-/** Minúsculas y sin tildes, para comparar texto en la búsqueda. */
 export const normalizeText = (value: string): string =>
   value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-/**
- * Los textos de ayuda admiten links internos con la forma `[etiqueta](/ruta?tab=clave)`.
- * Solo se enlazan pantallas a las que entra todo rol (nunca /admin); el resto queda como texto.
- */
 export const HELP_LINK_PATTERN = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
 
 const LINKABLE_PATHS = ["/", "/movements", "/services", "/budgets", "/goals", "/utilities", "/settings"] as const;
@@ -120,7 +110,6 @@ export type HelpLinkTarget =
   | { to: "/settings"; search?: { tab: (typeof SETTINGS_TABS)[number] } }
   | { to: Exclude<(typeof LINKABLE_PATHS)[number], "/settings">; search?: undefined };
 
-/** Devuelve el destino interno válido o null si la ruta no está permitida. */
 export const parseHelpLink = (target: string): HelpLinkTarget | null => {
   const [pathname, query = ""] = target.split("?");
   if (!(LINKABLE_PATHS as readonly string[]).includes(pathname)) return null;
@@ -130,10 +119,8 @@ export const parseHelpLink = (target: string): HelpLinkTarget | null => {
   return valid ? { to: "/settings", search: { tab: valid } } : { to: "/settings" };
 };
 
-/** Quita el markup de links y deja solo la etiqueta visible. */
 export const stripHelpMarkup = (value: string): string => value.replace(HELP_LINK_PATTERN, "$1");
 
-/** Todo el texto buscable de una sección: título y cuerpo, tal como se ve en pantalla. */
 export const getSectionSearchText = (section: HelpSection): string =>
   normalizeText(
     stripHelpMarkup(

@@ -1,7 +1,6 @@
 import type { Service } from "@/models/Service";
 
 export interface CurrencyTotals {
-  /** Currency code (e.g. "ARS"); null for services without a currency. */
   currency: string | null;
   pending: number;
   total: number;
@@ -9,7 +8,6 @@ export interface CurrencyTotals {
   count: number;
 }
 
-/** Groups services by currency code so amounts of different currencies are never summed together. */
 export function groupServiceTotals(services: Service[]): CurrencyTotals[] {
   const groups = new Map<string | null, CurrencyTotals>();
   for (const s of services) {

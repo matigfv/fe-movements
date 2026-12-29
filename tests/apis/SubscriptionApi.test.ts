@@ -9,8 +9,6 @@ import {
 import type { ServiceToAdd } from "@/apis/SubscriptionApi";
 import type { ServiceToUpdate } from "@/models/Service";
 
-// ── Captura del payload enviado al backend ───────────────────────────────────
-
 let capturedAddBody: Record<string, unknown> = {};
 let capturedUpdateBody: Record<string, unknown> = {};
 
@@ -32,8 +30,6 @@ afterEach(() => {
   capturedUpdateBody = {};
 });
 afterAll(() => server.close());
-
-// ── Helpers ──────────────────────────────────────────────────────────────────
 
 function makeServiceToAdd(lastPayment: Date | null): ServiceToAdd {
   return {
@@ -58,13 +54,10 @@ function makeServiceToUpdate(lastPayment: Date | null): ServiceToUpdate {
   };
 }
 
-// ── Tests ────────────────────────────────────────────────────────────────────
-
 describe("SubscriptionApi — serialización de lastPayment", () => {
   describe("addSubscriptionApi (crear suscripción)", () => {
     it("envía lastPayment en formato YYYY-MM-DD usando la hora local del dispositivo", async () => {
-      // Caso crítico: 23:50 en UTC+2 (ej: Madrid) — sin fix el UTC da día siguiente
-      const localDate = new Date(2026, 2, 31, 23, 50, 0); // 31 mar 2026 23:50 local
+      const localDate = new Date(2026, 2, 31, 23, 50, 0);
       await addSubscriptionApi(makeServiceToAdd(localDate));
 
       expect(capturedAddBody.lastPayment).toBe("2026-03-31");
@@ -85,7 +78,7 @@ describe("SubscriptionApi — serialización de lastPayment", () => {
     });
 
     it("coincide con dayjs(date).format('YYYY-MM-DD') — fecha del calendario local", async () => {
-      const localDate = new Date(2026, 0, 1, 0, 30, 0); // 1 ene 2026 a las 00:30 local
+      const localDate = new Date(2026, 0, 1, 0, 30, 0);
       const expected = dayjs(localDate).format("YYYY-MM-DD");
       await addSubscriptionApi(makeServiceToAdd(localDate));
 
@@ -95,7 +88,7 @@ describe("SubscriptionApi — serialización de lastPayment", () => {
 
   describe("updateSubscriptionApi (actualizar suscripción)", () => {
     it("envía lastPayment en formato YYYY-MM-DD usando la hora local del dispositivo", async () => {
-      const localDate = new Date(2026, 2, 31, 23, 50, 0); // 31 mar 2026 23:50 local
+      const localDate = new Date(2026, 2, 31, 23, 50, 0);
       await updateSubscriptionApi(makeServiceToUpdate(localDate));
 
       expect(capturedUpdateBody.lastPayment).toBe("2026-03-31");

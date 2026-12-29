@@ -3,8 +3,6 @@ import { renderHook, act, waitFor, screen } from "@testing-library/react";
 import { notification } from "antd";
 import { useUndoableDelete } from "@/utils/useUndoableDelete";
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
 function setup<T>(overrides: Partial<Parameters<typeof useUndoableDelete<T>>[0]> = {}) {
   const onDelete = vi.fn().mockResolvedValue(undefined);
   const hook = renderHook(() =>
@@ -20,7 +18,6 @@ function setup<T>(overrides: Partial<Parameters<typeof useUndoableDelete<T>>[0]>
 
 describe("useUndoableDelete", () => {
   afterEach(async () => {
-    // Wiping document.body would detach antd's cached notification holder; destroy the notices instead.
     await act(async () => {
       notification.destroy();
       await new Promise((resolve) => setTimeout(resolve, 50));

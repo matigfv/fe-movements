@@ -14,8 +14,6 @@ import type { BankRecord } from "@/models/Bank";
 import type { Currency } from "@/apis/currency/CurrencyApi";
 import AddMovementExpenseTab from "@/components/modals/movements/AddMovementExpenseTab";
 
-// ── Fixtures ────────────────────────────────────────────────────────────────
-
 const mockMemberships: Workspace[] = [
   {
     id: 1,
@@ -75,8 +73,6 @@ const mockMovementToEdit: Movement = {
   items: [],
 };
 
-// ── MSW server ─────────────────────────────────────────────────────────────
-
 const server = setupServer(
   http.get("http://localhost:8080/movement/items/descriptions", () =>
     HttpResponse.json(["Leche entera", "Pan lactal"]),
@@ -108,8 +104,6 @@ beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
 function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -130,8 +124,6 @@ function renderTab(props: React.ComponentProps<typeof AddMovementExpenseTab> = {
   );
   return { ...result, queryClient };
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("AddMovementExpenseTab", () => {
   describe("render inicial", () => {
@@ -193,7 +185,6 @@ describe("AddMovementExpenseTab", () => {
         ".ant-picker-input input",
       );
       expect(dateInput).not.toBeNull();
-      // El valor por defecto es la fecha de hoy formateada como DD/MM/YYYY
       const today = new Date();
       const dd = String(today.getDate()).padStart(2, "0");
       const mm = String(today.getMonth() + 1).padStart(2, "0");
@@ -224,7 +215,6 @@ describe("AddMovementExpenseTab", () => {
     it("precarga el monto del movimiento a editar", async () => {
       renderTab({ movementToEdit: mockMovementToEdit });
       await waitFor(() => {
-        // InputNumber de Ant Design formatea el número con separadores
         const amountInput = document.querySelector<HTMLInputElement>(
           "#amount",
         );
@@ -258,7 +248,6 @@ describe("AddMovementExpenseTab", () => {
         expect(screen.getAllByRole("combobox")).toHaveLength(5),
       );
       const comboboxes = screen.getAllByRole("combobox");
-      // Orden de los combobox en el form: Moneda, Banco, Tipo, Descripción, Categoría
       const categoryCombobox = comboboxes[4];
       await user.click(categoryCombobox.parentElement!);
       return categoryCombobox;
@@ -383,7 +372,6 @@ describe("AddMovementExpenseTab", () => {
       server.use(
         http.patch("http://localhost:8080/movement/99", async () => {
           saves += 1;
-          // Lento a propósito: la segunda confirmación llega con la primera todavía en curso.
           await new Promise((resolve) => setTimeout(resolve, 150));
           return new HttpResponse(null, { status: 204 });
         }),
@@ -405,7 +393,6 @@ describe("AddMovementExpenseTab", () => {
         expect(screen.getByDisplayValue("Supermercado Dia")).toBeInTheDocument(),
       );
 
-      // Sin esperar la primera: reproduce el doble clic antes de que termine la validación.
       await act(async () => {
         await Promise.all([ref.current?.handleConfirm(), ref.current?.handleConfirm()]);
       });
@@ -423,7 +410,6 @@ describe("AddMovementExpenseTab", () => {
       render(<AddMovementExpenseTab ref={ref} onPendingChange={onPendingChange} />, { wrapper });
       await waitFor(() => expect(screen.getByText("Descripción")).toBeInTheDocument());
 
-      // Alta sin completar: la validación falla y el botón no tiene que quedar bloqueado.
       await act(async () => {
         await ref.current?.handleConfirm();
       });

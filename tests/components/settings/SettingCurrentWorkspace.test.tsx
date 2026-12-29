@@ -5,12 +5,8 @@ import type { ReactNode } from "react";
 import type { Workspace } from "@/models/UserWorkspace";
 import { SettingCurrentWorkspace } from "@/components/settings/SettingCurrentWorkspace";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@/apis/hooks/useCurrentUser", () => ({
   useCurrentUser: () => ({
-    // El email matchea a "usuario1@email.com" en memberDetails abajo a propósito, para poder
-    // probar que el botón de eliminar nunca aparece sobre el propio usuario autenticado.
     data: { id: 1, email: "usuario1@email.com", userType: "PERSONAL" },
     isLoading: false,
   }),
@@ -66,8 +62,6 @@ vi.mock("@/apis/websocket/useWorkspacesSubscription", () => ({
   useWorkspacesSubscription: vi.fn(),
 }));
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
 function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -86,8 +80,6 @@ function renderComponent() {
   return { ...result, queryClient };
 }
 
-// ── Setup ──────────────────────────────────────────────────────────────────
-
 beforeEach(() => {
   vi.clearAllMocks();
   mockHasAnyRole.mockReturnValue(false);
@@ -102,8 +94,6 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
 });
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("SettingCurrentWorkspace", () => {
   describe("render inicial", () => {
@@ -166,7 +156,7 @@ describe("SettingCurrentWorkspace", () => {
   describe("workspace con varios miembros", () => {
     beforeEach(() => {
       mockUseCurrentWorkspace.mockReturnValue({
-        currentWorkspace: mockWorkspaces[1], // Familia
+        currentWorkspace: mockWorkspaces[1],
         workspaces: mockWorkspaces,
         setCurrentWorkspace: mockSetCurrentWorkspace,
         isLoading: false,
@@ -199,7 +189,7 @@ describe("SettingCurrentWorkspace", () => {
     it("no muestra el botón de salir cuando solo hay un workspace", async () => {
       mockUseCurrentWorkspace.mockReturnValue({
         currentWorkspace: mockWorkspaces[0],
-        workspaces: [mockWorkspaces[0]], // Solo un workspace
+        workspaces: [mockWorkspaces[0]],
         setCurrentWorkspace: mockSetCurrentWorkspace,
         isLoading: false,
       });
@@ -352,8 +342,6 @@ describe("SettingCurrentWorkspace", () => {
       });
 
       renderComponent();
-      // El Card de Ant Design muestra un skeleton cuando loading=true
-      // Verificamos que no hay contenido visible
       expect(screen.queryByText("Personal")).not.toBeInTheDocument();
     });
   });

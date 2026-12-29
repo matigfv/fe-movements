@@ -140,7 +140,6 @@ describe("useWorkspaceSummary", () => {
       wrapper: makeWrapper(),
     });
 
-    // The query should stay in pending state without fetching
     expect(result.current.isPending).toBe(true);
     expect(result.current.fetchStatus).toBe("idle");
     expect(result.current.data).toBeUndefined();

@@ -35,7 +35,6 @@ describe("UserTypeOnboarding", () => {
 
     it("selecciona PERSONAL por defecto cuando no hay initialValues", () => {
       renderTipo();
-      // El texto de la descripción confirma la inicialización correcta
       expect(screen.getByText("¿Cuál será el uso de la cuenta?")).toBeInTheDocument();
     });
   });

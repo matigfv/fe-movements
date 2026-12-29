@@ -45,9 +45,7 @@ interface ServiceCardProps extends React.HTMLAttributes<HTMLElement> {
   handleUpdateServiceMutation: (
     serviceToUpdate: ServiceToUpdate,
   ) => Promise<void> | void;
-  /** Show the owner tag (only useful when the workspace has several owners). */
   showOwner?: boolean;
-  /** Overrides the undo window for "mark as paid" (tests). */
   undoPayDelayMs?: number;
 }
 
@@ -125,7 +123,6 @@ export const ServiceCard = React.memo(function ServiceCard({
   const isPendingRemoval = isPendingServiceRemoval(service);
   const lastPayment = service.lastPayment ? dayjs(service.lastPayment) : null;
 
-  // The delete is undoable (useUndoableDelete shows an "Undo" notification before the real DELETE).
   const confirmDelete = () =>
     modal.confirm({
       centered: true,
@@ -179,7 +176,6 @@ export const ServiceCard = React.memo(function ServiceCard({
         }}
       >
         <div key={isEditing ? "edit" : "view"} className="fade-in">
-        {/* Header */}
         <Flex align="center" justify="space-between" gap={8}>
           <Flex align="center" gap={10} style={{ minWidth: 0, flex: 1 }}>
             <div
@@ -237,7 +233,6 @@ export const ServiceCard = React.memo(function ServiceCard({
 
         <Divider style={{ margin: "12px 0" }} />
 
-        {/* Monto */}
         <Flex align="center" justify="space-between" gap={8}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <Text type="secondary" style={{ fontSize: 11, display: "block" }}>
@@ -290,7 +285,6 @@ export const ServiceCard = React.memo(function ServiceCard({
           </Flex>
         )}
 
-        {/* Último pago */}
         <div style={{ marginTop: 8 }}>
           {isEditing ? (
             <Form.Item
@@ -312,7 +306,6 @@ export const ServiceCard = React.memo(function ServiceCard({
           )}
         </div>
 
-        {/* Footer buttons */}
         {isEditing && (
           <>
             <Divider style={{ margin: "12px 0" }} />
@@ -343,7 +336,6 @@ export const ServiceCard = React.memo(function ServiceCard({
         {!isPaid && !isEditing && (
           <>
             <Divider style={{ margin: "12px 0" }} />
-            {/* Default outline: neutral text keeps >=4.5:1 (white on the default primary is ~4:1) and avoids a second hue next to the amber status. */}
             <Button
               block
               icon={<CheckCircleOutlined />}

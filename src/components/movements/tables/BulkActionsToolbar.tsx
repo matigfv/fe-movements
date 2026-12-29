@@ -37,7 +37,6 @@ export default function BulkActionsToolbar({
   };
 
   return (
-    // Zero-height sticky anchor: the bar floats over the content, so selecting a row never shifts the layout.
     <div
       data-testid="bulk-actions-toolbar"
       style={{ position: "sticky", bottom: 16, height: 0, zIndex: 10 }}

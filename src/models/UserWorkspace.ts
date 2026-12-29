@@ -46,8 +46,6 @@ export interface CreateWorkspaceForm {
 export interface CreateInvitationForm {
   emails: string[];
   workspaceId: number;
-  // Rol con el que se une el invitado si acepta — api-identity lo setea en el membership recién
-  // en ese momento (ver WorkspaceMembershipService.addMembership).
   role: WorkspaceRoleEnum;
 }
 

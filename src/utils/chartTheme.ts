@@ -17,7 +17,6 @@ type ChartToken = Pick<
   | "colorBgElevated"
 >;
 
-// Categorical series colors from the active Ant Design theme, so light and dark both work.
 export const getChartColors = (token: ChartToken): string[] => [
   token.colorPrimary,
   token.colorSuccess,
@@ -29,7 +28,6 @@ export const getChartColors = (token: ChartToken): string[] => [
   token.orange,
 ];
 
-// Shared recharts props (axis ticks, grid, tooltip, legend text) that follow the theme.
 export const getChartTheme = (token: ChartToken) => ({
   tick: { fontSize: 12, fill: token.colorTextSecondary },
   grid: token.colorBorderSecondary,

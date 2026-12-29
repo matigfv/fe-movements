@@ -24,7 +24,6 @@ export default function BudgetAlert() {
   const year = now.year();
   const month = now.month() + 1;
 
-  // Trae todos los presupuestos del mes (sin filtrar por moneda)
   const { data: budgets } = useBudgets({ year, month });
 
   const deleteBudget = useDeleteBudget();

@@ -1,4 +1,3 @@
-/** Datos del responsable: único lugar donde cambiarlos (p. ej. para sumar nombre y apellido). */
 export const LEGAL_OWNER = "Eva Core (eva-core.com)";
 export const LEGAL_EMAIL = "eva-core@eva-core.com";
 export const LEGAL_UPDATED = "2026-12-14";

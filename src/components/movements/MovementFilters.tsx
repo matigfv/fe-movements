@@ -25,7 +25,6 @@ const { Text } = Typography;
 const { RangePicker } = DatePicker;
 const DATE_FORMAT = "YYYY-MM-DD";
 
-/** Espera tras la última letra antes de pedir los movimientos filtrados al backend. */
 export const DESCRIPTION_DEBOUNCE_MS = 300;
 
 type MovementView = "live" | "statement" | "history";
@@ -61,7 +60,6 @@ export default function MovementFilters({
   const { t } = useTranslation();
   const { token } = theme.useToken();
   const typeEnumLabel = getTypeEnumLabel(t);
-  // Las categorías se obtienen del workspace activo del usuario (DEFAULT_WORKSPACE)
   const { data: categories = [] } = useCategory();
   const [filters, setFilters] = useState<MovementFilters>(initialFilters);
   const { data: currencies = [] } = useCurrency();
@@ -113,15 +111,12 @@ export default function MovementFilters({
     [],
   );
 
-  // The parent can reset the filters from outside (empty state, workspace switch).
   const [prevInitialFilters, setPrevInitialFilters] = useState(initialFilters);
   if (initialFilters !== prevInitialFilters) {
     setPrevInitialFilters(initialFilters);
     setFilters(initialFilters);
   }
 
-  // El texto se envía al padre recién cuando el usuario deja de escribir, para no consultar
-  // el backend por cada letra. El resto de los filtros se aplica de inmediato.
   const lastEmitted = useRef(filters);
   useEffect(() => {
     const emit = () => {

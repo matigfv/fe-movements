@@ -6,7 +6,6 @@ type Id = number | string;
 
 interface UseUndoablePayOptions<T> {
   getId: (item: T) => Id;
-  /** Real pay request, fired once the undo window expires (or is flushed). Failures roll the optimistic state back. */
   onPay: (item: T) => Promise<unknown> | void;
   getMessage?: (item: T) => string;
   delayMs?: number;
@@ -14,12 +13,6 @@ interface UseUndoablePayOptions<T> {
 
 const DEFAULT_DELAY_MS = 5000;
 
-/**
- * Delayed-commit "mark as paid": the item reads as paid immediately, a notification offers
- * "Undo", and the real request only fires when the window expires. Unlike `useUndoableDelete`,
- * unmounting (or closing the page) FLUSHES the pending request, because dropping an
- * acknowledged payment would be silent data loss.
- */
 export function useUndoablePay<T>({
   getId,
   onPay,
@@ -47,7 +40,6 @@ export function useUndoablePay<T>({
 
   const keyOf = (id: Id) => `undoable-pay-${id}`;
 
-  // Sends the request now; the optimistic flag stays until it settles so the card never flickers back.
   const commit = useCallback(
     (id: Id) => {
       const entry = pendingRef.current.get(id);

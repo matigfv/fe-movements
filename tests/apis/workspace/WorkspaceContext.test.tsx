@@ -6,8 +6,6 @@ import { WorkspaceProvider } from "@/apis/workspace/WorkspaceProvider";
 import { useCurrentWorkspace } from "@/apis/workspace/WorkspaceContext";
 import type { Workspace } from "@/models/UserWorkspace";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 const mockWorkspaces: Workspace[] = [
   {
     id: 101,
@@ -44,8 +42,6 @@ vi.mock("@/apis/hooks/useSettings", () => ({
   }),
 }));
 
-// ── Consumer component ─────────────────────────────────────────────────────
-
 function WorkspaceConsumer() {
   const { currentWorkspace, workspaces, setCurrentWorkspace, isLoading } =
     useCurrentWorkspace();
@@ -61,8 +57,6 @@ function WorkspaceConsumer() {
   );
 }
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
 function renderWithProviders() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -76,11 +70,8 @@ function renderWithProviders() {
   );
 }
 
-// ── Setup ──────────────────────────────────────────────────────────────────
-
 beforeEach(() => {
   vi.clearAllMocks();
-  // Reset mocks to default values
   mockUseWorkspaces.mockReturnValue({
     data: mockWorkspaces,
     isLoading: false,
@@ -94,8 +85,6 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
 });
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("WorkspaceProvider / useCurrentWorkspace", () => {
   describe("valor inicial", () => {
@@ -177,11 +166,9 @@ describe("WorkspaceProvider / useCurrentWorkspace", () => {
         expect(screen.getByTestId("loading").textContent).toBe("ready");
       });
       
-      // Switch to workspace 2
       await user.click(screen.getByRole("button", { name: "switch to 2" }));
       expect(screen.getByTestId("current-id").textContent).toBe("2");
       
-      // Switch to workspace 3
       await user.click(screen.getByRole("button", { name: "switch to 3" }));
       expect(screen.getByTestId("current-id").textContent).toBe("3");
       expect(screen.getByTestId("current-name").textContent).toBe("Trabajo");

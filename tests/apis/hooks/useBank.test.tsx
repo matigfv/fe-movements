@@ -12,8 +12,6 @@ import {
 } from "@/apis/hooks/useBank";
 import { BANKS_QUERY_KEY } from "@/apis/hooks/bankQueryKeys";
 
-// ── MSW server ─────────────────────────────────────────────────────────────
-
 const mockBanks: BankRecord[] = [
   { id: 1, description: "GALICIA" },
   { id: 2, description: "SANTANDER" },
@@ -35,8 +33,6 @@ beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
 function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -48,8 +44,6 @@ function makeWrapper() {
     ),
   };
 }
-
-// ── useBanks ───────────────────────────────────────────────────────────────
 
 describe("useBanks", () => {
   it("calls GET /banks and returns the bank list", async () => {
@@ -91,8 +85,6 @@ describe("useBanks", () => {
     expect(result.current.data).toEqual([]);
   });
 });
-
-// ── useAddBank ─────────────────────────────────────────────────────────────
 
 describe("useAddBank", () => {
   it("calls POST /banks with the description and returns the created bank", async () => {
@@ -139,8 +131,6 @@ describe("useAddBank", () => {
     expect(result.current.data).toBeUndefined();
   });
 });
-
-// ── useDeleteBank ──────────────────────────────────────────────────────────
 
 describe("useDeleteBank", () => {
   it("calls DELETE /banks/{id} and resolves successfully", async () => {

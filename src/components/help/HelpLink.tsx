@@ -7,10 +7,6 @@ const TOPICS = {
   goals: "metas-de-ahorro",
 } as const;
 
-/**
- * Ayuda contextual: abre la sección en una pestaña nueva para no perder lo que se está
- * completando en un modal o formulario. Es un <a> común, así que no necesita contexto de router.
- */
 export function HelpLink({ topic }: { topic: keyof typeof TOPICS }) {
   const { t } = useTranslation();
   const { token } = theme.useToken();

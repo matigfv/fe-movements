@@ -8,15 +8,11 @@ import { setupServer } from "msw/node";
 import type { ReactNode } from "react";
 import type { Category } from "@/models/Category";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@react-keycloak/web", () => ({
   useKeycloak: vi.fn(),
 }));
 
 import { useKeycloak } from "@react-keycloak/web";
-
-// ── MSW server ─────────────────────────────────────────────────────────────
 
 const mockCategories: Category[] = [
   { id: 1, description: "COMIDA", isActive: true, isDeletable: false },
@@ -25,7 +21,6 @@ const mockCategories: Category[] = [
 ];
 
 const server = setupServer(
-  // Las categorías ahora se obtienen sin workspaceId en el path
   http.get("http://localhost:8080/workspace/categories", () =>
     HttpResponse.json(mockCategories),
   ),
@@ -37,8 +32,6 @@ const server = setupServer(
 beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
-
-// ── Helpers ────────────────────────────────────────────────────────────────
 
 const queryClientConfig: QueryClientConfig = {
   defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -65,7 +58,6 @@ function makeWrapper(roles: string[] = ["ROLE_ADMIN"]) {
   };
 }
 
-// Lazy import after mock setup
 const { SettingCategoryMigrate } = await import(
   "@/components/settings/SettingCategoryMigrate"
 );
@@ -75,8 +67,6 @@ function renderComponent(roles?: string[]) {
   const result = render(<SettingCategoryMigrate />, { wrapper });
   return { ...result, queryClient };
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("SettingCategoryMigrate", () => {
   describe("control de acceso", () => {
@@ -147,7 +137,6 @@ describe("SettingCategoryMigrate", () => {
         expect(screen.getAllByRole("combobox")).toHaveLength(2),
       );
 
-      // Abrir el selector origen: click en el parentElement del combobox
       const comboboxes = screen.getAllByRole("combobox");
       await user.click(comboboxes[0].parentElement!);
 
@@ -182,7 +171,6 @@ describe("SettingCategoryMigrate", () => {
         expect(screen.getAllByRole("combobox")).toHaveLength(2),
       );
 
-      // Abrir y seleccionar origen
       const comboboxes = screen.getAllByRole("combobox");
       await user.click(comboboxes[0].parentElement!);
       const comidaOpt = await waitFor(() => {
@@ -191,11 +179,9 @@ describe("SettingCategoryMigrate", () => {
         if (!found) throw new Error("Comida option not found");
         return found as HTMLElement;
       });
-      // Usar fireEvent para clickear el item (evita pointer-events check de userEvent)
       const { fireEvent: fe } = await import("@testing-library/react");
       fe.click(comidaOpt);
 
-      // El botón debe seguir deshabilitado porque el destino no está seleccionado
       await waitFor(() =>
         expect(screen.getByText("Migrar").closest("button")).toBeDisabled(),
       );
@@ -204,14 +190,11 @@ describe("SettingCategoryMigrate", () => {
 
   describe("endpoint PATCH /workspace/{workspaceId}/categories/migrate", () => {
     it("el endpoint es llamado con fromCategoryId y toCategoryId", async () => {
-      // Este test verifica la integración a nivel de hook (cubierto en useCategory.test.tsx)
-      // Aquí verificamos que el componente tiene el botón Migrar y el Popconfirm configurado
       renderComponent();
       await waitFor(() =>
         expect(screen.getByText("Migrar Categoría")).toBeInTheDocument(),
       );
 
-      // Verificar que el texto del Popconfirm describe la operacion
       await waitFor(() =>
         expect(screen.getByText("Migrar Categoría")).toBeInTheDocument(),
       );

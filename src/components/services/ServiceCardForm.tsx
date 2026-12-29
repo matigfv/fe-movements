@@ -44,7 +44,6 @@ interface CreateServiceForm {
 
 interface ServiceCardFormProps extends React.HTMLAttributes<HTMLElement> {
   handleAddService: (service: ServiceToAdd) => Promise<void> | void;
-  /** "plain" renders only the fields and submit button (used inside a modal). */
   variant?: "card" | "plain";
 }
 
@@ -93,7 +92,6 @@ export const ServiceCardForm = ({
     });
   }, [defaultCurrency, currencies, form]);
 
-  // Un READ_ONLY no tiene ninguna acción de crear disponible.
   if (isReadOnly) {
     return null;
   }
@@ -230,7 +228,6 @@ export const ServiceCardForm = ({
       }}
       styles={{ body: { padding: 20 } }}
     >
-      {/* Header */}
       <Flex align="center" justify="space-between" style={{ marginBottom: 4 }}>
         <Flex align="center" gap={10}>
           <div

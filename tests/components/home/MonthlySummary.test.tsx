@@ -12,8 +12,6 @@ import dayjs from "dayjs";
 import "dayjs/locale/es";
 dayjs.locale("es");
 
-// ── Mocks ─────────────────────────────────────────────────────────────────────
-
 vi.mock("@react-keycloak/web", () => ({
   useKeycloak: vi.fn(() => ({
     keycloak: { authenticated: true },
@@ -24,8 +22,6 @@ vi.mock("@react-keycloak/web", () => ({
 vi.mock("@tanstack/react-router", () => ({
   useNavigate: () => vi.fn(),
 }));
-
-// ── Fixtures ──────────────────────────────────────────────────────────────────
 
 const mockSummary: WorkspaceSummary = {
   year: dayjs().year(),
@@ -76,13 +72,10 @@ const mockSummaryOneMoneda: WorkspaceSummary = {
   perCurrency: [mockSummary.perCurrency[0]],
 };
 
-// ── MSW server ────────────────────────────────────────────────────────────────
-
 const server = setupServer(
   http.get("http://localhost:8080/workspaces/:workspaceId/summary/monthly", () =>
     HttpResponse.json(mockSummary),
   ),
-  // DEFAULT_WORKSPACE must have a valid value for MonthlySummary to fetch
   http.get("http://localhost:8080/settings/defaults/DEFAULT_WORKSPACE", () =>
     HttpResponse.json({ key: "DEFAULT_WORKSPACE", value: 42 }),
   ),
@@ -101,8 +94,6 @@ beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
-
 function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -111,8 +102,6 @@ function makeWrapper() {
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 }
-
-// ── Tests ─────────────────────────────────────────────────────────────────────
 
 describe("MonthlySummary", () => {
   describe("header", () => {
@@ -157,12 +146,10 @@ describe("MonthlySummary", () => {
       render(<MonthlySummary />, { wrapper: makeWrapper() });
       await screen.findByText("HOGAR");
 
-      // income +50.000, spent +20.000, net +30.000 (180.000 - 150.000)
       const income = within(cardOf("Ingresado"));
       expect(income.getByText("ARS 50.000 más que el mes pasado")).toBeInTheDocument();
       expect(income.getAllByRole("img", { name: "arrow-up" })).toHaveLength(2);
 
-      // spending more is still an UP arrow; the words and error color say it is bad
       const spent = within(cardOf("Gastado"));
       const spentText = spent.getByText("ARS 20.000 más que el mes pasado");
       expect(spent.getAllByRole("img", { name: "arrow-up" }).length).toBeGreaterThanOrEqual(1);
@@ -202,7 +189,6 @@ describe("MonthlySummary", () => {
       const spent = within(cardOf("Gastado"));
       expect(spent.getByText("ARS 300 menos que el mes pasado")).toBeInTheDocument();
 
-      // net = -1000 - (-300) = -700
       const net = within(cardOf("Diferencia"));
       expect(net.getByText("ARS 700 menos que el mes pasado")).toBeInTheDocument();
     });
@@ -249,9 +235,7 @@ describe("MonthlySummary", () => {
     it("shows KPI cards for the default (first) currency tab", async () => {
       render(<MonthlySummary />, { wrapper: makeWrapper() });
 
-      // Wait for tabs to appear (data loaded)
       await screen.findByRole("tab", { name: "ARS" });
-      // KPI titles appear in the active tab panel
       expect(screen.getAllByText("Ingresado").length).toBeGreaterThanOrEqual(1);
       expect(screen.getAllByText("Gastado").length).toBeGreaterThanOrEqual(1);
       expect(screen.getAllByText("Diferencia").length).toBeGreaterThanOrEqual(1);
@@ -285,7 +269,6 @@ describe("MonthlySummary", () => {
 
       render(<MonthlySummary />, { wrapper: makeWrapper() });
 
-      // Wait for data to load — the category strip is unique when single currency
       await screen.findByText("HOGAR");
       expect(screen.queryByRole("tab")).not.toBeInTheDocument();
     });
@@ -327,7 +310,6 @@ describe("MonthlySummary", () => {
 
       render(<MonthlySummary />, { wrapper: makeWrapper() });
 
-      // Wait for data — use the Total USD section as anchor (always present)
       await screen.findByText(/total en usd/i);
       expect(screen.queryByText("Mayor gasto del mes:")).not.toBeInTheDocument();
     });
@@ -343,7 +325,6 @@ describe("MonthlySummary", () => {
     it("displays the ingresado USD value", async () => {
       render(<MonthlySummary />, { wrapper: makeWrapper() });
 
-      // 1383.08 formatted as es-AR
       await waitFor(() => {
         expect(screen.getByText("USD 1.383,08")).toBeInTheDocument();
       });
@@ -360,7 +341,6 @@ describe("MonthlySummary", () => {
 
       const { container } = render(<MonthlySummary />, { wrapper: makeWrapper() });
 
-      // Esperar a que resuelva la query (deja de haber skeleton) antes de afirmar que no renderiza nada
       await waitFor(() => {
         expect(container).toBeEmptyDOMElement();
       });
@@ -473,7 +453,6 @@ describe("MonthlySummary", () => {
 
       const { container } = render(<MonthlySummary />, { wrapper: makeWrapper() });
 
-      // workspaceId es null → la query queda deshabilitada y no hay nada que resumir
       await waitFor(() => {
         expect(container).toBeEmptyDOMElement();
       });

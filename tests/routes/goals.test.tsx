@@ -4,8 +4,6 @@ import userEvent from "@testing-library/user-event";
 import { useState, type ReactNode } from "react";
 import type { GoalRecord } from "@/models/Goal";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@tanstack/react-router", () => ({
   createFileRoute: () => (opts: { component: ReactNode }) => opts,
 }));
@@ -60,8 +58,6 @@ vi.mock("@/apis/hooks/useGoal", () => ({
   }),
 }));
 
-// Test-double reactivo del hook de borrado deshacible: no espera los 7s
-// reales, pero sí refleja isPending inmediatamente tras requestDelete.
 const requestDeleteSpy = vi.fn();
 vi.mock("@/utils/useUndoableDelete", () => ({
   useUndoableDelete: () => {
@@ -77,15 +73,11 @@ vi.mock("@/utils/useUndoableDelete", () => ({
   },
 }));
 
-// ── Import después de mocks ────────────────────────────────────────────────
-
 const { Route } = await import("@/routes/goals");
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const RouteComponent = (Route as any).component as React.FC;
 
 import React from "react";
-
-// ── Helpers ────────────────────────────────────────────────────────────────
 
 function renderGoals() {
   return render(<RouteComponent />);
@@ -94,8 +86,6 @@ function renderGoals() {
 beforeEach(() => {
   vi.clearAllMocks();
 });
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("Goals route — borrado deshacible", () => {
   it("no llama a deleteGoal.mutateAsync de inmediato al confirmar el borrado", async () => {

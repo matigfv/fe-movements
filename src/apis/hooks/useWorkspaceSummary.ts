@@ -20,7 +20,6 @@ export const useWorkspaceSummary = (
     enabled: workspaceId !== null,
   });
 
-// `enabled` para pedir el desglose por usuario recién cuando se abre esa pestaña.
 export const useWorkspaceSummaryByUser = (
   workspaceId: number | null,
   year: number,
@@ -34,8 +33,6 @@ export const useWorkspaceSummaryByUser = (
     enabled: enabled && workspaceId !== null,
   });
 
-// Descarta el cierre de mes. Al invalidar /users/me, el guard del root re-evalúa
-// pendingMonthlySummary (ahora null) y deja pasar a la app normal.
 export const useMarkMonthlySummarySeen = () => {
   const queryClient = useQueryClient();
   return useMutation({

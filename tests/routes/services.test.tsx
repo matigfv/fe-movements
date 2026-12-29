@@ -9,8 +9,6 @@ import type { ReactNode } from "react";
 import type React from "react";
 import type { Service } from "@/models/Service";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@/apis/auth/protectedRouteGuard", () => ({
   protectedRouteGuard: () => () => undefined,
 }));
@@ -53,13 +51,9 @@ vi.mock("@/components/services/ServiceCard", () => ({
   ),
 }));
 
-// ── Import after mocks ─────────────────────────────────────────────────────
-
 const { Route } = await import("@/routes/services");
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const RouteComponent = (Route as any).component as React.FC;
-
-// ── Fixtures / MSW ─────────────────────────────────────────────────────────
 
 const makeService = (id: number, description: string, user = "me"): Service => ({
   id,
@@ -103,8 +97,6 @@ beforeEach(() => {
   mockServices = [makeService(1, "Netflix"), makeService(2, "Luz")];
   mockAdd.mockClear();
 });
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("Services route", () => {
   it("does not render the form inline when there are services; the first grid item is a service", async () => {
@@ -165,7 +157,6 @@ describe("Services route", () => {
         currency: { symbol: "ARS" },
       }),
     );
-    // jsdom never finishes the leave animation, so the leave class is the close signal.
     await waitFor(() => expect(dialog).toHaveClass("ant-zoom-leave"));
   });
 

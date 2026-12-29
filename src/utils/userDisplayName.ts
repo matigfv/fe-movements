@@ -1,7 +1,3 @@
-/**
- * Obtiene el nombre a mostrar de un usuario.
- * Prioriza givenName + familyName, con fallback a email.
- */
 export function getUserDisplayName(user: {
   givenName?: string | null;
   familyName?: string | null;

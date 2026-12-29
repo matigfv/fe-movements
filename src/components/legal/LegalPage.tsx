@@ -52,7 +52,6 @@ function ThemedLegal({ doc }: { doc: LegalDoc }) {
   );
 }
 
-/** Privacy policy and terms: readable without a session, so they render outside the app shell. */
 export default function LegalPage({ doc }: { doc: LegalDoc }) {
   return (
     <ThemeProvider>

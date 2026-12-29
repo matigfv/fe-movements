@@ -1,9 +1,5 @@
 import { useCallback, useState } from "react";
 
-/**
- * Persiste un valor en localStorage con la misma API que useState.
- * Uso pensado para decisiones de UI que no requieren backend (filtros, preferencias, etc.).
- */
 export function useLocalStorage<T>(
   key: string,
   initialValue: T,
@@ -24,7 +20,6 @@ export function useLocalStorage<T>(
         try {
           window.localStorage.setItem(key, JSON.stringify(next));
         } catch {
-          // localStorage puede fallar (modo privado, cuota excedida, etc.) — se ignora
         }
         return next;
       });

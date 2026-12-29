@@ -47,7 +47,6 @@ describe("getIconComponent", () => {
   it("retorna un componente que se puede renderizar con style props", () => {
     const IconComponent = getIconComponent("HomeOutlined");
     expect(IconComponent).toBeTruthy();
-    // Los componentes de Ant Design Icons son forwardRef, que son objetos
     expect(typeof IconComponent).toBe("object");
   });
 });

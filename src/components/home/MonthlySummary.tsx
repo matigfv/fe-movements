@@ -28,12 +28,8 @@ dayjs.locale("es");
 
 const { Text, Title } = Typography;
 
-// ── DeltaBadge ────────────────────────────────────────────────────────────────
-
 interface DeltaBadgeProps {
-  /** Real change vs the previous month: positive when the amount went up. */
   delta: number;
-  /** Whether an increase is good news (income, net) or bad news (expenses). */
   upIsGood: boolean;
   currency: string;
 }
@@ -51,7 +47,6 @@ function DeltaBadge({ delta, upIsGood, currency }: DeltaBadgeProps) {
   }
 
   const isUp = delta > 0;
-  // Arrow follows the real direction; color (and the words) carry good/bad.
   const color = isUp === upIsGood ? token.colorSuccess : token.colorError;
   const Icon = isUp ? ArrowUpOutlined : ArrowDownOutlined;
   const amount = formatAmount(Math.abs(delta), currency);
@@ -70,8 +65,6 @@ function DeltaBadge({ delta, upIsGood, currency }: DeltaBadgeProps) {
     </Flex>
   );
 }
-
-// ── KpiCard ───────────────────────────────────────────────────────────────────
 
 interface KpiCardProps {
   title: string;
@@ -163,8 +156,6 @@ function KpiCard({
   );
 }
 
-// ── CurrencyPanel ─────────────────────────────────────────────────────────────
-
 interface CurrencyPanelProps {
   data: WorkspaceSummaryPerCurrency;
   loading: boolean;
@@ -247,8 +238,6 @@ function CurrencyPanel({ data, loading }: CurrencyPanelProps) {
   );
 }
 
-// ── MonthlySummary ────────────────────────────────────────────────────────────
-
 export default function MonthlySummary() {
   const { token } = theme.useToken();
   const { t } = useTranslation();
@@ -286,12 +275,10 @@ export default function MonthlySummary() {
   const perCurrency = data?.perCurrency ?? [];
   const totalUSD = data?.totalUsd;
 
-  // Sin ingresos ni gastos este mes — no tiene sentido mostrar el resumen
   if (!loading && perCurrency.length === 0) {
     return null;
   }
 
-  // ── Tabs items ──────────────────────────────────────────────────────────────
   const tabItems = perCurrency.map((moneda) => ({
     key: moneda.currency,
     label: moneda.currency,
@@ -300,7 +287,6 @@ export default function MonthlySummary() {
 
   return (
     <div style={{ width: "100%" }}>
-      {/* Section header */}
       <Flex
         align="baseline"
         gap={12}
@@ -323,7 +309,6 @@ export default function MonthlySummary() {
         )}
       </Flex>
 
-      {/* Loading skeleton cuando no hay datos todavía */}
       {loading ? (
         <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
           {[60, 120, 180].map((delay) => (
@@ -348,10 +333,8 @@ export default function MonthlySummary() {
           ))}
         </Row>
       ) : perCurrency.length === 1 ? (
-        /* Una sola moneda — sin tabs */
         <CurrencyPanel data={perCurrency[0]} loading={false} />
       ) : (
-        /* Múltiples monedas — tabs */
         <Tabs
           defaultActiveKey={perCurrency[0].currency}
           items={tabItems}
@@ -359,7 +342,6 @@ export default function MonthlySummary() {
         />
       )}
 
-      {/* Total unificado en USD — quiet subline, the KPIs above are the protagonists */}
       {totalUSD && !loading && (
         <Flex
           align="center"

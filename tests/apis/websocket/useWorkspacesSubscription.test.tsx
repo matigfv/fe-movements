@@ -7,8 +7,6 @@ import type { EventWrapper } from "@/apis/websocket/EventWrapper";
 import { EventType } from "@/apis/websocket/EventWrapper";
 import { useWorkspacesSubscription } from "@/apis/websocket/useWorkspacesSubscription";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@/apis/hooks/useCurrentUser", () => ({
   useCurrentUser: vi.fn(),
 }));
@@ -24,8 +22,6 @@ vi.mock("@/apis/websocket/WebSocketProvider", () => ({
 import { useCurrentUser } from "@/apis/hooks/useCurrentUser";
 import { useWorkspaces } from "@/apis/hooks/useWorkspaces";
 import { useWebSocket } from "@/apis/websocket/WebSocketProvider";
-
-// ── Helpers ────────────────────────────────────────────────────────────────
 
 function makeWsMock() {
   const subscriptions = new Map<string, (event: EventWrapper<unknown>) => void>();
@@ -51,8 +47,6 @@ function makeWrapper(queryClient: QueryClient) {
   );
 }
 
-// ── Test Data ──────────────────────────────────────────────────────────────
-
 const userEmail = "user@test.com";
 
 const memberships: Workspace[] = [
@@ -71,8 +65,6 @@ const memberships: Workspace[] = [
 ];
 
 const groups = memberships;
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("useWorkspacesSubscription", () => {
   let queryClient: QueryClient;
@@ -106,12 +98,10 @@ describe("useWorkspacesSubscription", () => {
       wrapper: makeWrapper(queryClient),
     });
 
-    // Static, email-keyed "removed from workspace" topic
     expect(wsMock.subscribe).toHaveBeenCalledWith(
       `/topic/membership/${userEmail}/remove`,
       expect.any(Function),
     );
-    // Per-membership members/update topics
     expect(wsMock.subscribe).toHaveBeenCalledWith(
       `/topic/workspace/${memberships[0].workspaceId}/members/update`,
       expect.any(Function),
@@ -120,7 +110,6 @@ describe("useWorkspacesSubscription", () => {
       `/topic/workspace/${memberships[1].workspaceId}/members/update`,
       expect.any(Function),
     );
-    // 1 static + 2 members/update = 3 total
     expect(wsMock.subscribe).toHaveBeenCalledTimes(3);
   });
 
@@ -195,8 +184,6 @@ describe("useWorkspacesSubscription", () => {
       wrapper: makeWrapper(queryClient),
     });
 
-    // El payload real es el evento de invitación aceptada, no un Workspace completo — el hook
-    // no intenta mergearlo, solo invalida para refetchear la lista con los miembros al día.
     const event: EventWrapper<unknown> = {
       eventType: EventType.MEMBERSHIP_UPDATED,
       message: { workspaceId: 10, acceptedByEmail: "new@test.com" },
@@ -219,7 +206,6 @@ describe("useWorkspacesSubscription", () => {
       wrapper: makeWrapper(queryClient),
     });
 
-    // Only the static membership-removed topic, no members/update topics
     expect(wsMock.subscribe).toHaveBeenCalledTimes(1);
     expect(wsMock.subscribe).toHaveBeenCalledWith(
       `/topic/membership/${userEmail}/remove`,

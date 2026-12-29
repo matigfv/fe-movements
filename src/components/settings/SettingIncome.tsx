@@ -97,7 +97,6 @@ export function SettingIncome() {
       title={t("settings.income.title")}
       subtitle={labels.ingresoDescripcion}
     >
-      {/* Form card */}
       <Card
         size="small"
         style={{
@@ -179,7 +178,6 @@ export function SettingIncome() {
         </Form>
       </Card>
 
-      {/* Lista de ingresos */}
       {!ingresos || ingresos.length === 0 ? (
         <Empty description={t("settings.income.emptyDescription")} />
       ) : (
@@ -194,7 +192,6 @@ export function SettingIncome() {
               }}
             >
               <Flex justify="space-between" align="center">
-                {/* Left */}
                 <Flex align="center" gap={10}>
                   <div
                     style={{
@@ -222,7 +219,6 @@ export function SettingIncome() {
                   </div>
                 </Flex>
 
-                {/* Right */}
                 <Flex align="center" gap={8}>
                   <Text
                     strong

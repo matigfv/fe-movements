@@ -1,7 +1,6 @@
 import { Segmented } from "antd";
 import { useTranslation } from "react-i18next";
 
-/** ES/EN toggle, same shape as the light/dark Segmented in NavHeader. */
 export default function LanguageSwitcher() {
   const { i18n } = useTranslation();
   const current = i18n.resolvedLanguage === "en" ? "en" : "es";

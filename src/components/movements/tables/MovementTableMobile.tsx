@@ -34,7 +34,6 @@ export default function MovementTableMobile({
 
   return (
     <>
-      {/* Outside the scroll container so it never adds to its height or gets clipped by its scrollbar. */}
       {movements.length > 0 && (
         <Checkbox
           checked={allSelected}

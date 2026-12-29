@@ -39,7 +39,6 @@ export default function BankOnboarding({ initialValues, onNext, onPrev, onFinish
     initialValues.banksToAdd ?? [],
   );
 
-  // Incluye el texto escrito pero aún no agregado, si no es vacío ni duplicado
   const collectBanks = () => {
     const pending = (
       (form.getFieldValue("description") as string | undefined) ?? ""
@@ -61,7 +60,6 @@ export default function BankOnboarding({ initialValues, onNext, onPrev, onFinish
         ]);
         return;
       }
-      // El primero que se agrega es default automáticamente
       setBanks((prev) => [
         ...prev,
         { description: trimmed, isDefault: prev.length === 0 },
@@ -73,7 +71,6 @@ export default function BankOnboarding({ initialValues, onNext, onPrev, onFinish
   const handleRemove = (description: string) => {
     setBanks((prev) => {
       const filtered = prev.filter((b) => b.description !== description);
-      // Si borramos el default y quedan bancos, el primero pasa a ser default
       const hadDefault = prev.find((b) => b.description === description)?.isDefault;
       if (hadDefault && filtered.length > 0) {
         return filtered.map((b, i) => ({ ...b, isDefault: i === 0 }));
@@ -137,7 +134,6 @@ export default function BankOnboarding({ initialValues, onNext, onPrev, onFinish
         </Row>
       </Form>
 
-      {/* Lista de bancos agregados */}
       <div
         style={{
           minHeight: 80,

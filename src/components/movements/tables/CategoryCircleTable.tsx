@@ -7,7 +7,6 @@ import { getIconComponent } from "@/utils/getIconComponent";
 
 function CategoryIconCircle({ category }: { category?: Category }) {
   const { t } = useTranslation();
-  // Usar iconName e iconColor de la categoría, o defaults si no están definidos
   const iconElement = useMemo(() => {
     const IconComponent = getIconComponent(category?.iconName ?? "QuestionOutlined");
     return React.createElement(IconComponent, {

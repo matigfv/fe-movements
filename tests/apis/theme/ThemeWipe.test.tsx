@@ -21,7 +21,6 @@ describe("ThemeProvider wipe", () => {
     const animate = vi.fn();
     const start = vi.fn((update: () => void) => {
       update();
-      // the new theme must be in the DOM when the browser takes its snapshot
       expect(document.body.getAttribute("data-theme")).toBe("dark");
       return { ready: Promise.resolve() };
     });

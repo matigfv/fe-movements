@@ -66,7 +66,6 @@ describe("ServiceSummary", () => {
     expect(lines[0].textContent).toContain("de EUR 1.000 en total");
     expect(lines[1].textContent).toContain("ARS 2.500 pendientes");
     expect(lines[1].textContent).toContain("de ARS 52.500 en total");
-    // count-based: 1 paid of 3, 2 pending
     expect(screen.getByRole("progressbar")).toHaveAttribute("aria-valuenow", "33");
   });
 

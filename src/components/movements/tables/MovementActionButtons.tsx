@@ -13,7 +13,6 @@ import { TypeEnum } from "@/enums/TypeEnum";
 interface MovementActionButtonsProps {
   record: FormattedMovement;
   onDelete: (id: number) => void;
-  /** Bigger "more actions" trigger (44px) for touch layouts. */
   touch?: boolean;
 }
 
@@ -27,8 +26,6 @@ export default function MovementActionButtons({
   const queryClient = useQueryClient();
   const { token } = theme.useToken();
 
-  // Un CREDITO arrastraría cuotaActual/cuotasTotales de la compra original, y el cron ya genera
-  // las cuotas siguientes — por eso solo se repiten movimientos sin plan de cuotas.
   const canRepeat = record.type !== TypeEnum.CREDITO && record.currency != null;
 
   const repeatMutation = useMutation({
@@ -55,7 +52,6 @@ export default function MovementActionButtons({
     onError: () => void message.error(t("movements.repeat.error")),
   });
 
-  // The delete is undoable (useUndoableDelete shows an "Undo" notification before the real DELETE).
   const confirmDelete = () =>
     modal.confirm({
       centered: true,

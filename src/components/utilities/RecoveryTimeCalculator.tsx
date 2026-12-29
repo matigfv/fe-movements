@@ -40,8 +40,6 @@ export function RecoveryTimeCalculator() {
   const [params, setParams] = useState<RecoveryTimeParams | null>(null);
   const { data: result, isFetching, isError } = useRecoveryTime(params);
 
-  // currencies/defaultCurrency llegan async (React Query) después del primer
-  // render, así que initialValues no alcanza — hay que setear el campo cuando lleguen.
   useEffect(() => {
     const symbol = currencies.find((c) => c.id === defaultCurrency?.value)?.symbol;
     if (symbol) {

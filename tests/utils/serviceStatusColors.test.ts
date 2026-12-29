@@ -28,7 +28,6 @@ function luminance([r, g, b]: Rgb): number {
   return 0.2126 * x + 0.7152 * y + 0.0722 * z;
 }
 
-// Text may be translucent (dark theme secondary text): blend it over the surface first.
 function contrast(fg: string, bg: string): number {
   const surface = parse(bg);
   const [hi, lo] = [luminance(parse(fg, surface)), luminance(surface)].sort((p, q) => q - p);

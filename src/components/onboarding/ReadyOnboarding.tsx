@@ -15,7 +15,6 @@ interface Props {
   errorMessage?: string;
 }
 
-/** Short path: shows what will be created by default and lets the user finish or customize. */
 export default function ReadyOnboarding({
   initialValues,
   onFinish,

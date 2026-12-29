@@ -1,4 +1,3 @@
-// enums/RoleEnum.ts
 export const RoleEnum = {
   ADMIN: "ADMIN",
   FAMILY: "FAMILY",

@@ -13,7 +13,6 @@ import { useIsReadOnly } from "@/apis/workspace/useIsReadOnly";
 
 interface AddMovementModalProps {
   block?: boolean;
-  /** Reemplaza el botón trigger por defecto — recibe el onClick que abre el modal. */
   trigger?: (onClick: () => void) => ReactNode;
 }
 
@@ -41,8 +40,6 @@ export default function AddMovementModal({ block, trigger }: AddMovementModalPro
 
   const handleConfirm = () => expenseRef.current?.handleConfirm();
 
-  // Un READ_ONLY no tiene ninguna acción de crear disponible — ni el botón trigger por defecto
-  // ni el custom (si alguien lo pasa igual, no se invoca).
   if (isReadOnly) {
     return null;
   }

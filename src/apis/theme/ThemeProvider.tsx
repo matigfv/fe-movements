@@ -23,13 +23,11 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
     document.body.setAttribute("data-theme", isDark ? "dark" : "light");
   }, [isDark]);
 
-  // Set initial data-theme attribute on mount
   useEffect(() => {
     document.body.setAttribute("data-theme", isDark ? "dark" : "light");
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // The new theme spreads like ink from whatever control was used.
   const toggleTheme = () => {
     const apply = () => setIsDark((prev) => !prev);
     if (
@@ -45,7 +43,6 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
       active && active !== document.body
         ? (active.closest("label") ?? active).getBoundingClientRect()
         : null;
-    // Safari doesn't focus clicked buttons: fall back to the top-right corner, where the toggles live.
     const x = rect ? rect.left + rect.width / 2 : window.innerWidth;
     const y = rect ? rect.top + rect.height / 2 : 0;
     const radius = Math.hypot(
@@ -70,7 +67,7 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
               pseudoElement: "::view-transition-new(root)",
             },
           ),
-        () => {}, // transition skipped (e.g. hidden tab): the theme is already applied
+        () => {},
       );
   };
 

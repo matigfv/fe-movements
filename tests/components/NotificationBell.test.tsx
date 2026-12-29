@@ -4,8 +4,6 @@ import userEvent from "@testing-library/user-event";
 import { ConfigProvider } from "antd";
 import { NotificationSeverity, type AppNotificationEntry } from "@/models/AppNotification";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@/apis/hooks/useNotifications", () => ({
   useNotifications: vi.fn(),
   useMarkNotificationsRead: vi.fn(),
@@ -13,8 +11,6 @@ vi.mock("@/apis/hooks/useNotifications", () => ({
 
 import { useMarkNotificationsRead, useNotifications } from "@/apis/hooks/useNotifications";
 import NotificationBell from "@/components/NotificationBell";
-
-// ── Helpers ────────────────────────────────────────────────────────────────
 
 function makeEntry(overrides?: Partial<AppNotificationEntry>): AppNotificationEntry {
   return {
@@ -35,8 +31,6 @@ function renderBell() {
     </ConfigProvider>,
   );
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("NotificationBell", () => {
   const markAllRead = vi.fn();

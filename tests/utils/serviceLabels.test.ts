@@ -64,7 +64,6 @@ describe("getServiceLabels", () => {
     expect(labels).toHaveProperty("tourTitle");
     expect(labels).toHaveProperty("tourDescription");
 
-    // Verificar que todos son strings
     Object.values(labels).forEach((value) => {
       expect(typeof value).toBe("string");
     });

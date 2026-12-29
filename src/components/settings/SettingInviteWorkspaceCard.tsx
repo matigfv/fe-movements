@@ -27,10 +27,8 @@ export default function SettingInviteWorkspaceCard({
       acceptRejectWorkspaceInvitationApi(confirmInvitation),
     onSuccess: (_, variables) => {
       if (variables.status) {
-        // On accept: user joined a new workspace
         void queryClient.invalidateQueries({ queryKey: ["user-workspaces"] });
       }
-      // Always: clear the invitations list (both accept and reject)
       void queryClient.invalidateQueries({ queryKey: ["workspace-invitations"] });
     },
     onError: (err) => console.error("Error respondiendo invitacion:", err),
@@ -51,7 +49,6 @@ export default function SettingInviteWorkspaceCard({
       }}
     >
       <Flex vertical gap={12}>
-        {/* Top: avatar + info */}
         <Flex align="center" gap={12} style={{ minWidth: 0 }}>
           <div
             style={{
@@ -108,7 +105,6 @@ export default function SettingInviteWorkspaceCard({
           </Flex>
         </Flex>
 
-        {/* Bottom: buttons full width */}
         <Row gutter={[8, 8]}>
           <Col xs={24} sm={12}>
             <Button

@@ -8,16 +8,12 @@ import type { ReactNode } from "react";
 import type { Workspace } from "@/models/UserWorkspace";
 import ExitWorkspaceModal from "@/components/modals/workspaces/ExitWorkspaceModal";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@/apis/hooks/useCurrentUser", () => ({
   useCurrentUser: () => ({
     data: { id: 1, email: "test@test.com", userType: "PERSONAL" },
     isLoading: false,
   }),
 }));
-
-// ── MSW server ─────────────────────────────────────────────────────────────
 
 const server = setupServer(
   http.delete("http://localhost:8080/workspace/:id", () =>
@@ -28,8 +24,6 @@ const server = setupServer(
 beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
-
-// ── Helpers ────────────────────────────────────────────────────────────────
 
 function makeWrapper(queryClient: QueryClient) {
   return ({ children }: { children: ReactNode }) => (
@@ -48,8 +42,6 @@ const group: Workspace = {
     isDefault: false,
   },
 };
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("ExitWorkspaceModal", () => {
   let queryClient: QueryClient;
@@ -84,10 +76,8 @@ describe("ExitWorkspaceModal", () => {
 
     render(<ExitWorkspaceModal group={group} />, { wrapper: makeWrapper(queryClient) });
 
-    // Open the popconfirm
     await userEvent.click(screen.getByTitle("Salir del grupo"));
 
-    // Click the confirm button ("Sí")
     await userEvent.click(await screen.findByText("Sí"));
 
     await waitFor(() => {
@@ -109,9 +99,7 @@ describe("ExitWorkspaceModal", () => {
     await userEvent.click(screen.getByTitle("Salir del grupo"));
     await userEvent.click(await screen.findByText("Sí"));
 
-    // Give time for the mutation to settle
     await waitFor(() => {
-      // onError is called instead of onSuccess, so invalidateQueries is NOT called
       expect(invalidateSpy).not.toHaveBeenCalledWith({ queryKey: ["user-workspaces"] });
     });
   });
@@ -125,7 +113,6 @@ describe("ExitWorkspaceModal", () => {
     await userEvent.click(screen.getByTitle("Salir del grupo"));
     await userEvent.click(await screen.findByText("No"));
 
-    // The DELETE handler should never have been invoked
     expect(deleteSpy).not.toHaveBeenCalled();
   });
 });

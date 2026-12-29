@@ -1,4 +1,3 @@
-# Node
 node_modules/
 npm-debug.log*
 yarn-debug.log*
@@ -6,12 +5,10 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Output
 dist/
 dist-ssr/
 *.local
 
-# Editor configs
 .vscode/*
 !.vscode/extensions.json
 .idea/
@@ -21,16 +18,13 @@ dist-ssr/
 *.sln
 *.sw?
 
-# Env files (pueden contener secretos)
 .env
 .env.*
 !.env.example
 
-# Mac / Linux / Windows
 .DS_Store
 Thumbs.db
 
-# Brag video project
 brag-output*/
 .atl/
 .agents/

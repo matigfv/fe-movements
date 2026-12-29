@@ -4,7 +4,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { MutableRefObject, ReactNode } from "react";
 import NavTour from "@/components/NavTour";
 
-// Mock the useTour hook
 const mockMutate = vi.fn();
 vi.mock("@/apis/hooks/useTour", () => ({
   useMarkTourSeen: () => ({
@@ -12,7 +11,6 @@ vi.mock("@/apis/hooks/useTour", () => ({
   }),
 }));
 
-// Mock useCurrentUser
 vi.mock("@/apis/hooks/useCurrentUser", () => ({
   useCurrentUser: vi.fn().mockReturnValue({
     data: {
@@ -42,7 +40,6 @@ function makeWrapper() {
 
 describe("NavTour", () => {
   const createMockRefsMap = () => {
-    // Create actual DOM elements for refs
     const servicios = document.createElement("button");
     servicios.textContent = "Servicios";
     document.body.appendChild(servicios);
@@ -84,7 +81,6 @@ describe("NavTour", () => {
   });
 
   afterEach(() => {
-    // Cleanup DOM elements
     Object.values(mockElements).forEach((el) => {
       if (el.parentNode) {
         el.parentNode.removeChild(el);
@@ -97,9 +93,7 @@ describe("NavTour", () => {
       wrapper: makeWrapper(),
     });
 
-    // First step should show Servicios description (for PERSONAL user type)
     expect(screen.getByText(/Gestiona tus suscripciones y servicios recurrentes/)).toBeInTheDocument();
-    // Check the tour title specifically (should be "Servicios" for PERSONAL user type)
     expect(document.querySelector(".ant-tour-title")).toHaveTextContent("Servicios");
   });
 
@@ -108,7 +102,6 @@ describe("NavTour", () => {
       wrapper: makeWrapper(),
     });
 
-    // Tour content should not be visible
     expect(
       screen.queryByText(/Gestiona tus suscripciones y servicios recurrentes/),
     ).not.toBeInTheDocument();
@@ -120,7 +113,6 @@ describe("NavTour", () => {
       wrapper: makeWrapper(),
     });
 
-    // Find and click the close button (X)
     const closeButton = document.querySelector(".ant-tour-close");
     if (closeButton) {
       fireEvent.click(closeButton);
@@ -137,7 +129,6 @@ describe("NavTour", () => {
       wrapper: makeWrapper(),
     });
 
-    // Should show "1 / 4" for first step (4 items: servicios, presupuestos, movimientos, perfil)
     expect(screen.getByText("1 / 4")).toBeInTheDocument();
   });
 
@@ -146,7 +137,6 @@ describe("NavTour", () => {
       wrapper: makeWrapper(),
     });
 
-    // Tour should have 4 steps: Servicios, Presupuestos, Movimientos, Perfil
     expect(screen.getByText("1 / 4")).toBeInTheDocument();
   });
 
@@ -155,14 +145,11 @@ describe("NavTour", () => {
       wrapper: makeWrapper(),
     });
 
-    // First step
     expect(screen.getByText("1 / 4")).toBeInTheDocument();
 
-    // Click next button
     const nextButton = screen.getByRole("button", { name: /next/i });
     fireEvent.click(nextButton);
 
-    // Should be on second step
     await waitFor(() => {
       expect(screen.getByText("2 / 4")).toBeInTheDocument();
     });
@@ -174,8 +161,8 @@ describe("NavTour", () => {
     });
 
     const nextButton = screen.getByRole("button", { name: /next/i });
-    fireEvent.click(nextButton); // → presupuestos
-    fireEvent.click(nextButton); // → movimientos
+    fireEvent.click(nextButton);
+    fireEvent.click(nextButton);
 
     await waitFor(() => {
       expect(document.querySelector(".ant-tour-title")).toHaveTextContent("Movimientos");
@@ -191,9 +178,9 @@ describe("NavTour", () => {
     });
 
     const nextButton = screen.getByRole("button", { name: /next/i });
-    fireEvent.click(nextButton); // → presupuestos
-    fireEvent.click(nextButton); // → movimientos
-    fireEvent.click(nextButton); // → perfil
+    fireEvent.click(nextButton);
+    fireEvent.click(nextButton);
+    fireEvent.click(nextButton);
 
     await waitFor(() => {
       expect(document.querySelector(".ant-tour-title")).toHaveTextContent("Tu perfil");

@@ -187,7 +187,6 @@ export function SettingCurrency() {
   const { data: currentUser } = useCurrentUser();
   const labels = getEntityLabels(currentUser?.userType ?? null, t);
 
-  // null = el usuario todavía no decidió: el form queda abierto solo si no hay monedas.
   const [showForm, setShowForm] = useState<boolean | null>(null);
   const isEmpty = !isLoading && currencies.length === 0;
   const formOpen = showForm ?? isEmpty;

@@ -15,7 +15,6 @@ beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-// Mock del hook useCurrentUser
 vi.mock("@/apis/hooks/useCurrentUser", () => ({
   useCurrentUser: () => ({
     data: {
@@ -71,7 +70,6 @@ describe("AdminUserType", () => {
 
     render(<AdminUserType />, { wrapper: createWrapper() });
 
-    // Buscar el botón de Enterprise y hacer click
     const enterpriseButton = screen.getByText("Enterprise");
     await user.click(enterpriseButton);
 

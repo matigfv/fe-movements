@@ -8,8 +8,6 @@ import type { ReactNode } from "react";
 import type { BudgetRecord } from "@/models/Budget";
 import BudgetAlert from "@/components/home/BudgetAlert";
 
-// ── Mocks ─────────────────────────────────────────────────────────────────────
-
 vi.mock("@react-keycloak/web", () => ({
   useKeycloak: vi.fn(() => ({
     keycloak: { authenticated: true },
@@ -21,8 +19,6 @@ const mockNavigate = vi.fn();
 vi.mock("@tanstack/react-router", () => ({
   useNavigate: () => mockNavigate,
 }));
-
-// ── Fixtures ──────────────────────────────────────────────────────────────────
 
 const ACCOUNT_ID = 10;
 const CURRENCY_ID = 1;
@@ -38,7 +34,7 @@ const mockBudgets: BudgetRecord[] = [
     year: null,
     month: null,
     spent: 3000,
-    percentage: 60, // ≥ 50 → alerta
+    percentage: 60,
   },
   {
     id: 2,
@@ -49,7 +45,7 @@ const mockBudgets: BudgetRecord[] = [
     year: null,
     month: null,
     spent: 11000,
-    percentage: 110, // ≥ 50 → alerta (excedido)
+    percentage: 110,
   },
   {
     id: 3,
@@ -60,11 +56,9 @@ const mockBudgets: BudgetRecord[] = [
     year: null,
     month: null,
     spent: 800,
-    percentage: 40, // < 50 → no alerta
+    percentage: 40,
   },
 ];
-
-// ── MSW server ────────────────────────────────────────────────────────────────
 
 const server = setupServer(
   http.get("http://localhost:8080/budgets", () =>
@@ -85,8 +79,6 @@ afterEach(() => {
 });
 afterAll(() => server.close());
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
-
 function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -99,8 +91,6 @@ function makeWrapper() {
 function renderAlert() {
   return render(<BudgetAlert />, { wrapper: makeWrapper() });
 }
-
-// ── Tests ─────────────────────────────────────────────────────────────────────
 
 describe("BudgetAlert", () => {
   describe("no renderiza nada cuando todos los presupuestos están bajo el 50%", () => {
@@ -149,7 +139,6 @@ describe("BudgetAlert", () => {
     it("muestra el badge con el conteo de presupuestos en alerta", async () => {
       renderAlert();
 
-      // 2 budgets ≥ 50% (ids 1 y 2), 1 below (id 3)
       await screen.findByText("Presupuestos en alerta");
       expect(screen.getByText("2")).toBeInTheDocument();
     });
@@ -201,17 +190,14 @@ describe("BudgetAlert", () => {
       const user = userEvent.setup();
       renderAlert();
 
-      // Click the delete button on the first alert budget (Supermercado)
       const deleteBtn = await screen.findByRole("button", {
         name: "Eliminar presupuesto Supermercado",
       });
       await user.click(deleteBtn);
 
-      // Confirm in the popconfirm
       const confirmBtn = await screen.findByRole("button", { name: "Eliminar" });
       await user.click(confirmBtn);
 
-      // El borrado real recién se dispara tras la ventana de "deshacer" (~7s)
       await waitFor(
         () => {
           expect(capturedId).toBe("1");
@@ -231,7 +217,6 @@ describe("BudgetAlert", () => {
       });
       await user.click(editBtn);
 
-      // EditBudgetModal title contains the category name
       expect(
         await screen.findByText(/editar presupuesto.*supermercado/i),
       ).toBeInTheDocument();

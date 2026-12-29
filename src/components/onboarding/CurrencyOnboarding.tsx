@@ -44,7 +44,6 @@ export default function CurrencyOnboarding({ initialValues, onNext, onPrev, onFi
   );
   const labels = getEntityLabels(initialValues.userType ?? null, t);
 
-  // Incluye símbolo y nombre escritos pero aún no agregados, si ambos son válidos y no duplicados
   const collectCurrencies = () => {
     const symbol = ((form.getFieldValue("symbol") as string | undefined) ?? "")
       .trim()
@@ -151,7 +150,6 @@ export default function CurrencyOnboarding({ initialValues, onNext, onPrev, onFi
         </Row>
       </Form>
 
-      {/* Lista de monedas agregadas */}
       <div
         style={{
           minHeight: 80,

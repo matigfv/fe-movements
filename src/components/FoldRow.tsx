@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 
 interface FoldRowProps {
   folded: boolean;
-  /** Flex gap of the parent list, so it closes together with the row. */
   gap?: number;
   children: ReactNode;
 }

@@ -11,8 +11,6 @@ import type { Currency } from "@/apis/currency/CurrencyApi";
 import type { MovementFilters as MovementFiltersValue } from "@/routes/movements";
 import MovementFilters, { DESCRIPTION_DEBOUNCE_MS } from "@/components/movements/MovementFilters";
 
-// ── Mocks ───────────────────────────────────────────────────────────────────
-
 vi.mock("@/apis/websocket/WebSocketProvider", () => ({
   useWebSocket: vi.fn(() => ({
     isConnected: false,
@@ -20,8 +18,6 @@ vi.mock("@/apis/websocket/WebSocketProvider", () => ({
     unsubscribe: vi.fn(),
   })),
 }));
-
-// ── Fixtures ─────────────────────────────────────────────────────────────────
 
 const mockBanks: BankRecord[] = [{ id: 1, description: "GALICIA" }];
 const mockCategories: Category[] = [
@@ -42,8 +38,6 @@ const defaultFilters: MovementFiltersValue = {
   currency: [],
 };
 
-// ── MSW server ───────────────────────────────────────────────────────────────
-
 const server = setupServer(
   http.get("http://localhost:8080/banks", () => HttpResponse.json(mockBanks)),
   http.get("http://localhost:8080/categories", () =>
@@ -57,8 +51,6 @@ const server = setupServer(
 beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
-
-// ── Helpers ──────────────────────────────────────────────────────────────────
 
 function makeWrapper() {
   const queryClient = new QueryClient({
@@ -74,8 +66,6 @@ const MockAddModal = ({ block }: { block?: boolean }) => (
     + Movimiento
   </button>
 );
-
-// ── Tests ─────────────────────────────────────────────────────────────────────
 
 describe("MovementFilters", () => {
   it("renders the Segmented control and the add modal trigger", () => {
@@ -192,8 +182,6 @@ describe("MovementFilters", () => {
       { wrapper: makeWrapper() },
     );
 
-    // In jsdom the Grid.useBreakpoint defaults to no breakpoints active,
-    // so isMobile=true (!screens.md). block prop should be true.
     const trigger = screen.getByTestId("add-modal-trigger");
     expect(trigger).toBeInTheDocument();
   });
@@ -203,7 +191,7 @@ describe("MovementFilters", () => {
       ...defaultFilters,
       description: "cafe",
       bank: ["GALICIA"],
-      isLive: false, // not a filter: must not be counted
+      isLive: false,
     };
 
     it("shows no count and no clear action when nothing is filtered", () => {
@@ -250,7 +238,6 @@ describe("MovementFilters", () => {
       });
       expect(screen.getByText("Filtros")).toBeInTheDocument();
       expect(screen.queryByRole("button", { name: "Limpiar filtros" })).not.toBeInTheDocument();
-      // clicking the link must not toggle the collapse
       expect(screen.queryByText("Descripción")).not.toBeInTheDocument();
     });
 
@@ -295,7 +282,6 @@ describe("MovementFilters", () => {
       onFiltersChange.mockClear();
 
       await user.type(input, "caf");
-      // Todavía no pasaron DESCRIPTION_DEBOUNCE_MS: ninguna letra salió hacia el padre.
       expect(
         onFiltersChange.mock.calls.filter(([f]) => (f as MovementFiltersValue).description),
       ).toHaveLength(0);

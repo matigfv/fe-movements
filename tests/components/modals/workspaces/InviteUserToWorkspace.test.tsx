@@ -8,16 +8,12 @@ import type { ReactNode } from "react";
 import type { Workspace } from "@/models/UserWorkspace";
 import InviteUserToWorkspace from "@/components/modals/workspaces/InviteUserToWorkspace";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@/apis/hooks/useCurrentUser", () => ({
   useCurrentUser: () => ({
     data: { id: 1, email: "test@test.com", userType: "PERSONAL" },
     isLoading: false,
   }),
 }));
-
-// ── MSW server ─────────────────────────────────────────────────────────────
 
 let lastRequestBody: unknown = null;
 
@@ -34,8 +30,6 @@ afterEach(() => {
   lastRequestBody = null;
 });
 afterAll(() => server.close());
-
-// ── Helpers ────────────────────────────────────────────────────────────────
 
 function makeWrapper(queryClient: QueryClient) {
   return ({ children }: { children: ReactNode }) => (
@@ -55,8 +49,6 @@ const group: Workspace = {
   },
 };
 
-// ── Tests ──────────────────────────────────────────────────────────────────
-
 describe("InviteUserToWorkspace", () => {
   let queryClient: QueryClient;
 
@@ -70,8 +62,6 @@ describe("InviteUserToWorkspace", () => {
     vi.clearAllMocks();
   });
 
-  // COLLABORATOR is the default so an admin inviting someone without touching the role
-  // selector still gets the same behavior as before this feature existed.
   it("defaults the role to COLLABORATOR and sends it to the backend", async () => {
     render(<InviteUserToWorkspace group={group} />, { wrapper: makeWrapper(queryClient) });
 

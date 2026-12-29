@@ -225,7 +225,6 @@ export function SettingBank() {
   const { data: currentUser } = useCurrentUser();
   const labels = getEntityLabels(currentUser?.userType ?? null, t);
 
-  // null = el usuario todavía no decidió: el form queda abierto solo si no hay bancos.
   const [showForm, setShowForm] = useState<boolean | null>(null);
   const isEmpty = !isLoading && banks.length === 0;
   const formOpen = showForm ?? isEmpty;

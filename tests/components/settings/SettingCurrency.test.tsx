@@ -9,18 +9,12 @@ import type { Currency } from "@/models/Currency";
 import type { UserSetting } from "@/models/UserSetting";
 import { SettingCurrency } from "@/components/settings/SettingCurrency";
 
-// ── Mock useCurrentUser ────────────────────────────────────────────────────
 vi.mock("@/apis/hooks/useCurrentUser", () => ({
   useCurrentUser: () => ({
     data: { id: 1, email: "test@test.com", userType: "PERSONAL" },
     isLoading: false,
   }),
 }));
-
-// ── MSW server ─────────────────────────────────────────────────────────────
-// id 1: moneda global del catálogo (workspaceId null) → nunca se puede eliminar.
-// id 2: moneda propia del workspace, y es la default → bloqueada solo por ser default.
-// id 3: moneda propia del workspace, no default → se puede eliminar libremente.
 
 const mockCurrencies: Currency[] = [
   { id: 1, symbol: "$", description: "Peso Argentino", workspaceId: null, isDeletable: false },
@@ -59,8 +53,6 @@ beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
 function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -78,8 +70,6 @@ function renderSettingCurrency() {
   const result = render(<SettingCurrency />, { wrapper });
   return { ...result, queryClient };
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("SettingCurrency", () => {
   describe("render inicial", () => {
@@ -249,7 +239,6 @@ describe("SettingCurrency", () => {
       const confirmBtn = await screen.findByText("Eliminar");
       await user.click(confirmBtn);
 
-      // Es deshacible: el DELETE real recién se dispara tras la ventana de "deshacer".
       expect(deletedId).toBeUndefined();
       await waitFor(() => expect(deletedId).toBe("3"), { timeout: 9000 });
     }, 12000);

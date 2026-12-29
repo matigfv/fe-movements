@@ -13,16 +13,12 @@ import {
   EditBudgetModal,
 } from "@/components/budgets/BudgetFormModal";
 
-// ── Mock Keycloak ─────────────────────────────────────────────────────────
-
 vi.mock("@react-keycloak/web", () => ({
   useKeycloak: vi.fn(() => ({
     keycloak: { tokenParsed: { realm_access: { roles: [] } } },
     initialized: true,
   })),
 }));
-
-// ── MSW data ──────────────────────────────────────────────────────────────
 
 const mockCategories: Category[] = [
   { id: 1, description: "HOGAR", isActive: true, isDeletable: false },
@@ -34,10 +30,7 @@ const mockCurrencies: Currency[] = [
   { id: 2, symbol: "USD", description: "Dólar", workspaceId: null, isDeletable: false },
 ];
 
-// ── MSW server ────────────────────────────────────────────────────────────
-
 const server = setupServer(
-  // Las categorías se obtienen del workspace activo del usuario (sin workspaceId en path)
   http.get("http://localhost:8080/workspace/categories", () =>
     HttpResponse.json(mockCategories),
   ),
@@ -55,8 +48,6 @@ const server = setupServer(
 beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
-
-// ── Helpers ───────────────────────────────────────────────────────────────
 
 function makeWrapper() {
   const queryClient = new QueryClient({
@@ -81,8 +72,6 @@ const baseBudget: BudgetRecord = {
   spent: 2300,
   percentage: 46,
 };
-
-// ── AddBudgetModal ────────────────────────────────────────────────────────
 
 describe("AddBudgetModal", () => {
   it("muestra el título 'Agregar presupuesto'", async () => {
@@ -155,11 +144,8 @@ describe("AddBudgetModal", () => {
     await user.click(screen.getByText("Agregar"));
 
     await waitFor(() => {
-      // Los mensajes de error conviven con el placeholder del mismo texto,
-      // buscamos específicamente dentro del contexto de error de Ant Design
       const errorMessages = document.querySelectorAll(".ant-form-item-explain-error");
       const errorTexts = Array.from(errorMessages).map((el) => el.textContent);
-      // Ya no hay selector de grupo - el workspace activo se usa automáticamente
       expect(errorTexts).toContain("Seleccioná una moneda");
       expect(errorTexts).toContain("Ingresá un monto");
     });
@@ -179,27 +165,22 @@ describe("AddBudgetModal", () => {
     const { wrapper } = makeWrapper();
     render(<AddBudgetModal open={true} onClose={vi.fn()} />, { wrapper });
 
-    // Wait for options to load
     await waitFor(() =>
       expect(screen.getByText("Agregar presupuesto")).toBeInTheDocument(),
     );
 
-    // Select moneda
     const monedaSelect = screen.getAllByRole("combobox")[0];
     await user.click(monedaSelect);
     const arsOption = await screen.findAllByText("ARS");
     await user.click(arsOption[arsOption.length - 1]);
 
-    // Enter monto
     const amountInput = screen.getByPlaceholderText("0.00");
     await user.click(amountInput);
     await user.type(amountInput, "8000");
 
-    // Submit
     await user.click(screen.getByText("Agregar"));
 
     await waitFor(() => {
-      // Ya no se envía workspaceId - el backend usa el workspace activo del usuario
       expect(capturedBody).toMatchObject({
         currency: "ARS",
         amount: 8000,
@@ -262,8 +243,6 @@ describe("AddBudgetModal", () => {
   });
 });
 
-// ── EditBudgetModal ───────────────────────────────────────────────────────
-
 describe("EditBudgetModal", () => {
   it("muestra el título con la categoría del presupuesto", async () => {
     const { wrapper } = makeWrapper();
@@ -288,7 +267,6 @@ describe("EditBudgetModal", () => {
 
     await waitFor(() => {
       const input = screen.getByRole("spinbutton");
-      // Ant Design InputNumber devuelve "5000.00" sin separador de miles en el valor interno
       expect(input).toHaveValue("5000.00");
     });
   });
@@ -331,7 +309,6 @@ describe("EditBudgetModal", () => {
       expect(screen.getByRole("spinbutton")).toBeInTheDocument();
     });
 
-    // Limpiar y escribir nuevo monto (triple-click para seleccionar todo)
     const amountInput = screen.getByRole("spinbutton");
     await user.tripleClick(amountInput);
     await user.keyboard("7500");

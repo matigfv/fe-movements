@@ -62,7 +62,6 @@ function RouteComponent() {
   const { data: currencies = [] } = useCurrency();
   const { data: defaultCurrency } = useUserDefault("DEFAULT_CURRENCY");
 
-  // Pre-populate filters with user defaults once data is available
   useEffect(() => {
     const symbol = currencies.find(
       (c) => c.id === defaultCurrency?.value,
@@ -103,7 +102,6 @@ function RouteComponent() {
 
   return (
     <div style={{ paddingTop: 24, paddingBottom: 40 }}>
-      {/* ── Page header ── */}
       <div
         className="fade-in-up"
         style={{ marginBottom: 20, animationDelay: "0ms" }}
@@ -114,7 +112,6 @@ function RouteComponent() {
         <Text type="secondary">{monthLabel}</Text>
       </div>
 
-      {/* ── Filters + Add button ── */}
       <Card
         className="fade-in-up"
         style={{ marginBottom: 24, animationDelay: "60ms" }}
@@ -135,7 +132,6 @@ function RouteComponent() {
         </Flex>
       </Card>
 
-      {/* ── Budget list ── */}
       {!isReady ? (
         <Card
           className="fade-in-up"
@@ -182,7 +178,6 @@ function RouteComponent() {
         </Row>
       )}
 
-      {/* ── Edit modal ── */}
       {editingBudget && (
         <EditBudgetModal
           open={!!editingBudget}

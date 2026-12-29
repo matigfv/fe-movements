@@ -11,11 +11,8 @@ import { message, notification } from "antd";
 import { afterAll, afterEach, vi } from "vitest";
 import i18n from "../src/i18n/config";
 
-// Deterministic language for tests regardless of jsdom's navigator locale — matches the app's
-// own default (Spanish) rather than whatever the language detector happens to pick up.
 await i18n.changeLanguage("es");
 
-// Mock window.env for all tests
 Object.defineProperty(window, "env", {
   value: {
     backend: {
@@ -31,14 +28,12 @@ Object.defineProperty(window, "env", {
   writable: true,
 });
 
-// Polyfill ResizeObserver — not available in jsdom but required by Ant Design
 global.ResizeObserver = class ResizeObserver {
   observe() {}
   unobserve() {}
   disconnect() {}
 };
 
-// Polyfill window.matchMedia — not available in jsdom but required by Ant Design Grid (Row/Col)
 Object.defineProperty(window, "matchMedia", {
   writable: true,
   value: (query: string) => ({
@@ -53,9 +48,6 @@ Object.defineProperty(window, "matchMedia", {
   }),
 });
 
-// antd's static `notification` and `message` render in their own React root outside Testing Library's
-// tree. Destroy them and let their pending scheduler work flush while jsdom is alive; otherwise it
-// runs after teardown ("ReferenceError: window is not defined"). Only pays the cost when one is present.
 afterEach(async () => {
   if (
     typeof document === "undefined" ||
@@ -66,13 +58,10 @@ afterEach(async () => {
   await act(async () => {
     notification.destroy();
     message.destroy();
-    // Fake timers would hang a real timeout; destroying is all we can do in that case.
     if (!vi.isFakeTimers()) await new Promise((resolve) => setTimeout(resolve, 100));
   });
 });
 
-// React schedules work outside act() (timers, antd roots, leave motions); under load it can run after
-// jsdom is torn down ("window is not defined"). A 0ms yield was not enough on CI.
 afterAll(async () => {
   if (vi.isFakeTimers()) return;
   await new Promise((resolve) => setTimeout(resolve, 100));

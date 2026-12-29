@@ -1,5 +1,3 @@
-// Genera public/third-party-licenses.txt con los avisos de las dependencias que van en el bundle.
-// MIT, ISC, BSD y Apache-2.0 exigen conservar el copyright y la licencia al distribuir.
 import { execSync } from "node:child_process";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";

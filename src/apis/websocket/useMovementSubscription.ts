@@ -1,4 +1,3 @@
-// useMovementSubscription.ts
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useWebSocket } from "@/apis/websocket/WebSocketProvider";
@@ -24,7 +23,6 @@ export const useMovementSubscription = () => {
     [memberships]
   );
 
-  // callbackRef evita stale closures: siempre lee los valores más recientes
   const callbackRef = useRef<((event: EventWrapper<Movement | number>) => void) | null>(null);
   useLayoutEffect(() => {
     callbackRef.current = (event: EventWrapper<Movement | number>) => {
@@ -64,7 +62,6 @@ export const useMovementSubscription = () => {
                   );
                   totalElements = old.totalElements + 1;
                 } else {
-                  // For pages > 0, invalidate the query to refetch fresh data
                   void queryClient.invalidateQueries({
                     queryKey: [EXPENSES_QUERY_KEY],
                   });
@@ -105,10 +102,8 @@ export const useMovementSubscription = () => {
 
     const callback = (event: EventWrapper<Movement | number>) => callbackRef.current!(event);
 
-    // Suscribimos una vez por montaje
     topics.forEach((topic) => ws.subscribe(topic, callback));
 
-    // Cleanup: desuscribimos solo cuando el hook se desmonta o el socket cambia
     return () => {
       topics.forEach((topic) => ws.unsubscribe(topic, callback));
     };

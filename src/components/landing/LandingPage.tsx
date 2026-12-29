@@ -13,7 +13,6 @@ const { useBreakpoint } = Grid;
 
 const FEATURE_KEYS = ["shared", "insights", "currency"] as const;
 
-// From the app logo: the green of the wallet and the navy of its tile.
 const BRAND_GREEN = "#237804";
 const BRAND_NAVY = "#0f2a5c";
 
@@ -29,7 +28,6 @@ function LandingContent({ onLogin }: LandingContentProps) {
   const isMobile = !screens.md;
   const isWide = !!screens.lg;
   const gutter = isMobile ? 20 : 48;
-  // colorTextSecondary on pure black is 4.4:1; these clear 4.5:1 on both themes.
   const muted = isDark ? "rgba(255, 255, 255, 0.75)" : "rgba(0, 0, 0, 0.68)";
 
   useEffect(() => {
@@ -213,7 +211,6 @@ function ThemedLanding(props: LandingContentProps) {
   );
 }
 
-/** Public page shown at "/" to visitors without a session. Its only action is logging in. */
 export default function LandingPage(props: LandingContentProps) {
   return (
     <ThemeProvider>

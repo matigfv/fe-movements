@@ -20,7 +20,6 @@ vi.mock("@/apis/hooks/useWorkspaces", () => ({
   useWorkspaces: vi.fn(() => ({ data: [], isSuccess: true })),
 }));
 
-// The real hook waits 7s before deleting; the bulk delete here only needs to not throw.
 vi.mock("@/utils/useUndoableDelete", () => ({
   useUndoableDelete: () => ({
     requestDelete: vi.fn(),
@@ -29,7 +28,6 @@ vi.mock("@/utils/useUndoableDelete", () => ({
   }),
 }));
 
-// Driving the antd multi-select is not what is under test: confirm straight away.
 vi.mock("@/components/movements/tables/BulkCategorizeModal", () => ({
   default: ({ open, onConfirm }: { open: boolean; onConfirm: (c: string[]) => void }) =>
     open ? <button onClick={() => onConfirm(["Super"])}>apply-categorize</button> : null,
@@ -162,7 +160,6 @@ describe("highlight after bulk categorize", () => {
     await user.click(screen.getByText("apply-categorize"));
     await waitFor(() => expect(container.querySelectorAll(".row-highlighted")).toHaveLength(1));
 
-    // Fake timers hang msw/axios here, so this waits out the real ~2s timeout.
     await waitFor(() => expect(container.querySelectorAll(".row-highlighted")).toHaveLength(0), {
       timeout: 4000,
     });

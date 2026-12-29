@@ -18,12 +18,10 @@ import { useUserDefault } from "@/apis/hooks/useSettings";
 import { useBalanceSeparateByCategory } from "@/apis/hooks/useBalance";
 import type { BalanceFilters } from "@/models/BalanceFilters";
 
-// Lazy load de componentes con Recharts para reducir bundle inicial
 const CategoryPieChart = lazy(() => import("@/components/home/CategoryPieChart"));
 const AnnualEvolution = lazy(() => import("@/components/home/AnnualEvolution"));
 const ProjectionChart = lazy(() => import("@/components/home/ProjectionChart"));
 
-// Componente de loading para gráficos
 function ChartSkeleton() {
   return (
     <div style={{ padding: 20, minHeight: 300 }}>
@@ -55,7 +53,6 @@ function RouteComponent() {
   const navigate = useNavigate();
   const displayName = currentUser ? getUserDisplayName(currentUser) : null;
 
-  // Filtros para gráficos
   const [filters, setFilters] = useState<BalanceFilters>({
     currency: CurrencyEnum.ARS,
     dates: DEFAULT_DATES,
@@ -108,7 +105,6 @@ function RouteComponent() {
         paddingBottom: 32,
       }}
     >
-      {/* 1. Bienvenido, {nombre} */}
       <Title
         level={3}
         className="fade-in-up"
@@ -122,36 +118,28 @@ function RouteComponent() {
         Bienvenido{displayName ? `, ${displayName}` : ""}
       </Title>
 
-      {/* 1.5. CTA para cargar el primer movimiento — solo cuando no hay ningún gasto este año */}
       {!fetchingCategory && categoryData.length === 0 && <FirstMovementCta />}
 
-      {/* 2. KPIs mensuales (MonthlySummary incluye: KPIs, Mayor categoría, Total USD, BudgetAlert) */}
       <div style={{ marginBottom: 24 }}>
         <MonthlySummary />
       </div>
 
-      {/* 3. Insights de gasto — el propio componente se oculta si no hay desvíos */}
       <div style={{ marginBottom: 24 }}>
         <InsightsPanel />
       </div>
 
-      {/* 4-8. Top categorías, filtros y gráficos — ocultos por completo si no hay gastos por categoría */}
       {(fetchingCategory || categoryData.length > 0) && (
         <>
-          {/* 4. Top 5 Categorías */}
           <TopCategories />
 
-          {/* 5. Divider visual */}
           <Divider style={{ margin: "8px 0 24px" }} />
 
-          {/* 6. Filtros colapsables (cerrados por defecto) */}
           <BalanceFiltersCollapsible
             filters={filters}
             currencies={currencies}
             onFilterChange={handleChange}
           />
 
-          {/* 7. Gráficos en Row/Col */}
           <Suspense fallback={<ChartSkeleton />}>
             <Row gutter={[20, 20]}>
               <Col xs={24}>
@@ -163,12 +151,10 @@ function RouteComponent() {
               </Col>
             </Row>
 
-            {/* 8. Evolución temporal */}
             <div style={{ marginTop: 20 }}>
               <AnnualEvolution year={dayjs(filters.dates[0]).year()} />
             </div>
 
-            {/* 9. Proyección de balance futuro */}
             <div style={{ marginTop: 20 }}>
               <ProjectionChart />
             </div>
@@ -176,7 +162,6 @@ function RouteComponent() {
         </>
       )}
 
-      {/* Link discreto a metas, racha y logros (viven en /goals) */}
       <div style={{ marginTop: 24 }}>
         <Link type="secondary" onClick={() => navigate({ to: "/goals" })}>
           {t("home.goalsLink")}

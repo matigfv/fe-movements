@@ -20,8 +20,6 @@ export const Route = createFileRoute("/admin")({
   component: RouteComponent,
 });
 
-// ── Tabs ──────────────────────────────────────────────────────────────────────
-
 function getAdminTabs(t: TFunction) {
   return [
     {
@@ -39,8 +37,6 @@ function getAdminTabs(t: TFunction) {
   ];
 }
 
-// ── RouteComponent ────────────────────────────────────────────────────────────
-
 function RouteComponent() {
   const screens = useBreakpoint();
   const isMobile = !screens.md;
@@ -57,7 +53,6 @@ function RouteComponent() {
         className="fade-in-up"
         style={{ animationDelay: "0ms" }}
       >
-        {/* Header */}
         <Flex align="center" gap={10} style={{ marginBottom: 24 }}>
           <div
             style={{

@@ -6,8 +6,6 @@ import type { ReactNode } from "react";
 import { BudgetCard } from "@/components/budgets/BudgetCard";
 import type { BudgetRecord } from "@/models/Budget";
 
-// ── Helpers ─────────────────────────────────────────────────────────────────
-
 function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -74,8 +72,6 @@ function renderCard(
     ),
   };
 }
-
-// ── Tests ────────────────────────────────────────────────────────────────────
 
 describe("BudgetCard", () => {
   describe("render inicial", () => {
@@ -183,7 +179,6 @@ describe("BudgetCard", () => {
   describe("colores por porcentaje", () => {
     it("muestra porcentaje con color verde para presupuesto en buen estado (<80%)", () => {
       renderCard(baseBudget);
-      // El texto "46.0% utilizado" debe existir
       expect(screen.getByText("46.0% utilizado")).toBeInTheDocument();
     });
 

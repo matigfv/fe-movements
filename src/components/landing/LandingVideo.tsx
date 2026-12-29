@@ -9,11 +9,6 @@ interface LandingVideoProps {
   mutedColor: string;
 }
 
-/**
- * Demo video behind a still poster with a big play button. The native controls (and their dark
- * gradient) only appear once playing, so the poster is never half-covered. If the file fails to
- * load, the poster stays and a short message replaces the player.
- */
 export default function LandingVideo({ mutedColor }: LandingVideoProps) {
   const { t } = useTranslation();
   const [playing, setPlaying] = useState(false);

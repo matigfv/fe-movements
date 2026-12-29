@@ -6,8 +6,6 @@ import type { ReactNode } from "react";
 import WorkspaceSelector from "@/components/WorkspaceSelector";
 import type { Workspace } from "@/models/UserWorkspace";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@/apis/hooks/useCurrentUser", () => ({
   useCurrentUser: () => ({
     data: { id: 1, email: "test@test.com", userType: "PERSONAL" },
@@ -43,8 +41,6 @@ vi.mock("@/apis/workspace/WorkspaceContext", () => ({
   useCurrentWorkspace: () => mockUseCurrentWorkspace(),
 }));
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
 function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -63,11 +59,8 @@ function renderComponent(compact = false) {
   return { ...result, queryClient };
 }
 
-// ── Setup ──────────────────────────────────────────────────────────────────
-
 beforeEach(() => {
   vi.clearAllMocks();
-  // Default mock values
   mockUseCurrentWorkspace.mockReturnValue({
     currentWorkspace: mockWorkspaces[0],
     workspaces: mockWorkspaces,
@@ -79,8 +72,6 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
 });
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("WorkspaceSelector", () => {
   describe("visibilidad", () => {
@@ -130,21 +121,18 @@ describe("WorkspaceSelector", () => {
     it("muestra el workspace actual seleccionado", () => {
       renderComponent();
       
-      // El Select de Ant Design muestra el label del option seleccionado
       expect(screen.getByTitle("Personal")).toBeInTheDocument();
     });
 
     it("muestra el badge con la cantidad de workspaces", () => {
       renderComponent();
       
-      // Badge debería mostrar "3" (mockWorkspaces tiene 3 items)
       expect(screen.getByText("3")).toBeInTheDocument();
     });
 
     it("muestra el ícono de AppstoreOutlined", () => {
       renderComponent();
       
-      // Verificar que el ícono está presente por su aria-label
       const icon = screen.getByLabelText("appstore");
       expect(icon).toBeInTheDocument();
     });
@@ -159,7 +147,6 @@ describe("WorkspaceSelector", () => {
 
       renderComponent();
       
-      // Badge debería mostrar "1"
       expect(screen.getByText("1")).toBeInTheDocument();
     });
 
@@ -167,10 +154,8 @@ describe("WorkspaceSelector", () => {
       const user = userEvent.setup();
       renderComponent();
       
-      // Abrir el dropdown
       await user.click(screen.getByRole("combobox"));
       
-      // Seleccionar "Familia"
       await user.click(screen.getByText("Familia"));
       
       expect(mockSetCurrentWorkspace).toHaveBeenCalledWith(2);
@@ -180,10 +165,8 @@ describe("WorkspaceSelector", () => {
       const user = userEvent.setup();
       renderComponent();
       
-      // Abrir el dropdown
       await user.click(screen.getByRole("combobox"));
       
-      // Verificar que aparece la opción de crear
       expect(screen.getByText("Crear workspace")).toBeInTheDocument();
     });
   });
@@ -203,10 +186,8 @@ describe("WorkspaceSelector", () => {
       const user = userEvent.setup();
       renderComponent(true);
       
-      // Abrir el dropdown
       await user.click(screen.getByRole("combobox"));
       
-      // Seleccionar "Trabajo"
       await user.click(screen.getByText("Trabajo"));
       
       expect(mockSetCurrentWorkspace).toHaveBeenCalledWith(3);
@@ -216,10 +197,8 @@ describe("WorkspaceSelector", () => {
       const user = userEvent.setup();
       renderComponent(true);
       
-      // Abrir el dropdown
       await user.click(screen.getByRole("combobox"));
       
-      // Verificar que aparece la opción de crear
       expect(screen.getByText("Crear workspace")).toBeInTheDocument();
     });
   });
@@ -276,13 +255,10 @@ describe("WorkspaceSelector", () => {
       const user = userEvent.setup();
       renderComponent();
       
-      // Abrir el dropdown
       await user.click(screen.getByRole("combobox"));
       
-      // Click en crear workspace
       await user.click(screen.getByText("Crear workspace"));
       
-      // Verificar que se abre el modal
       expect(screen.getByText("Crear nuevo workspace")).toBeInTheDocument();
     });
   });

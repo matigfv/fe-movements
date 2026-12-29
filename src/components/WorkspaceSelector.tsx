@@ -16,7 +16,6 @@ import {
 const { Text } = Typography;
 
 interface WorkspaceSelectorProps {
-  /** Compact mode for mobile drawer */
   compact?: boolean;
 }
 

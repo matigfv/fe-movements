@@ -7,8 +7,6 @@ import type { ReactNode } from "react";
 import React from "react";
 import type { Currency } from "@/models/Currency";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@/apis/auth/protectedRouteGuard", () => ({
   protectedRouteGuard: () => () => undefined,
 }));
@@ -17,13 +15,9 @@ vi.mock("@tanstack/react-router", () => ({
   createFileRoute: () => (opts: { component: ReactNode }) => opts,
 }));
 
-// ── Import después de mocks ────────────────────────────────────────────────
-
 const { Route } = await import("@/routes/utilities");
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const RouteComponent = (Route as any).component as React.FC;
-
-// ── MSW server ─────────────────────────────────────────────────────────────
 
 const mockCurrencies: Currency[] = [
   { id: 1, symbol: "ARS", description: "Peso Argentino", workspaceId: null, isDeletable: false },
@@ -38,8 +32,6 @@ const server = setupServer(
   ),
 );
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
 function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -52,8 +44,6 @@ function makeWrapper() {
 function renderUtilities() {
   return render(<RouteComponent />, { wrapper: makeWrapper() });
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 beforeAll(() => server.listen());
 afterEach(() => {

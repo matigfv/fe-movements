@@ -10,8 +10,6 @@ import type { Currency } from "@/apis/currency/CurrencyApi";
 import type { UserSetting } from "@/models/UserSetting";
 import { ServiceCardForm } from "@/components/services/ServiceCardForm";
 
-// ── Mocks ─────────────────────────────────────────────────────────────────
-
 const mockNavigate = vi.fn();
 vi.mock("@tanstack/react-router", () => ({
   useNavigate: () => mockNavigate,
@@ -24,15 +22,11 @@ vi.mock("@/apis/hooks/useCurrentUser", () => ({
   }),
 }));
 
-// ── Fixtures ────────────────────────────────────────────────────────────────
-
 const mockCurrencies: Currency[] = [
   { id: 1, symbol: "ARS", description: "Peso argentino", workspaceId: null, isDeletable: false },
 ];
 
 const defaultCurrencySetting: UserSetting = { key: "DEFAULT_CURRENCY", value: 1 };
-
-// ── MSW server ─────────────────────────────────────────────────────────────
 
 const server = setupServer(
   http.get("http://localhost:8080/workspace/currencies", () =>
@@ -50,8 +44,6 @@ afterEach(() => {
 });
 afterAll(() => server.close());
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
 function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -60,8 +52,6 @@ function makeWrapper() {
     <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("ServiceCardForm", () => {
   it("renders the form fields when currencies exist", async () => {

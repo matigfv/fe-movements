@@ -37,7 +37,6 @@ export default function SettingAccount() {
 
   const confirmWord = t("settings.account.deleteAllWord");
   const confirmed = typed.trim().toUpperCase() === confirmWord.toUpperCase();
-  // Un invitado no debería poder borrar el historial financiero del grupo.
   const canDelete = hasAnyRole(RoleEnum.ADMIN, RoleEnum.FAMILY);
 
   const closeModal = () => {

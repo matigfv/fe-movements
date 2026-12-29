@@ -8,7 +8,6 @@ interface AppModalProps {
   children: ReactNode;
   footer?: ReactNode;
   width?: number;
-  /** En false no se puede cerrar (X, máscara ni Esc), p. ej. mientras corre una operación. */
   closable?: boolean;
 }
 

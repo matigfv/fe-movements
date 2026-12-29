@@ -6,8 +6,6 @@ import type { MovementFilters } from "@/routes/movements";
 import { getTypeEnumLabel, type TypeEnum } from "@/enums/TypeEnum";
 import type { Movement } from "@/models/Movement";
 
-// Misma page size que usa la exportación de movements-mobile, recorrida completa (no solo lo que
-// ya está en pantalla) para que el export cubra todo lo que matchea `filters`.
 const PAGE_SIZE = 200;
 
 async function fetchAllMovements(filters: MovementFilters): Promise<Movement[]> {
@@ -28,8 +26,6 @@ function csvEscape(value: string) {
   return /[",\n]/.test(value) ? `"${value.replace(/"/g, '""')}"` : value;
 }
 
-// Compartido entre CSV y PDF: mismo header y mismas filas, cada exportador solo decide cómo
-// serializarlos.
 function toExportRows(movements: Movement[], t: TFunction): { header: string[]; rows: string[][] } {
   const typeEnumLabel = getTypeEnumLabel(t);
   const header = [
@@ -59,8 +55,6 @@ function toExportRows(movements: Movement[], t: TFunction): { header: string[]; 
 function toCsv(movements: Movement[], t: TFunction) {
   const { header, rows } = toExportRows(movements, t);
 
-  // BOM inicial para que Excel (que si no adivina el codepage del sistema) muestre bien los
-  // acentos de "Débito"/"Categoría" — sin esto un CSV UTF-8 plano los rompe de forma confiable.
   return "﻿" + [header, ...rows].map((row) => row.map(csvEscape).join(",")).join("\n");
 }
 
@@ -80,8 +74,6 @@ function toPdf(movements: Movement[], t: TFunction): Blob {
     body: rows,
     styles: { fontSize: 8, cellPadding: 5 },
     headStyles: { fillColor: [22, 119, 255] },
-    // Última columna (cuota) es angosta y a menudo vacía — dejarla encogerse en vez de
-    // repartir el ancho parejo entre las 8 columnas evita desperdiciar espacio horizontal.
     columnStyles: { 7: { cellWidth: 50 } },
   });
 
@@ -97,11 +89,6 @@ function downloadBlob(blob: Blob, filename: string) {
   URL.revokeObjectURL(url);
 }
 
-/**
- * Exporta todos los movimientos que matchean `filters` (recorriendo todas las páginas, no solo lo
- * cargado en pantalla) a un CSV y dispara la descarga del navegador. Devuelve la cantidad
- * exportada para que quien llama pueda avisar cuando no hay nada para exportar.
- */
 export async function exportMovementsToCsv(filters: MovementFilters, t: TFunction): Promise<number> {
   const movements = await fetchAllMovements(filters);
   if (movements.length === 0) return 0;
@@ -110,11 +97,6 @@ export async function exportMovementsToCsv(filters: MovementFilters, t: TFunctio
   return movements.length;
 }
 
-/**
- * Igual que {@link exportMovementsToCsv} pero arma un PDF con jspdf-autotable en vez de un CSV —
- * mismo recorrido de páginas y mismas columnas, formateadas en una tabla para lectura/impresión
- * directa en vez de para abrir en una planilla.
- */
 export async function exportMovementsToPdf(filters: MovementFilters, t: TFunction): Promise<number> {
   const movements = await fetchAllMovements(filters);
   if (movements.length === 0) return 0;

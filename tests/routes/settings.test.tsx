@@ -4,8 +4,6 @@ import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useSyncExternalStore, type ReactNode } from "react";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 type SettingsSearchMock = { tab?: string };
 let mockSearchState: SettingsSearchMock = {};
 const searchListeners = new Set<() => void>();
@@ -85,15 +83,11 @@ vi.mock("@/components/settings/SettingPreferences", () => ({
   ),
 }));
 
-// ── Import después de mocks ────────────────────────────────────────────────
-
 const { Route } = await import("@/routes/settings");
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const RouteComponent = (Route as any).component as React.FC;
 
 import React from "react";
-
-// ── Helpers ────────────────────────────────────────────────────────────────
 
 function makeWrapper() {
   const queryClient = new QueryClient({
@@ -107,8 +101,6 @@ function makeWrapper() {
 function renderSettings() {
   return render(<RouteComponent />, { wrapper: makeWrapper() });
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 beforeEach(() => {
   vi.clearAllMocks();

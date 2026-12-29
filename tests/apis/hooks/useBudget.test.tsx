@@ -13,8 +13,6 @@ import {
   BUDGETS_QUERY_KEY,
 } from "@/apis/hooks/useBudget";
 
-// ── Mock data ───────────────────────────────────────────────────────────────
-
 const mockBudgets: BudgetRecord[] = [
   {
     id: 1,
@@ -40,8 +38,6 @@ const mockBudgets: BudgetRecord[] = [
   },
 ];
 
-// ── MSW server ──────────────────────────────────────────────────────────────
-
 const server = setupServer(
   http.get("http://localhost:8080/budgets", () =>
     HttpResponse.json(mockBudgets),
@@ -61,8 +57,6 @@ beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-// ── Helpers ─────────────────────────────────────────────────────────────────
-
 function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -76,8 +70,6 @@ function makeWrapper() {
 }
 
 const defaultParams = { currency: "ARS", year: 2026, month: 4 };
-
-// ── useBudgets ──────────────────────────────────────────────────────────────
 
 describe("useBudgets", () => {
   it("calls GET /v1/budgets and returns the budget list", async () => {
@@ -171,8 +163,6 @@ describe("useBudgets", () => {
   });
 });
 
-// ── useAddBudget ─────────────────────────────────────────────────────────────
-
 describe("useAddBudget", () => {
   it("calls POST /v1/budgets with the correct payload", async () => {
     let capturedBody: unknown;
@@ -186,7 +176,6 @@ describe("useAddBudget", () => {
     const { wrapper } = makeWrapper();
     const { result } = renderHook(() => useAddBudget(), { wrapper });
 
-    // Ya no se envía workspaceId - el backend usa el workspace activo del usuario
     const payload = {
       category: "Supermercado",
       currency: "ARS",
@@ -215,7 +204,6 @@ describe("useAddBudget", () => {
     const { wrapper } = makeWrapper();
     const { result } = renderHook(() => useAddBudget(), { wrapper });
 
-    // Ya no se envía workspaceId - el backend usa el workspace activo del usuario
     const payload = {
       category: null,
       currency: "USD",
@@ -277,8 +265,6 @@ describe("useAddBudget", () => {
   });
 });
 
-// ── useUpdateBudget ──────────────────────────────────────────────────────────
-
 describe("useUpdateBudget", () => {
   it("calls PATCH /v1/budgets/{id} with the correct payload", async () => {
     let capturedBody: unknown;
@@ -338,8 +324,6 @@ describe("useUpdateBudget", () => {
     expect(result.current.data).toBeUndefined();
   });
 });
-
-// ── useDeleteBudget ──────────────────────────────────────────────────────────
 
 describe("useDeleteBudget", () => {
   it("calls DELETE /v1/budgets/{id} with the correct id", async () => {

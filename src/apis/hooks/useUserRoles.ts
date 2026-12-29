@@ -1,4 +1,3 @@
-// hooks/useUserRoles.ts
 import { useKeycloak } from "@react-keycloak/web";
 
 export const useUserRoles = () => {

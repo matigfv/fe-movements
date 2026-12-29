@@ -5,8 +5,6 @@ import type { MovementFilters as MovementFiltersValue } from "@/routes/movements
 import { WorkspaceContext } from "@/apis/workspace/WorkspaceContext";
 import type { Workspace } from "@/models/UserWorkspace";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 let mockTableState: { isLoading: boolean; hasMovements: boolean } = {
   isLoading: true,
   hasMovements: false,
@@ -54,15 +52,11 @@ vi.mock("@/components/movements/tables/MovementTable", () => ({
   default: MockMovementTable,
 }));
 
-// ── Import después de mocks ────────────────────────────────────────────────
-
 const { Route } = await import("@/routes/movements");
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const RouteComponent = (Route as any).component as React.FC;
 
 import React from "react";
-
-// ── Helpers ────────────────────────────────────────────────────────────────
 
 function renderMovements(workspaceId?: number) {
   const ui = (id?: number) =>
@@ -83,8 +77,6 @@ function renderMovements(workspaceId?: number) {
   const utils = render(ui(workspaceId));
   return { ...utils, switchTo: (id: number) => utils.rerender(ui(id)) };
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 beforeEach(() => {
   vi.clearAllMocks();

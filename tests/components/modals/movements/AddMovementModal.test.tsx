@@ -13,15 +13,11 @@ import type { Category } from "@/models/Category";
 import type { Currency } from "@/apis/currency/CurrencyApi";
 import AddMovementModal from "@/components/modals/movements/AddMovementModal";
 
-// ── Mocks ─────────────────────────────────────────────────────────────────
-
 const mockNavigate = vi.fn();
 vi.mock("@tanstack/react-router", () => ({
   useNavigate: () => mockNavigate,
 }));
 
-// Por defecto no-READ_ONLY, para no tener que tocar el resto de los tests de este archivo —
-// solo el describe de más abajo lo pisa con mockReturnValueOnce.
 const mockUseCurrentWorkspace = vi.fn(() => ({
   currentWorkspace: null,
   workspaces: [],
@@ -31,8 +27,6 @@ const mockUseCurrentWorkspace = vi.fn(() => ({
 vi.mock("@/apis/workspace/WorkspaceContext", () => ({
   useCurrentWorkspace: () => mockUseCurrentWorkspace(),
 }));
-
-// ── Fixtures ────────────────────────────────────────────────────────────────
 
 const mockMemberships: Workspace[] = [
   {
@@ -58,8 +52,6 @@ const mockCurrencies: Currency[] = [
 const defaultAccountSetting: UserSetting = { key: "DEFAULT_WORKSPACE", value: 10 };
 const defaultBankSetting: UserSetting = { key: "DEFAULT_BANK", value: 1 };
 const defaultCurrencySetting: UserSetting = { key: "DEFAULT_CURRENCY", value: 1 };
-
-// ── MSW server ─────────────────────────────────────────────────────────────
 
 const server = setupServer(
   http.get("http://localhost:8080/workspace", () =>
@@ -92,8 +84,6 @@ afterEach(() => {
 });
 afterAll(() => server.close());
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
 function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -108,8 +98,6 @@ function makeWrapper() {
 async function openModal() {
   await userEvent.click(screen.getByRole("button", { name: /movimiento/i }));
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("AddMovementModal", () => {
   it("renders the trigger button", () => {
@@ -224,7 +212,6 @@ describe("AddMovementModal con rol READ_ONLY", () => {
 
     const { container } = render(<AddMovementModal />, { wrapper: makeWrapper() });
 
-    // El wrapper de AntdApp agrega su propio div; adentro no tiene que haber nada.
     expect(container.querySelector(".ant-app")).toBeEmptyDOMElement();
   });
 });

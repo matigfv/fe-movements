@@ -5,43 +5,22 @@ import { useTranslation } from "react-i18next";
 type Id = number | string;
 
 interface UseUndoableDeleteOptions<T> {
-  /** Extrae un identificador único del ítem, usado para trackear el estado "pendiente de borrado". */
   getId: (item: T) => Id;
-  /** Ejecuta el borrado real (llamada a la API) una vez que la ventana de deshacer expira. */
   onDelete: (item: T) => Promise<unknown> | void;
-  /** Mensaje mostrado en la notificación. Por defecto: "Elemento eliminado". */
   getMessage?: (item: T) => string;
-  /** Mensaje mostrado en la notificación de un borrado en lote. Por defecto: "N elementos eliminados". */
   getBulkMessage?: (items: T[]) => string;
-  /**
-   * Se ejecuta tras el borrado real de un lote (`requestDeleteMany`), con el resultado de cada ítem.
-   * Si se provee, reemplaza la notificación de error genérica — el consumidor queda a cargo de
-   * comunicar fallos parciales (ej: "3 eliminados, 1 falló").
-   */
   onBulkSettled?: (items: T[], results: PromiseSettledResult<unknown>[]) => void;
-  /** Milisegundos que el usuario tiene para deshacer antes de que se dispare el borrado real. */
   delayMs?: number;
 }
 
 interface UseUndoableDeleteResult<T> {
-  /** Marca el ítem como "pendiente de borrado" y programa el borrado real tras la ventana de deshacer. */
   requestDelete: (item: T) => void;
-  /** Igual que `requestDelete`, pero para varios ítems a la vez: una sola notificación con un único "Deshacer" para todo el lote. */
   requestDeleteMany: (items: T[]) => void;
-  /** Indica si un ítem está actualmente en la ventana de deshacer (para renderizarlo "tachado"/deshabilitado). */
   isPending: (item: T) => boolean;
 }
 
 const DEFAULT_DELAY_MS = 2000;
 
-/**
- * Hook reutilizable para borrados "deshacibles": en lugar de disparar el DELETE inmediatamente,
- * marca el ítem como pendiente, muestra una notificación con acción "Deshacer" y recién dispara
- * la llamada real si el usuario no deshace la acción dentro de la ventana de tiempo.
- *
- * El consumidor es responsable de usar `isPending(item)` para renderizar el ítem en estado
- * "pendiente de borrado" (ej: atenuado / tachado) en la lista/tabla mientras la ventana está abierta.
- */
 export function useUndoableDelete<T>({
   getId,
   onDelete,
@@ -87,7 +66,6 @@ export function useUndoableDelete<T>({
       const timer = setTimeout(() => {
         timersRef.current.delete(id);
         notification.destroy(notificationKey);
-        // Still pending until the request settles, so the row doesn't flash back.
         void Promise.resolve(onDelete(item))
           .catch(() => {
             notification.error({
@@ -151,9 +129,6 @@ export function useUndoableDelete<T>({
           }
         });
       }, delayMs);
-      // Se registra el mismo timer bajo cada id: clearTimeout es idempotente, y así
-      // `clearPending(id)` (usado por `requestDelete` individual) sigue funcionando igual
-      // si se invoca sobre un ítem que forma parte de un lote pendiente.
       ids.forEach((id) => timersRef.current.set(id, timer));
 
       notification.open({

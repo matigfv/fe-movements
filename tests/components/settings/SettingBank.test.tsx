@@ -9,15 +9,12 @@ import type { BankRecord } from "@/models/Bank";
 import type { UserSetting } from "@/models/UserSetting";
 import { SettingBank } from "@/components/settings/SettingBank";
 
-// ── Mock useCurrentUser ────────────────────────────────────────────────────
 vi.mock("@/apis/hooks/useCurrentUser", () => ({
   useCurrentUser: () => ({
     data: { id: 1, email: "test@test.com", userType: "PERSONAL" },
     isLoading: false,
   }),
 }));
-
-// ── MSW server ─────────────────────────────────────────────────────────────
 
 const mockBanks: BankRecord[] = [
   { id: 1, description: "GALICIA" },
@@ -47,8 +44,6 @@ beforeAll(() => server.listen());
 afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
-// ── Helpers ────────────────────────────────────────────────────────────────
-
 function makeWrapper() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -66,8 +61,6 @@ function renderSettingBank() {
   const result = render(<SettingBank />, { wrapper });
   return { ...result, queryClient };
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 describe("SettingBank", () => {
   describe("render inicial", () => {
@@ -207,15 +200,14 @@ describe("SettingBank", () => {
       renderSettingBank();
       await waitFor(() => expect(screen.getByText("GALICIA")).toBeInTheDocument());
 
-      // GALICIA (id=1) es el default → su botón de eliminar debe estar disabled
       const deleteGaliciaBtn = screen.getByRole("button", {
         name: /Eliminar banco GALICIA/i,
       });
       const deleteSantanderBtn = screen.getByRole("button", {
         name: /Eliminar banco SANTANDER/i,
       });
-      expect(deleteGaliciaBtn).toBeDisabled(); // GALICIA = default
-      expect(deleteSantanderBtn).not.toBeDisabled(); // SANTANDER = no default
+      expect(deleteGaliciaBtn).toBeDisabled();
+      expect(deleteSantanderBtn).not.toBeDisabled();
     });
 
     it("el botón de eliminar no está deshabilitado para bancos no default", async () => {
@@ -225,7 +217,7 @@ describe("SettingBank", () => {
       const deleteSantanderBtn = screen.getByRole("button", {
         name: /Eliminar banco SANTANDER/i,
       });
-      expect(deleteSantanderBtn).not.toBeDisabled(); // SANTANDER
+      expect(deleteSantanderBtn).not.toBeDisabled();
     });
 
     it("llama DELETE /banks/{id} al confirmar el popconfirm", async () => {
@@ -241,17 +233,14 @@ describe("SettingBank", () => {
       renderSettingBank();
       await waitFor(() => expect(screen.getByText("SANTANDER")).toBeInTheDocument());
 
-      // Click el botón delete de SANTANDER (no es default, no está disabled)
       const deleteSantanderBtn = screen.getByRole("button", {
         name: /Eliminar banco SANTANDER/i,
       });
       await user.click(deleteSantanderBtn);
 
-      // Confirmar en el Popconfirm
       const confirmBtn = await screen.findByText("Eliminar");
       await user.click(confirmBtn);
 
-      // El borrado real recién se dispara tras la ventana de "deshacer" (~7s)
       await waitFor(() => expect(deletedId).toBe("2"), { timeout: 9000 });
     }, 12000);
   });
@@ -281,8 +270,8 @@ describe("SettingBank", () => {
       const starSantanderBtn = screen.getByRole("button", {
         name: /Estrella banco SANTANDER/i,
       });
-      expect(starGaliciaBtn).toBeDisabled(); // GALICIA = default
-      expect(starSantanderBtn).not.toBeDisabled(); // SANTANDER
+      expect(starGaliciaBtn).toBeDisabled();
+      expect(starSantanderBtn).not.toBeDisabled();
     });
   });
 

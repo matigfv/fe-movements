@@ -212,7 +212,6 @@ describe("AnnualEvolution - theme colors", () => {
     expect(lightStroke.spent).toBe(getChartColors(light)[0]);
     expect(darkStroke.spent).toBe(getChartColors(dark)[0]);
     expect(darkStroke.spent).not.toBe(lightStroke.spent);
-    // expense and savings of one currency keep the same hue (dash pattern tells them apart)
     expect(darkStroke.savings).toBe(darkStroke.spent);
   });
 });

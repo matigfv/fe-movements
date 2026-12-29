@@ -6,8 +6,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { ThemeContext } from "@/apis/theme/ThemeContext";
 
-// ── Mocks ──────────────────────────────────────────────────────────────────
-
 vi.mock("@react-keycloak/web", () => ({
   useKeycloak: vi.fn(),
 }));
@@ -33,8 +31,6 @@ import { useKeycloak } from "@react-keycloak/web";
 import { useRouter, useRouterState } from "@tanstack/react-router";
 import { useUserRoles } from "@/apis/hooks/useUserRoles";
 import { useWebSocket } from "@/apis/websocket/WebSocketProvider";
-
-// ── Setup helpers ──────────────────────────────────────────────────────────
 
 function mockDefaults() {
   vi.mocked(useKeycloak).mockReturnValue({
@@ -80,7 +76,6 @@ function makeWrapper(isDark: boolean, toggleTheme = vi.fn()) {
   );
 }
 
-// Lazy import after mock setup
 const { default: NavHeader } = await import(
   "@/components/NavHeader"
 );
@@ -88,8 +83,6 @@ const { default: NavHeader } = await import(
 function renderNavHeader(isDark = false, toggleTheme = vi.fn()) {
   return render(<NavHeader />, { wrapper: makeWrapper(isDark, toggleTheme) });
 }
-
-// ── Tests ──────────────────────────────────────────────────────────────────
 
 beforeEach(() => {
   mockDefaults();
@@ -105,7 +98,6 @@ describe("NavHeader", () => {
   describe("render inicial", () => {
     it("muestra el avatar del usuario", () => {
       renderNavHeader(false);
-      // El avatar debería estar presente
       expect(document.querySelector(".ant-avatar")).toBeInTheDocument();
     });
   });
@@ -115,11 +107,9 @@ describe("NavHeader", () => {
       const user = userEvent.setup();
       renderNavHeader(false);
 
-      // Click en el avatar para abrir el dropdown
       const avatar = document.querySelector(".ant-avatar");
       await user.click(avatar as HTMLElement);
 
-      // Esperar a que aparezca el menú
       await waitFor(() => {
         expect(screen.getByText("Modo oscuro")).toBeInTheDocument();
       });
@@ -129,11 +119,9 @@ describe("NavHeader", () => {
       const user = userEvent.setup();
       renderNavHeader(true);
 
-      // Click en el avatar para abrir el dropdown
       const avatar = document.querySelector(".ant-avatar");
       await user.click(avatar as HTMLElement);
 
-      // Esperar a que aparezca el menú
       await waitFor(() => {
         expect(screen.getByText("Modo claro")).toBeInTheDocument();
       });
@@ -144,11 +132,9 @@ describe("NavHeader", () => {
       const user = userEvent.setup();
       renderNavHeader(false, toggleTheme);
 
-      // Click en el avatar para abrir el dropdown
       const avatar = document.querySelector(".ant-avatar");
       await user.click(avatar as HTMLElement);
 
-      // Esperar y hacer click en "Modo oscuro"
       await waitFor(() => {
         expect(screen.getByText("Modo oscuro")).toBeInTheDocument();
       });
@@ -162,11 +148,9 @@ describe("NavHeader", () => {
       const user = userEvent.setup();
       renderNavHeader(true, toggleTheme);
 
-      // Click en el avatar para abrir el dropdown
       const avatar = document.querySelector(".ant-avatar");
       await user.click(avatar as HTMLElement);
 
-      // Esperar y hacer click en "Modo claro"
       await waitFor(() => {
         expect(screen.getByText("Modo claro")).toBeInTheDocument();
       });
@@ -179,11 +163,9 @@ describe("NavHeader", () => {
       const user = userEvent.setup();
       renderNavHeader(false);
 
-      // Click en el avatar para abrir el dropdown
       const avatar = document.querySelector(".ant-avatar");
       await user.click(avatar as HTMLElement);
 
-      // Esperar a que aparezca el menú
       await waitFor(() => {
         expect(screen.getByText("Cerrar sesión")).toBeInTheDocument();
       });
@@ -195,7 +177,6 @@ describe("NavHeader", () => {
       const user = userEvent.setup();
       renderNavHeader(false);
 
-      // En jsdom matchMedia siempre matchea false → NavHeader renderiza el layout mobile
       const hamburger = document.querySelector(".anticon-menu")?.closest("button");
       await user.click(hamburger as HTMLElement);
 
@@ -208,7 +189,6 @@ describe("NavHeader", () => {
       const user = userEvent.setup();
       renderNavHeader(false);
 
-      // En jsdom matchMedia siempre matchea false → NavHeader renderiza el layout mobile
       const hamburger = document.querySelector(".anticon-menu")?.closest("button");
       await user.click(hamburger as HTMLElement);
 
