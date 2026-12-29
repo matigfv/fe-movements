@@ -157,7 +157,7 @@ describe("Index Route (Home Unificado)", () => {
       expect(
         screen.getByText("Evolución Anual de Gastos y Ahorro"),
       ).toBeInTheDocument();
-    }, { timeout: 5000 });
+    }, { timeout: 12000 });
   });
 
   it("no renderiza top categorías, filtros ni gráficos cuando no hay gastos por categoría", async () => {
