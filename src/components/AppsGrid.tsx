@@ -12,6 +12,7 @@ interface ExternalApp {
 
 const EXTERNAL_APPS: ExternalApp[] = [
   { key: "keep", name: "Keep", icon: "/apis/logo_keep.png", url: "https://keep.eva-core.com" },
+  { key: "identity", name: "Identity", icon: "/apis/logo_identity.png", url: "https://identity.local.eva-core.com" },
 ];
 
 export function AppsGrid() {
@@ -33,7 +34,8 @@ export function AppsGrid() {
             flexDirection: "column",
             alignItems: "center",
             gap: 6,
-            width: 72,
+            width: 80,
+            boxSizing: "border-box",
             padding: 8,
             borderRadius: token.borderRadiusLG,
             color: token.colorText,

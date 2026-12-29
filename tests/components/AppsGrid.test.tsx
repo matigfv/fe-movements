@@ -30,11 +30,11 @@ describe("AppsGrid", () => {
     expect(screen.getByText("Keep")).toBeInTheDocument();
   });
 
-  it("no muestra el link a Keep para un usuario GUEST", () => {
+  it("a un usuario GUEST le muestra solo Identity, no Keep", () => {
     mockRoles(() => false);
-    const { container } = render(<AppsGrid />);
+    render(<AppsGrid />);
 
     expect(screen.queryByText("Keep")).not.toBeInTheDocument();
-    expect(container).toBeEmptyDOMElement();
+    expect(screen.getByRole("link", { name: /Identity/ })).toHaveAttribute("href", "https://identity.local.eva-core.com");
   });
 });
