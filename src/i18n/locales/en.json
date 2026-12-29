@@ -1307,7 +1307,7 @@
     "subtitle": "Save your monthly summary to Keep",
     "apiKey": "Keep API key",
     "connect": "Connect",
-    "replace": "Replace key",
+    "connected": "Connected",
     "disconnect": "Disconnect",
     "disconnectConfirm": "Disconnect Keep from this space?",
     "read": "read only",

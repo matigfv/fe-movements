@@ -37,6 +37,14 @@ describe("SettingKeep", () => {
     await waitFor(() => expect(exportMonth).toHaveBeenCalledWith(3, dayjs().format("YYYY-MM")));
   });
 
+  it("shows it is connected and only offers to disconnect", async () => {
+    renderCard("READ_WRITE");
+
+    expect(await screen.findByText("Conectado")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Desconectar" })).toBeInTheDocument();
+    expect(screen.queryByLabelText("API key de Keep")).not.toBeInTheDocument();
+  });
+
   it("does not offer the export without a writable folder", async () => {
     renderCard("READ");
 

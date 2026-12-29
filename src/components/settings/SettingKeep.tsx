@@ -60,6 +60,7 @@ export function SettingKeep() {
       icon={<PaperClipOutlined />}
       title={t("keep.title")}
       subtitle={t("keep.subtitle")}
+      extra={data?.connected && <Tag color="success">{t("keep.connected")}</Tag>}
       loading={isLoading}
     >
       <Flex vertical gap={12}>
@@ -91,32 +92,33 @@ export function SettingKeep() {
             </Button>
           </Flex>
         )}
-        <Flex gap={8} wrap>
-          <Input.Password
-            aria-label={t("keep.apiKey")}
-            placeholder={t("keep.apiKey")}
-            autoComplete="off"
-            maxLength={100}
-            value={apiKey}
-            onChange={(e) => setApiKey(e.target.value)}
-            style={{ flex: 1, minWidth: 220 }}
-          />
-          <Button
-            type="primary"
-            disabled={!apiKey.trim() || workspaceId == null}
-            loading={connect.isPending}
-            onClick={() => connect.mutate()}
-          >
-            {t(connected ? "keep.replace" : "keep.connect")}
-          </Button>
-          {connected && (
-            <Popconfirm title={t("keep.disconnectConfirm")} onConfirm={() => disconnect.mutate()}>
-              <Button danger loading={disconnect.isPending}>
-                {t("keep.disconnect")}
-              </Button>
-            </Popconfirm>
-          )}
-        </Flex>
+        {connected ? (
+          <Popconfirm title={t("keep.disconnectConfirm")} onConfirm={() => disconnect.mutate()}>
+            <Button danger loading={disconnect.isPending} style={{ alignSelf: "flex-start" }}>
+              {t("keep.disconnect")}
+            </Button>
+          </Popconfirm>
+        ) : (
+          <Flex gap={8} wrap>
+            <Input.Password
+              aria-label={t("keep.apiKey")}
+              placeholder={t("keep.apiKey")}
+              autoComplete="off"
+              maxLength={100}
+              value={apiKey}
+              onChange={(e) => setApiKey(e.target.value)}
+              style={{ flex: 1, minWidth: 220 }}
+            />
+            <Button
+              type="primary"
+              disabled={!apiKey.trim() || workspaceId == null}
+              loading={connect.isPending}
+              onClick={() => connect.mutate()}
+            >
+              {t("keep.connect")}
+            </Button>
+          </Flex>
+        )}
       </Flex>
     </SettingSection>
   );

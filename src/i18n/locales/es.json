@@ -1307,7 +1307,7 @@
     "subtitle": "Guardá el resumen del mes en tu Keep",
     "apiKey": "API key de Keep",
     "connect": "Conectar",
-    "replace": "Cambiar key",
+    "connected": "Conectado",
     "disconnect": "Desconectar",
     "disconnectConfirm": "¿Desconectar Keep de este espacio?",
     "read": "solo lectura",
