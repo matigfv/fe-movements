@@ -1,6 +1,8 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { SettingIncome } from "@/components/settings/SettingIncome";
+import { SettingKeep } from "@/components/settings/SettingKeep";
+import { useUserRoles } from "@/apis/hooks/useUserRoles";
 import { Col, Flex, Grid, Row, Tabs, Typography } from "antd";
 import { SettingCurrentWorkspace } from "@/components/settings/SettingCurrentWorkspace";
 import { SettingInviteWorkspaces } from "@/components/settings/SettingInviteWorkspaces";
@@ -43,6 +45,7 @@ export const Route = createFileRoute("/settings")({
 function RouteComponent() {
   const screens = useBreakpoint();
   const { t } = useTranslation();
+  const { isAdmin } = useUserRoles();
   const { data: currentUser } = useCurrentUser();
   const labels = getEntityLabels(currentUser?.userType ?? null, t);
   const { tab } = Route.useSearch();
@@ -69,6 +72,7 @@ function RouteComponent() {
             <SettingCurrentWorkspace />
             <SettingSentInvitations />
           </Flex>
+          {isAdmin && <SettingKeep />}
           <Flex vertical gap={16}>
             <Typography.Title level={4} style={{ margin: 0 }}>
               {t("settings.sections.categories")}

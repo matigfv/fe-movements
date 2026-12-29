@@ -1301,5 +1301,25 @@
         ]
       }
     }
+  },
+  "keep": {
+    "title": "Keep",
+    "subtitle": "Store your expense receipts in Keep",
+    "apiKey": "Keep API key",
+    "connect": "Connect",
+    "replace": "Replace key",
+    "disconnect": "Disconnect",
+    "disconnectConfirm": "Disconnect Keep from this space?",
+    "read": "read only",
+    "readWrite": "read and write",
+    "noWritableFolder": "Share a folder with read and write access in Keep",
+    "receipts": "Receipts",
+    "attach": "Attach receipt",
+    "download": "Download",
+    "remove": "Remove",
+    "removeConfirm": "Remove this receipt? The file stays in Keep.",
+    "empty": "No receipts",
+    "hint": "PDF or documents, up to 50 MB. Keep does not accept images or videos.",
+    "error": "The operation could not be completed"
   }
 }

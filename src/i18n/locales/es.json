@@ -1301,5 +1301,25 @@
         ]
       }
     }
+  },
+  "keep": {
+    "title": "Keep",
+    "subtitle": "Guardá los comprobantes de tus gastos en Keep",
+    "apiKey": "API key de Keep",
+    "connect": "Conectar",
+    "replace": "Cambiar key",
+    "disconnect": "Desconectar",
+    "disconnectConfirm": "¿Desconectar Keep de este espacio?",
+    "read": "solo lectura",
+    "readWrite": "lectura y escritura",
+    "noWritableFolder": "Compartí en Keep una carpeta con lectura y escritura",
+    "receipts": "Comprobantes",
+    "attach": "Adjuntar comprobante",
+    "download": "Descargar",
+    "remove": "Quitar",
+    "removeConfirm": "¿Quitar el comprobante? El archivo queda en Keep.",
+    "empty": "Sin comprobantes",
+    "hint": "PDF o documentos, hasta 50 MB. Keep no admite imágenes ni videos.",
+    "error": "No se pudo completar la operación"
   }
 }

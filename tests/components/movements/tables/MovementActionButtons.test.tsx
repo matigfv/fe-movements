@@ -8,6 +8,10 @@ import type { FormattedMovement } from "@/components/movements/tables/types";
 import { TypeEnum } from "@/enums/TypeEnum";
 import MovementActionButtons from "@/components/movements/tables/MovementActionButtons";
 
+const isAdmin = vi.hoisted(() => ({ value: false }));
+vi.mock("@/apis/hooks/useUserRoles", () => ({ useUserRoles: () => ({ isAdmin: isAdmin.value }) }));
+vi.mock("@/components/modals/movements/AttachmentsModal", () => ({ default: () => <div role="dialog">receipts</div> }));
+
 vi.mock("@/components/modals/movements/EditMovementModal", () => ({
   default: () => <button aria-label="Editar el movimiento" />,
 }));
@@ -58,7 +62,27 @@ function renderButtons(record: FormattedMovement, onDelete = vi.fn()) {
 }
 
 describe("MovementActionButtons", () => {
-  afterEach(() => vi.clearAllMocks());
+  afterEach(() => {
+    isAdmin.value = false;
+    vi.clearAllMocks();
+  });
+
+  it("offers the receipts only to administrators", async () => {
+    const user = userEvent.setup();
+    renderButtons(makeRecord());
+    await user.click(screen.getByRole("button", { name: "Más acciones" }));
+    expect(await screen.findByRole("menuitem", { name: /Eliminar/ })).toBeInTheDocument();
+    expect(screen.queryByRole("menuitem", { name: /Comprobantes/ })).not.toBeInTheDocument();
+  });
+
+  it("opens the receipts of the movement", async () => {
+    isAdmin.value = true;
+    const user = userEvent.setup();
+    renderButtons(makeRecord());
+    await user.click(screen.getByRole("button", { name: "Más acciones" }));
+    await user.click(await screen.findByRole("menuitem", { name: /Comprobantes/ }));
+    expect(await screen.findByText("receipts")).toBeInTheDocument();
+  });
 
   it("shows the edit button and an overflow trigger, with repeat/delete hidden until opened", () => {
     renderButtons(makeRecord());

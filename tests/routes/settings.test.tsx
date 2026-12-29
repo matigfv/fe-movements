@@ -41,6 +41,9 @@ vi.mock("@tanstack/react-router", () => ({
   useNavigate: () => mockNavigate,
 }));
 
+vi.mock("@/apis/hooks/useUserRoles", () => ({ useUserRoles: () => ({ isAdmin: true }) }));
+vi.mock("@/components/settings/SettingKeep", () => ({ SettingKeep: () => <div /> }));
+
 vi.mock("@/components/settings/SettingAccount", () => ({
   default: () => <div data-testid="setting-account">SettingAccount</div>,
 }));

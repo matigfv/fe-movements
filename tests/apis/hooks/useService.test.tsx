@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeAll, afterEach, afterAll } from "vitest";
-import { renderHook, waitFor, act, screen } from "@testing-library/react";
+import { describe, it, expect, vi, beforeAll, beforeEach, afterEach, afterAll } from "vitest";
+import { renderHook, waitFor, act } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { notification } from "antd";
 import { http, HttpResponse } from "msw";
@@ -24,14 +24,20 @@ const server = setupServer(
   ),
 );
 
+// A real antd notification mounts its own React root, which outlives the test and
+// can run after jsdom is gone ("window is not defined"). The call is what matters.
+const showError = vi.spyOn(notification, "error").mockImplementation(() => {});
+
+const expectError = (text: RegExp) =>
+  waitFor(() =>
+    expect(showError).toHaveBeenCalledWith(
+      expect.objectContaining({ message: expect.stringMatching(text) }),
+    ),
+  );
+
 beforeAll(() => server.listen());
-afterEach(async () => {
-  server.resetHandlers();
-  await act(async () => {
-    notification.destroy();
-    await new Promise((resolve) => setTimeout(resolve, 100));
-  });
-});
+beforeEach(() => showError.mockClear());
+afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
 const wrapper = ({ children }: { children: ReactNode }) => (
@@ -53,7 +59,7 @@ describe("service mutations show a visible error on failure", () => {
       await result.current.mutateAsync(service).catch(() => {});
     });
 
-    expect(await screen.findByText(/no se pudo marcar como pagado/i)).toBeInTheDocument();
+    await expectError(/no se pudo marcar como pagado/i);
   });
 
   it("update", async () => {
@@ -66,7 +72,7 @@ describe("service mutations show a visible error on failure", () => {
         .catch(() => {});
     });
 
-    expect(await screen.findByText(/no se pudo actualizar/i)).toBeInTheDocument();
+    await expectError(/no se pudo actualizar/i);
   });
 
   it("add", async () => {
@@ -85,8 +91,6 @@ describe("service mutations show a visible error on failure", () => {
         .catch(() => {});
     });
 
-    await waitFor(() =>
-      expect(screen.getByText(/no se pudo agregar/i)).toBeInTheDocument(),
-    );
+    await expectError(/no se pudo agregar/i);
   });
 });

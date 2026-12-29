@@ -12,6 +12,10 @@ import type { MovementFilters } from "@/routes/movements";
 import { TypeEnum } from "@/enums/TypeEnum";
 import MovementTable from "@/components/movements/tables/MovementTable";
 
+vi.mock("@/apis/hooks/useUserRoles", () => ({
+  useUserRoles: () => ({ isAdmin: false, hasRole: () => false, hasAnyRole: () => false }),
+}));
+
 vi.mock("@/apis/websocket/WebSocketProvider", () => ({
   useWebSocket: vi.fn(() => ({
     isConnected: false,

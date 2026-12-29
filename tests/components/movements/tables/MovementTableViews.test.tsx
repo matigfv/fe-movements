@@ -13,6 +13,10 @@ import MovementTableDesktop from "@/components/movements/tables/MovementTableDes
 import MovementTableTablet from "@/components/movements/tables/MovementTableTablet";
 import MovementTableMobile from "@/components/movements/tables/MovementTableMobile";
 
+vi.mock("@/apis/hooks/useUserRoles", () => ({
+  useUserRoles: () => ({ isAdmin: false, hasRole: () => false, hasAnyRole: () => false }),
+}));
+
 vi.mock("@/components/modals/movements/EditMovementModal", () => ({
   default: () => <button aria-label="Editar el movimiento" />,
 }));
