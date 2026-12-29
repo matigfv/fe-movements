@@ -1,6 +1,4 @@
 import type { TFunction } from "i18next";
-import { jsPDF } from "jspdf";
-import autoTable from "jspdf-autotable";
 import { getExpenseApi } from "@/apis/movement/MovementApi";
 import type { MovementFilters } from "@/routes/movements";
 import { getTypeEnumLabel, type TypeEnum } from "@/enums/TypeEnum";
@@ -58,7 +56,11 @@ function toCsv(movements: Movement[], t: TFunction) {
   return "﻿" + [header, ...rows].map((row) => row.map(csvEscape).join(",")).join("\n");
 }
 
-function toPdf(movements: Movement[], t: TFunction): Blob {
+async function toPdf(movements: Movement[], t: TFunction): Promise<Blob> {
+  const [{ jsPDF }, { default: autoTable }] = await Promise.all([
+    import("jspdf"),
+    import("jspdf-autotable"),
+  ]);
   const { header, rows } = toExportRows(movements, t);
 
   const doc = new jsPDF({ orientation: "landscape", unit: "pt" });
@@ -101,6 +103,6 @@ export async function exportMovementsToPdf(filters: MovementFilters, t: TFunctio
   const movements = await fetchAllMovements(filters);
   if (movements.length === 0) return 0;
 
-  downloadBlob(toPdf(movements, t), `movimientos-${Date.now()}.pdf`);
+  downloadBlob(await toPdf(movements, t), `movimientos-${Date.now()}.pdf`);
   return movements.length;
 }

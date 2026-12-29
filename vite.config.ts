@@ -60,33 +60,13 @@ export default defineConfig({
     target: "es2022",
     cssCodeSplit: true,
     sourcemap: false,
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          if (id.includes("node_modules")) {
-            if (id.includes("antd")) return "antd";
-            if (id.includes("@ant-design/icons")) return "antd-icons";
-
-            if (
-              id.includes("recharts") ||
-              id.includes("d3-") ||
-              id.includes("victory-vendor")
-            ) {
-              return "charts";
-            }
-
-            if (id.includes("dayjs")) return "dayjs";
-
-            if (id.includes("@tanstack")) return "tanstack";
-
-            if (id.includes("keycloak")) return "keycloak";
-
-            if (id.includes("stomp") || id.includes("sockjs")) return "websocket";
-
-            return "vendor";
-          }
-
-          return undefined;
+        strictExecutionOrder: true,
+        codeSplitting: {
+          groups: [
+            { name: "vendor", test: /node_modules/, tags: ["$initial"], maxSize: 450 * 1024 },
+          ],
         },
       },
     },
