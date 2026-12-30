@@ -1,16 +1,12 @@
-import { StrictMode, useState } from "react";
-import Keycloak from "keycloak-js";
-
-import { ReactKeycloakProvider } from "@react-keycloak/web";
+import { StrictMode, useEffect, useState } from "react";
 import App from "@/App";
+import { authClient } from "@/apis/auth/authClient";
 import { AuthProvider } from "@/apis/auth/AuthProvider";
 import { AuthGate } from "@/apis/auth/AuthGate";
 import Forbidden from "@/components/Forbidden";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { logger } from "@/utils/logger";
 import i18n from "@/i18n/config";
-
-const keycloak = new Keycloak(window.env.keycloak);
 
 const loadingIndicator = (
   <div
@@ -27,39 +23,30 @@ const loadingIndicator = (
 );
 
 export default function Root() {
-  const [authFailed, setAuthFailed] = useState(false);
+  const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
+
+  useEffect(() => {
+    authClient.init().then(
+      () => setStatus("ready"),
+      (error) => {
+        logger.error("Error de autenticación:", error);
+        setStatus("failed");
+      },
+    );
+  }, []);
+
+  if (status === "failed") return <Forbidden onRetry={() => void authClient.login()} />;
+  if (status === "loading") return loadingIndicator;
 
   return (
-    <ReactKeycloakProvider
-      authClient={keycloak}
-      initOptions={{
-        checkLoginIframe: false,
-        enableLogging: false,
-        onLoad: "check-sso",
-        pkceMethod: "S256",
-      }}
-      LoadingComponent={
-        authFailed ? <Forbidden onRetry={() => keycloak.login()} /> : loadingIndicator
-      }
-      onEvent={(event, error) => {
-        if (event === "onInitError" || event === "onAuthError") {
-          logger.error("Error de autenticación:", error);
-          setAuthFailed(true);
-        }
-        if (event === "onAuthSuccess") {
-          logger.debug("Autenticación exitosa");
-        }
-      }}
-    >
-      <StrictMode>
-        <ErrorBoundary>
-          <AuthGate>
-            <AuthProvider>
-              <App />
-            </AuthProvider>
-          </AuthGate>
-        </ErrorBoundary>
-      </StrictMode>
-    </ReactKeycloakProvider>
+    <StrictMode>
+      <ErrorBoundary>
+        <AuthGate>
+          <AuthProvider>
+            <App />
+          </AuthProvider>
+        </AuthGate>
+      </ErrorBoundary>
+    </StrictMode>
   );
 }

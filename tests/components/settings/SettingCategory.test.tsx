@@ -8,11 +8,8 @@ import type { ReactNode } from "react";
 import type { Category } from "@/models/Category";
 import { SettingCategory } from "@/components/settings/SettingCategory";
 
-vi.mock("@react-keycloak/web", () => ({
-  useKeycloak: vi.fn(() => ({
-    keycloak: { tokenParsed: { realm_access: { roles: [] } } },
-    initialized: true,
-  })),
+vi.mock("@/apis/auth/authClient", () => ({
+  authClient: { roles: [] },
 }));
 
 vi.mock("@/apis/hooks/useCurrentUser", () => ({

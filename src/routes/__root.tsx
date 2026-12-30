@@ -11,7 +11,7 @@ import type { AuthContextState } from "@/apis/auth/AuthContext";
 import { ColorEnum } from "@/enums/ColorEnum";
 import { useCurrentUser } from "@/apis/hooks/useCurrentUser";
 import MonthCloseFlow from "@/components/monthclose/MonthCloseFlow";
-import type Keycloak from "keycloak-js";
+import type { authClient } from "@/apis/auth/authClient";
 const { useBreakpoint } = Grid;
 import module from "../../package.json";
 
@@ -19,7 +19,7 @@ export interface RootRouteContext {
   queryClient: QueryClient;
   auth: AuthContextState & {
     firstLogin: boolean;
-    keycloak: Keycloak;
+    client: typeof authClient;
   };
   skipAuth: boolean;
 }

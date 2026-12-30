@@ -4,13 +4,16 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthGate } from "@/apis/auth/AuthGate";
 
 const login = vi.fn();
-let keycloakState: { initialized: boolean; authenticated: boolean };
 
-vi.mock("@react-keycloak/web", () => ({
-  useKeycloak: () => ({
-    initialized: keycloakState.initialized,
-    keycloak: { authenticated: keycloakState.authenticated, login },
-  }),
+const auth = vi.hoisted(() => ({ authenticated: false }));
+
+vi.mock("@/apis/auth/authClient", () => ({
+  authClient: {
+    get authenticated() {
+      return auth.authenticated;
+    },
+    login: () => login(),
+  },
 }));
 
 function setPath(path: string) {
@@ -24,7 +27,7 @@ describe("AuthGate", () => {
   });
 
   it("renders the app when there is a session", () => {
-    keycloakState = { initialized: true, authenticated: true };
+    auth.authenticated = true;
     render(
       <AuthGate>
         <div>app</div>
@@ -35,7 +38,7 @@ describe("AuthGate", () => {
   });
 
   it("shows the landing at / without a session, with a login button only", async () => {
-    keycloakState = { initialized: true, authenticated: false };
+    auth.authenticated = false;
     render(
       <AuthGate>
         <div>app</div>
@@ -45,11 +48,11 @@ describe("AuthGate", () => {
     expect(screen.queryByRole("button", { name: /regist/i })).not.toBeInTheDocument();
 
     await userEvent.click(screen.getAllByRole("button", { name: "Iniciar sesión" })[0]);
-    expect(login).toHaveBeenCalledWith({ redirectUri: `${window.location.origin}/` });
+    expect(login).toHaveBeenCalled();
   });
 
   it("sends visitors of any other route straight to the login", () => {
-    keycloakState = { initialized: true, authenticated: false };
+    auth.authenticated = false;
     setPath("/movements");
     render(
       <AuthGate>
@@ -57,6 +60,6 @@ describe("AuthGate", () => {
       </AuthGate>,
     );
     expect(screen.queryByText("app")).not.toBeInTheDocument();
-    expect(login).toHaveBeenCalledWith({ redirectUri: window.location.href });
+    expect(login).toHaveBeenCalled();
   });
 });

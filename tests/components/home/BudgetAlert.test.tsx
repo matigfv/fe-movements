@@ -8,11 +8,8 @@ import type { ReactNode } from "react";
 import type { BudgetRecord } from "@/models/Budget";
 import BudgetAlert from "@/components/home/BudgetAlert";
 
-vi.mock("@react-keycloak/web", () => ({
-  useKeycloak: vi.fn(() => ({
-    keycloak: { authenticated: true },
-    initialized: true,
-  })),
+vi.mock("@/apis/auth/authClient", () => ({
+  authClient: { authenticated: true },
 }));
 
 const mockNavigate = vi.fn();

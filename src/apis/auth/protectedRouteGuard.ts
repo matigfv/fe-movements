@@ -16,7 +16,7 @@ export const protectedRouteGuard = (options?: ProtectedRouteGuardOptions) => {
     }
 
     if (options?.roles && options.roles.length > 0) {
-      const userRoles = auth?.keycloak?.tokenParsed?.realm_access?.roles || [];
+      const userRoles = auth.client.roles;
 
       const hasRequiredRole = options.roles.some((role) => {
         return userRoles.includes(`ROLE_${role}`) || userRoles.includes(role);

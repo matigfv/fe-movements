@@ -8,11 +8,10 @@ import { setupServer } from "msw/node";
 import type { ReactNode } from "react";
 import type { Category } from "@/models/Category";
 
-vi.mock("@react-keycloak/web", () => ({
-  useKeycloak: vi.fn(),
-}));
+const auth = vi.hoisted(() => ({ roles: [] as string[] }));
 
-import { useKeycloak } from "@react-keycloak/web";
+vi.mock("@/apis/auth/authClient", () => ({ authClient: auth }));
+
 
 const mockCategories: Category[] = [
   { id: 1, description: "COMIDA", isActive: true, isDeletable: false },
@@ -38,14 +37,7 @@ const queryClientConfig: QueryClientConfig = {
 };
 
 function makeWrapper(roles: string[] = ["ROLE_ADMIN"]) {
-  vi.mocked(useKeycloak).mockReturnValue({
-    keycloak: {
-      tokenParsed: {
-        realm_access: { roles },
-      },
-    },
-    initialized: true,
-  } as ReturnType<typeof useKeycloak>);
+  auth.roles = roles;
 
   const queryClient = new QueryClient(queryClientConfig);
   return {

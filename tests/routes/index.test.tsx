@@ -5,15 +5,8 @@ import { http, HttpResponse } from "msw";
 import { setupServer } from "msw/node";
 import { Route as IndexRoute } from "@/routes/index";
 
-vi.mock("@react-keycloak/web", () => ({
-  useKeycloak: () => ({
-    keycloak: {
-      authenticated: true,
-      token: "mock-token",
-      subject: "mock-subject-id",
-    },
-    initialized: true,
-  }),
+vi.mock("@/apis/auth/authClient", () => ({
+  authClient: { authenticated: true, token: "mock-token", roles: [] },
 }));
 
 const server = setupServer();

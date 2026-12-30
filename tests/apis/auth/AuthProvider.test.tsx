@@ -4,11 +4,9 @@ import { useContext } from "react";
 import { AuthProvider } from "@/apis/auth/AuthProvider";
 import { AuthContext } from "@/apis/auth/AuthContext";
 
-vi.mock("@react-keycloak/web", () => ({
-  useKeycloak: vi.fn(),
-}));
+const auth = vi.hoisted(() => ({ authenticated: false }));
 
-import { useKeycloak } from "@react-keycloak/web";
+vi.mock("@/apis/auth/authClient", () => ({ authClient: auth }));
 
 afterEach(() => {
   vi.clearAllMocks();
@@ -25,11 +23,8 @@ function AuthConsumer() {
 }
 
 describe("AuthProvider", () => {
-  it("sets loading=false, authenticated=false when Keycloak is not authenticated", async () => {
-    vi.mocked(useKeycloak).mockReturnValue({
-      keycloak: { authenticated: false } as ReturnType<typeof useKeycloak>["keycloak"],
-      initialized: true,
-    });
+  it("sets loading=false, authenticated=false when the session is not authenticated", async () => {
+    auth.authenticated = false;
 
     render(
       <AuthProvider>
@@ -43,11 +38,8 @@ describe("AuthProvider", () => {
     expect(screen.getByTestId("authenticated").textContent).toBe("false");
   });
 
-  it("sets loading=false, authenticated=true when Keycloak is authenticated", async () => {
-    vi.mocked(useKeycloak).mockReturnValue({
-      keycloak: { authenticated: true } as ReturnType<typeof useKeycloak>["keycloak"],
-      initialized: true,
-    });
+  it("sets loading=false, authenticated=true when the session is authenticated", async () => {
+    auth.authenticated = true;
 
     render(
       <AuthProvider>
@@ -62,10 +54,7 @@ describe("AuthProvider", () => {
   });
 
   it("does not call /users/me", async () => {
-    vi.mocked(useKeycloak).mockReturnValue({
-      keycloak: { authenticated: true } as ReturnType<typeof useKeycloak>["keycloak"],
-      initialized: true,
-    });
+    auth.authenticated = true;
 
     const fetchSpy = vi.spyOn(globalThis, "fetch");
 

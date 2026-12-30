@@ -97,6 +97,7 @@ No hay archivos `.env`. La app lee su configuración de `window.env`, que Vite s
 window.env = {
   environment: "local",
   keycloak: { clientId: "...", realm: "...", url: "https://tu-keycloak" },
+  // or, for any OIDC provider: oidc: { issuerUrl: "...", clientId: "...", rolesClaim: "...", scope: "..." },
   backend: {
     api: "http://localhost:8081/v1",      // ya incluye /v1
     websocketUrl: "http://localhost:8081",

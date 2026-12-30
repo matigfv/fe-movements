@@ -17,7 +17,7 @@ import {
 } from "@/apis/onboarding/OnboardingApi";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { onBoardingGuard } from "@/apis/auth/onBoardingGuard";
-import { useKeycloak } from "@react-keycloak/web";
+import { authClient } from "@/apis/auth/authClient";
 import UserTypeOnboarding from "@/components/onboarding/UserTypeOnboarding";
 import { WorkspaceEnum } from "@/enums/WorkspaceEnum";
 import { UserTypeEnum } from "@/enums/UserTypeEnum";
@@ -77,7 +77,6 @@ export const Route = createFileRoute("/onboarding")({
 });
 
 function RouteComponent() {
-  const { keycloak } = useKeycloak();
   const queryClient = useQueryClient();
   const screens = useBreakpoint();
   const { isDark } = useTheme();
@@ -134,7 +133,7 @@ function RouteComponent() {
     onSuccess: async () => {
       clearDraft();
       try {
-        await keycloak.updateToken(0);
+        await authClient.refresh(0);
       } catch {
       }
       await queryClient.invalidateQueries({ queryKey: CURRENT_USER_QUERY_KEY });

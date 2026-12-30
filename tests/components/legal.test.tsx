@@ -6,8 +6,8 @@ import IntroOnboarding from "@/components/onboarding/IntroOnboarding";
 import CookieNotice from "@/components/legal/CookieNotice";
 
 const login = vi.fn();
-vi.mock("@react-keycloak/web", () => ({
-  useKeycloak: () => ({ initialized: true, keycloak: { authenticated: false, login } }),
+vi.mock("@/apis/auth/authClient", () => ({
+  authClient: { authenticated: false, login: () => login() },
 }));
 
 describe("legal", () => {

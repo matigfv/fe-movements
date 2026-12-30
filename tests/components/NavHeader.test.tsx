@@ -6,8 +6,12 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { ThemeContext } from "@/apis/theme/ThemeContext";
 
-vi.mock("@react-keycloak/web", () => ({
-  useKeycloak: vi.fn(),
+vi.mock("@/apis/auth/authClient", () => ({
+  authClient: {
+    tokenParsed: { preferred_username: "testuser", email: "test@test.com" },
+    roles: [],
+    logout: vi.fn(),
+  },
 }));
 
 vi.mock("@tanstack/react-router", () => ({
@@ -27,23 +31,11 @@ vi.mock("@/apis/websocket/WebSocketProvider", () => ({
   useWebSocket: vi.fn(),
 }));
 
-import { useKeycloak } from "@react-keycloak/web";
 import { useRouter, useRouterState } from "@tanstack/react-router";
 import { useUserRoles } from "@/apis/hooks/useUserRoles";
 import { useWebSocket } from "@/apis/websocket/WebSocketProvider";
 
 function mockDefaults() {
-  vi.mocked(useKeycloak).mockReturnValue({
-    keycloak: {
-      tokenParsed: {
-        preferred_username: "testuser",
-        email: "test@test.com",
-      },
-      logout: vi.fn(),
-    },
-    initialized: true,
-  } as ReturnType<typeof useKeycloak>);
-
   vi.mocked(useRouter).mockReturnValue({
     state: { location: { pathname: "/balance" } },
     navigate: vi.fn(),

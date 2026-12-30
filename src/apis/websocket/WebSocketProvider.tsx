@@ -3,7 +3,8 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { Client, type StompSubscription } from "@stomp/stompjs";
 import SockJS from "sockjs-client";
-import { useKeycloak } from "@react-keycloak/web";
+import { authClient } from "@/apis/auth/authClient";
+import { logger } from "@/utils/logger";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type EventCallback<T = any> = (payload: T) => void;
@@ -27,15 +28,12 @@ export const WebSocketProvider = ({
   const clientRef = useRef<Client | null>(null);
   const subscriptionsRef = useRef<Map<string, Set<EventCallback>>>(new Map());
   const activeSubscriptionsRef = useRef<Map<string, StompSubscription>>(new Map());
-  const { keycloak, initialized } = useKeycloak();
   const [isConnected, setIsConnected] = useState(false);
 
   useEffect(() => {
-    if (!initialized || !keycloak.authenticated || !keycloak.token) {
+    if (!authClient.authenticated) {
       return;
     }
-
-    const token = keycloak.token;
 
     const baseUrl = window.env.backend.websocketUrl;
 
@@ -45,7 +43,14 @@ export const WebSocketProvider = ({
 
     const client = new Client({
       webSocketFactory: () => new SockJS(`${baseUrl}/ws`),
-      connectHeaders: { Authorization: `Bearer ${token}` },
+      beforeConnect: async () => {
+        try {
+          await authClient.refresh(30);
+        } catch (error) {
+          logger.error("Error renovando token:", error);
+        }
+        client.connectHeaders = { Authorization: `Bearer ${authClient.token}` };
+      },
       reconnectDelay: 5000,
       heartbeatIncoming: 4000,
       heartbeatOutgoing: 4000,
@@ -86,7 +91,7 @@ export const WebSocketProvider = ({
       activeSubscriptionsSnapshot.clear();
       setIsConnected(false);
     };
-  }, [keycloak.token, keycloak.authenticated, initialized]);
+  }, []);
 
   const subscribe = useCallback(<T,>(topic: string, callback: EventCallback<T>) => {
     if (!subscriptionsRef.current.has(topic)) {

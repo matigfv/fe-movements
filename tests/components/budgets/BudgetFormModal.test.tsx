@@ -13,11 +13,8 @@ import {
   EditBudgetModal,
 } from "@/components/budgets/BudgetFormModal";
 
-vi.mock("@react-keycloak/web", () => ({
-  useKeycloak: vi.fn(() => ({
-    keycloak: { tokenParsed: { realm_access: { roles: [] } } },
-    initialized: true,
-  })),
+vi.mock("@/apis/auth/authClient", () => ({
+  authClient: { roles: [] },
 }));
 
 const mockCategories: Category[] = [

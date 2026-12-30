@@ -7,11 +7,10 @@ import type { ReactNode } from "react";
 import type { CurrentUser } from "@/models/CurrentUser";
 import { useCurrentUser, CURRENT_USER_QUERY_KEY } from "@/apis/hooks/useCurrentUser";
 
-vi.mock("@react-keycloak/web", () => ({
-  useKeycloak: vi.fn(),
-}));
+const auth = vi.hoisted(() => ({ authenticated: true }));
 
-import { useKeycloak } from "@react-keycloak/web";
+vi.mock("@/apis/auth/authClient", () => ({ authClient: auth }));
+
 
 const mockCurrentUser: CurrentUser = {
   id: 42,
@@ -47,10 +46,7 @@ function makeWrapper() {
 
 describe("useCurrentUser", () => {
   beforeEach(() => {
-    vi.mocked(useKeycloak).mockReturnValue({
-      keycloak: { authenticated: true } as ReturnType<typeof useKeycloak>["keycloak"],
-      initialized: true,
-    });
+    auth.authenticated = true;
   });
 
   afterEach(() => {
@@ -67,11 +63,8 @@ describe("useCurrentUser", () => {
     expect(result.current.data).toEqual(mockCurrentUser);
   });
 
-  it("does not fetch when keycloak is not authenticated", () => {
-    vi.mocked(useKeycloak).mockReturnValue({
-      keycloak: { authenticated: false } as ReturnType<typeof useKeycloak>["keycloak"],
-      initialized: true,
-    });
+  it("does not fetch when there is no session", () => {
+    auth.authenticated = false;
 
     const { result } = renderHook(() => useCurrentUser(), {
       wrapper: makeWrapper(),

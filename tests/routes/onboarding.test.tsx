@@ -15,8 +15,8 @@ vi.mock("@tanstack/react-router", () => ({
     options: { context: { auth: {} } },
   }),
 }));
-vi.mock("@react-keycloak/web", () => ({
-  useKeycloak: () => ({ keycloak: { updateToken: vi.fn() } }),
+vi.mock("@/apis/auth/authClient", () => ({
+  authClient: { refresh: vi.fn() },
 }));
 vi.mock("@/apis/auth/onBoardingGuard", () => ({ onBoardingGuard: () => undefined }));
 vi.mock("@/apis/onboarding/OnboardingApi", () => ({

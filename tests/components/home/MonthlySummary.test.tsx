@@ -12,11 +12,8 @@ import dayjs from "dayjs";
 import "dayjs/locale/es";
 dayjs.locale("es");
 
-vi.mock("@react-keycloak/web", () => ({
-  useKeycloak: vi.fn(() => ({
-    keycloak: { authenticated: true },
-    initialized: true,
-  })),
+vi.mock("@/apis/auth/authClient", () => ({
+  authClient: { authenticated: true },
 }));
 
 vi.mock("@tanstack/react-router", () => ({

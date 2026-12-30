@@ -9,9 +9,9 @@ import { useInvitationSubscription } from "@/apis/websocket/useInvitationSubscri
 import { NOTIFICATIONS_QUERY_KEY } from "@/apis/hooks/useNotifications";
 import type { AppNotificationEntry } from "@/models/AppNotification";
 
-vi.mock("@react-keycloak/web", () => ({
-  useKeycloak: vi.fn(),
-}));
+const auth = vi.hoisted(() => ({ tokenParsed: { preferred_username: "" } }));
+
+vi.mock("@/apis/auth/authClient", () => ({ authClient: auth }));
 
 vi.mock("@/apis/hooks/useCurrentUser", () => ({
   useCurrentUser: vi.fn(),
@@ -22,7 +22,6 @@ vi.mock("@/apis/websocket/WebSocketProvider", () => ({
   useWebSocket: vi.fn(),
 }));
 
-import { useKeycloak } from "@react-keycloak/web";
 import { useCurrentUser } from "@/apis/hooks/useCurrentUser";
 import { useWebSocket } from "@/apis/websocket/WebSocketProvider";
 
@@ -71,13 +70,7 @@ describe("useInvitationSubscription", () => {
 
     wsMock = makeWsMock();
 
-    vi.mocked(useKeycloak).mockReturnValue({
-      keycloak: {
-        authenticated: true,
-        tokenParsed: { preferred_username: userEmail },
-      } as ReturnType<typeof useKeycloak>["keycloak"],
-      initialized: true,
-    });
+    auth.tokenParsed = { preferred_username: userEmail };
 
     vi.mocked(useCurrentUser).mockReturnValue({
       data: {

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import { useKeycloak } from "@react-keycloak/web";
+import { authClient } from "@/apis/auth/authClient";
 import { api } from "@/apis/axios";
 import { logger } from "@/utils/logger";
 
@@ -8,27 +8,24 @@ export function AxiosInterceptorProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const { keycloak, initialized } = useKeycloak();
   const interceptorsRef = useRef<{ request: number; response: number } | null>(null);
 
   useLayoutEffect(() => {
-    if (!initialized) return;
-
     if (interceptorsRef.current) return;
 
     const requestInterceptor = api.interceptors.request.use(
       async (config) => {
-        if (keycloak.authenticated && keycloak.token) {
+        if (authClient.authenticated && authClient.token) {
           try {
-            await keycloak.updateToken(30);
-            config.headers.Authorization = `Bearer ${keycloak.token}`;
+            await authClient.refresh(30);
+            config.headers.Authorization = `Bearer ${authClient.token}`;
           } catch (error) {
             logger.error("Error renovando token:", error);
-            keycloak.login();
+            authClient.login();
             return Promise.reject(error);
           }
-        } else if (!keycloak.authenticated) {
-          keycloak.login();
+        } else if (!authClient.authenticated) {
+          authClient.login();
           return Promise.reject(new Error("No autenticado"));
         }
 
@@ -45,15 +42,15 @@ export function AxiosInterceptorProvider({
         if (
           error.response?.status === 401 &&
           !originalRequest._retry &&
-          keycloak.authenticated
+          authClient.authenticated
         ) {
           originalRequest._retry = true;
 
           try {
-            await keycloak.updateToken(-1);
+            await authClient.refresh();
 
-            if (keycloak.token) {
-              originalRequest.headers.Authorization = `Bearer ${keycloak.token}`;
+            if (authClient.token) {
+              originalRequest.headers.Authorization = `Bearer ${authClient.token}`;
               return api(originalRequest);
             }
           } catch (refreshError) {
@@ -61,7 +58,7 @@ export function AxiosInterceptorProvider({
               "Error renovando token después de 401:",
               refreshError
             );
-            keycloak.login();
+            authClient.login();
             return Promise.reject(refreshError);
           }
         }
@@ -79,9 +76,7 @@ export function AxiosInterceptorProvider({
         interceptorsRef.current = null;
       }
     };
-  }, [keycloak, initialized]);
-
-  if (!initialized) return null;
+  }, []);
 
   return <>{children}</>;
 }

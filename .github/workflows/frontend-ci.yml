@@ -139,3 +139,18 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Build and push all-in-one image
+        if: github.ref_name == 'main'
+        uses: docker/build-push-action@v7
+        with:
+          context: https://github.com/${{ github.repository_owner }}/api-movements.git#main
+          file: Dockerfile.web
+          push: true
+          platforms: linux/arm64
+          provenance: false
+          sbom: false
+          build-args: |
+            API_IMAGE=${{ secrets.DOCKERHUB_USERNAME }}/api-movements:latest
+            WEB_IMAGE=${{ env.IMAGE_NAME }}:latest
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/movements:latest

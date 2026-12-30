@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useWebSocket } from "@/apis/websocket/WebSocketProvider";
 import { EventType, type EventWrapper } from "@/apis/websocket/EventWrapper";
 import type { Invitations } from "@/models/UserWorkspace";
-import { useKeycloak } from "@react-keycloak/web";
+import { authClient } from "@/apis/auth/authClient";
 import { useCurrentUser } from "@/apis/hooks/useCurrentUser";
 import { NOTIFICATIONS_QUERY_KEY } from "@/apis/hooks/useNotifications";
 import { NotificationSeverity, type AppNotificationEntry } from "@/models/AppNotification";
@@ -15,7 +15,6 @@ const MAX_NOTIFICATIONS = 50;
 export const useInvitationSubscription = () => {
   const queryClient = useQueryClient();
   const ws = useWebSocket();
-  const { keycloak } = useKeycloak();
   const { data: currentUser } = useCurrentUser();
   const userEmail = currentUser?.email;
   const { t } = useTranslation();
@@ -25,7 +24,7 @@ export const useInvitationSubscription = () => {
     callbackRef.current = (event: EventWrapper<Invitations>) => {
       const payload = event.message;
 
-      if (payload.invitedByEmail == keycloak.tokenParsed?.preferred_username) {
+      if (payload.invitedByEmail == authClient.tokenParsed?.preferred_username) {
         return;
       }
 

@@ -12,7 +12,7 @@ import {
   Typography,
   App,
 } from "antd";
-import { useKeycloak } from "@react-keycloak/web";
+import { authClient } from "@/apis/auth/authClient";
 import { useTranslation } from "react-i18next";
 import { useCategory, useMigrateCategory } from "@/apis/hooks/useCategory";
 import { SettingSection } from "@/components/settings/SettingSection";
@@ -26,9 +26,8 @@ interface MigrateCategoryForm {
 
 export function SettingCategoryMigrate() {
   const { t } = useTranslation();
-  const { keycloak } = useKeycloak();
   const roles: string[] =
-    (keycloak?.tokenParsed?.realm_access?.roles as string[]) ?? [];
+    authClient.roles;
   const isAdmin =
     roles.includes("ROLE_ADMIN") || roles.includes("ADMIN");
 

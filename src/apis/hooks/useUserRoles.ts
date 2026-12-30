@@ -1,9 +1,8 @@
-import { useKeycloak } from "@react-keycloak/web";
+import { authClient } from "@/apis/auth/authClient";
 
 export const useUserRoles = () => {
-  const { keycloak } = useKeycloak();
 
-  const roles = keycloak?.tokenParsed?.realm_access?.roles || [];
+  const roles = authClient.roles;
 
   const hasRole = (role: string) => {
     return roles.includes(`ROLE_${role}`) || roles.includes(role);

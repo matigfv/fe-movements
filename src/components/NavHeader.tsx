@@ -26,7 +26,7 @@ import SettingOutlined from "@ant-design/icons/SettingOutlined";
 import SunOutlined from "@ant-design/icons/SunOutlined";
 import TrophyOutlined from "@ant-design/icons/TrophyOutlined";
 import UserOutlined from "@ant-design/icons/UserOutlined";
-import { useKeycloak } from "@react-keycloak/web";
+import { authClient } from "@/apis/auth/authClient";
 import { useRouter, useRouterState } from "@tanstack/react-router";
 import { Header } from "antd/es/layout/layout";
 import type { TFunction } from "i18next";
@@ -314,7 +314,6 @@ export default function NavHeader() {
   const { t } = useTranslation();
   const screens = useBreakpoint();
   const isMobile = !screens.md;
-  const { keycloak } = useKeycloak();
   const { token } = theme.useToken();
   const { isDark, toggleTheme } = useTheme();
 
@@ -480,7 +479,7 @@ export default function NavHeader() {
           danger
           onClick={() => {
             closeProfile();
-            keycloak.logout();
+            authClient.logout();
           }}
         />
       </div>
@@ -660,7 +659,7 @@ export default function NavHeader() {
             block
             danger
             icon={<LogoutOutlined />}
-            onClick={() => keycloak.logout()}
+            onClick={() => authClient.logout()}
           >
             {t("nav.logout")}
           </Button>

@@ -6,6 +6,13 @@ declare global {
     url: string;
   }
 
+  interface OidcConfig {
+    issuerUrl: string;
+    clientId: string;
+    rolesClaim?: string;
+    scope?: string;
+  }
+
   interface BackendConfig {
     api: string;
     websocketUrl: string;
@@ -14,7 +21,8 @@ declare global {
   interface Window {
     env: {
       environment: string;
-      keycloak: KeycloakConfig;
+      oidc?: OidcConfig;
+      keycloak?: KeycloakConfig;
       backend: BackendConfig;
     };
   }
