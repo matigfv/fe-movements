@@ -202,6 +202,7 @@
       "defaultBadge": "Principal"
     },
     "ready": {
+      "existingLine": "Ya tenés {{names}}: lo vamos a usar tal cual.",
       "inviteLine": "Para compartirlo con alguien, invitalo después desde Configuración.",
       "title": "Todo listo para empezar",
       "intro": "Con esto alcanza para arrancar. Si querés, lo ajustás ahora; si no, lo cambiás después desde Configuración.",

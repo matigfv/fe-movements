@@ -74,8 +74,13 @@ export default function IncomeOnboarding({
   };
 
   const recapParts = [
-    t("onboarding.income.recapWorkspaces", { count: Math.max(workspacesToAddOptions.length, 1) }),
     ...[
+      [
+        "recapWorkspaces",
+        workspacesToAddOptions.length
+          ? workspacesToAddOptions.filter((w) => !w.existing).length
+          : 1,
+      ],
       ["recapCategories", (initialValues.categoriesToAdd ?? []).length],
       ["recapBanks", banksToAdd.length],
       ["recapCurrencies", currenciesToAdd.length],
@@ -192,7 +197,7 @@ export default function IncomeOnboarding({
         </Row>
 
         <Text style={{ fontSize: 13, display: "block", marginBottom: 12, textAlign: "center" }}>
-          {recap}
+          {recapParts.length > 0 && recap}
         </Text>
 
         {hasError && (

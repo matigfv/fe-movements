@@ -14,6 +14,7 @@ import {
   finishOnboarding,
   type OnboardingForm,
   type OnboardingIngresoForm,
+  type OnboardingWorkspaceEntry,
 } from "@/apis/onboarding/OnboardingApi";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { onBoardingGuard } from "@/apis/auth/onBoardingGuard";
@@ -24,6 +25,8 @@ import { UserTypeEnum } from "@/enums/UserTypeEnum";
 import { CURRENT_USER_QUERY_KEY } from "@/apis/hooks/useCurrentUser";
 import { useTheme } from "@/apis/theme/ThemeContext";
 import { CURRENCY_SUGGESTIONS } from "@/utils/onboardingSuggestions";
+import { USER_WORKSPACES_QUERY_KEY, useWorkspaces } from "@/apis/hooks/useWorkspaces";
+import { WorkspaceRoleEnum } from "@/enums/WorkspaceRoleEnum";
 
 const { Text } = Typography;
 const { useBreakpoint } = Grid;
@@ -90,6 +93,8 @@ function RouteComponent() {
   );
   const router = useRouter();
   const { t } = useTranslation();
+  const { data: userWorkspaces } = useWorkspaces();
+  const owned = (userWorkspaces ?? []).filter((w) => w.metadata.role === WorkspaceRoleEnum.OWNER);
 
   const keys: StepKey[] = customize
     ? ["intro", "profile", "ready", ...CUSTOM_STEPS, "income"]
@@ -101,6 +106,20 @@ function RouteComponent() {
     displayKeys.indexOf(customize && stepKey === "ready" ? "profile" : stepKey),
     0,
   );
+
+  const withExisting = (entries: OnboardingWorkspaceEntry[] = []): OnboardingWorkspaceEntry[] => {
+    const added = entries.filter(
+      (entry) => !owned.some((w) => w.workspaceName.toLowerCase() === entry.name.toLowerCase()),
+    );
+    const chosen =
+      entries.find((entry) => entry.isDefault)?.name ??
+      (owned.find((w) => w.metadata.isDefault) ?? owned[0])?.workspaceName;
+    return [
+      ...owned.map((w) => ({ name: w.workspaceName, isDefault: false, existing: true })),
+      ...added,
+    ].map((entry) => ({ ...entry, isDefault: entry.name.toLowerCase() === chosen?.toLowerCase() }));
+  };
+  const initialValues = { ...formData, workspacesToAdd: withExisting(formData.workspacesToAdd) };
 
   const goTo = (key: StepKey, dir: "forward" | "back", next: Partial<Draft> = {}) => {
     setDirection(dir);
@@ -147,6 +166,7 @@ function RouteComponent() {
       } catch {
       }
       await queryClient.invalidateQueries({ queryKey: CURRENT_USER_QUERY_KEY });
+      await queryClient.invalidateQueries({ queryKey: [USER_WORKSPACES_QUERY_KEY] });
       router.update({
         context: {
           ...router.options.context,
@@ -164,9 +184,9 @@ function RouteComponent() {
       : undefined;
 
   const submit = (values: Partial<OnboardingIngresoForm>, data: Partial<OnboardingForm> = formData) => {
-    const newGroups = (data.workspacesToAdd || []).filter(
-      (w) => w.name && w.name.trim(),
-    );
+    const newGroups = withExisting(data.workspacesToAdd)
+      .filter((w) => w.name && w.name.trim())
+      .map(({ name, isDefault }) => ({ name, isDefault }));
     if (newGroups.length === 0) {
       newGroups.push({ name: WorkspaceEnum.DEFAULT, isDefault: true });
     }
@@ -226,7 +246,7 @@ function RouteComponent() {
       title: t("onboarding.steps.readyTitle"),
       content: (
         <ReadyOnboarding
-          initialValues={formData}
+          initialValues={initialValues}
           onPrev={() => handlePrev()}
           onCustomize={handleCustomize}
           onFinish={() => submit({})}
@@ -240,7 +260,8 @@ function RouteComponent() {
       title: t("onboarding.steps.workspacesTitle"),
       content: (
         <WorkspaceOnboarding
-          initialValues={formData}
+          key={owned.length}
+          initialValues={initialValues}
           onPrev={handlePrev}
           onNext={handleNext}
           onFinishNow={handleFinishNow}
@@ -288,7 +309,8 @@ function RouteComponent() {
       title: t("onboarding.steps.incomeTitle"),
       content: (
         <IncomeOnboarding
-          initialValues={formData}
+          key={owned.length}
+          initialValues={initialValues}
           draft={incomeDraft}
           onPrev={(values) => {
             setIncomeDraft(values);

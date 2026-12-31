@@ -5,7 +5,7 @@ import {
   getSentWorkspaceInvitations,
 } from "@/apis/WorkspaceApi";
 
-const USER_WORKSPACES_QUERY_KEY = "user-workspaces" as const;
+export const USER_WORKSPACES_QUERY_KEY = "user-workspaces" as const;
 const INVITATIONS_WORKSPACES_QUERY_KEY = "workspace-invitations" as const;
 const SENT_INVITATIONS_WORKSPACES_QUERY_KEY = "workspace-sent-invitations" as const;
 

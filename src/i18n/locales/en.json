@@ -202,6 +202,7 @@
       "defaultBadge": "Main"
     },
     "ready": {
+      "existingLine": "You already have {{names}}: we will use it as is.",
       "inviteLine": "To share it with someone, invite them later from Settings.",
       "title": "All set to start",
       "intro": "This is enough to get going. Adjust it now if you want; otherwise change it later from Settings.",

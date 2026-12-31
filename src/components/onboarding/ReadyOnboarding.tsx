@@ -26,6 +26,7 @@ export default function ReadyOnboarding({
 }: Props) {
   const { t } = useTranslation();
   const labels = getEntityLabels(initialValues.userType ?? null, t);
+  const existing = (initialValues.workspacesToAdd ?? []).filter((w) => w.existing).map((w) => w.name);
 
   return (
     <Space orientation="vertical" style={{ width: "100%" }} size={16}>
@@ -38,7 +39,9 @@ export default function ReadyOnboarding({
 
       <div style={{ maxWidth: 560, margin: "0 auto" }}>
         <Paragraph style={{ marginBottom: 8 }}>
-          {t("onboarding.ready.workspaceLine", { workspace: labels.workspaceSingular })}{" "}
+          {existing.length > 0
+            ? t("onboarding.ready.existingLine", { names: existing.join(", ") })
+            : t("onboarding.ready.workspaceLine", { workspace: labels.workspaceSingular })}{" "}
           <Text type="secondary">{labels.workspaceDescription}</Text>
         </Paragraph>
         <Paragraph style={{ marginBottom: 8 }}>{t("onboarding.ready.defaultsLine")}</Paragraph>

@@ -249,22 +249,24 @@ export default function WorkspaceOnboarding({ initialValues, onNext, onPrev, onF
                       }
                     />
                   </Tooltip>
-                  <Tooltip
-                    title={t("onboarding.workspace.deleteTooltip", {
-                      workspace: labels.workspaceSingular,
-                    })}
-                  >
-                    <Button
-                      type="text"
-                      danger
-                      aria-label={t("onboarding.workspace.deleteAriaLabel", {
+                  {!workspace.existing && (
+                    <Tooltip
+                      title={t("onboarding.workspace.deleteTooltip", {
                         workspace: labels.workspaceSingular,
-                        name: workspace.name,
                       })}
-                      onClick={() => handleRemove(workspace.name)}
-                      icon={<DeleteOutlined />}
-                    />
-                  </Tooltip>
+                    >
+                      <Button
+                        type="text"
+                        danger
+                        aria-label={t("onboarding.workspace.deleteAriaLabel", {
+                          workspace: labels.workspaceSingular,
+                          name: workspace.name,
+                        })}
+                        onClick={() => handleRemove(workspace.name)}
+                        icon={<DeleteOutlined />}
+                      />
+                    </Tooltip>
+                  )}
                 </Flex>
               </div>
             ))}

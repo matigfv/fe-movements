@@ -12,6 +12,7 @@ export interface OnboardingCurrencyEntry {
 }
 
 export interface OnboardingWorkspaceEntry {
+  existing?: boolean;
   name: string;
   isDefault: boolean;
 }
