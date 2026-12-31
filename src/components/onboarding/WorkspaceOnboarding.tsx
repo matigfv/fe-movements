@@ -46,7 +46,11 @@ export default function WorkspaceOnboarding({ initialValues, onNext, onPrev, onF
 
   const collectWorkspaces = () => {
     const pending = ((form.getFieldValue("name") as string | undefined) ?? "").trim();
-    if (!pending || !NAME_REGEX.test(pending) || isDuplicate(pending)) {
+    if (pending && !NAME_REGEX.test(pending)) {
+      form.validateFields().catch(() => {});
+      return null;
+    }
+    if (!pending || isDuplicate(pending)) {
       return workspaces;
     }
     form.resetFields();
@@ -88,25 +92,22 @@ export default function WorkspaceOnboarding({ initialValues, onNext, onPrev, onF
     );
   };
 
-  const handleSubmit = () => {
-    onNext({ workspacesToAdd: collectWorkspaces() });
+  const submitWith = (go: (values: Pick<OnboardingForm, "workspacesToAdd">) => void) => {
+    const list = collectWorkspaces();
+    if (list) go({ workspacesToAdd: list });
   };
 
+  const handleSubmit = () => submitWith(onNext);
+
   const handlePrev = () => {
-    onPrev({ workspacesToAdd: collectWorkspaces() });
+    onPrev({ workspacesToAdd: collectWorkspaces() ?? workspaces });
   };
 
   return (
     <Space orientation="vertical" style={{ width: "100%" }}>
       <div style={{ textAlign: "center", marginBottom: 20 }}>
         <Text type="secondary" style={{ display: "block" }}>
-          {labels.workspaceQuestion}
-        </Text>
-        <Text type="secondary" style={{ display: "block" }}>
-          {labels.workspaceDescription}
-        </Text>
-        <Text type="secondary" style={{ display: "block" }}>
-          {labels.workspaceDefault}
+          {labels.workspaceDescription} {labels.workspaceDefault}
         </Text>
       </div>
 
@@ -133,7 +134,7 @@ export default function WorkspaceOnboarding({ initialValues, onNext, onPrev, onF
             >
               <Input
                 placeholder={labels.workspacePlaceholder}
-                style={{ borderRadius: 10, height: 40 }}
+                style={{ borderRadius: 10 }}
               />
             </Form.Item>
           </Col>
@@ -142,7 +143,7 @@ export default function WorkspaceOnboarding({ initialValues, onNext, onPrev, onF
               icon={<PlusOutlined />}
               type="primary"
               htmlType="submit"
-              style={{ height: 40, borderRadius: 10, fontWeight: 600 }}
+              style={{ borderRadius: 10, fontWeight: 600 }}
             >
               {labels.workspaceCrear}
             </Button>
@@ -187,14 +188,15 @@ export default function WorkspaceOnboarding({ initialValues, onNext, onPrev, onF
                   transition: "all 0.2s ease",
                 }}
               >
-                <Flex align="center" gap={10}>
+                <Flex align="center" gap={10} style={{ flex: 1, minWidth: 0 }}>
                   <AppstoreOutlined
                     style={{
                       color: workspace.isDefault ? token.colorPrimary : token.colorTextSecondary,
                       fontSize: 16,
                     }}
                   />
-                  <Text strong style={{ fontSize: 14 }}>
+                  <Flex wrap align="center" gap={6} style={{ minWidth: 0 }}>
+                  <Text strong style={{ fontSize: 14, overflowWrap: "anywhere" }}>
                     {workspace.name}
                   </Text>
                   {workspace.isDefault && (
@@ -214,6 +216,7 @@ export default function WorkspaceOnboarding({ initialValues, onNext, onPrev, onF
                       {t("onboarding.common.defaultBadge")}
                     </span>
                   )}
+                  </Flex>
                 </Flex>
                 <Flex gap={4}>
                   <Tooltip
@@ -227,7 +230,6 @@ export default function WorkspaceOnboarding({ initialValues, onNext, onPrev, onF
                   >
                     <Button
                       type="text"
-                      size="small"
                       aria-label={t("onboarding.workspace.starAriaLabel", {
                         workspace: labels.workspaceSingular,
                         name: workspace.name,
@@ -248,7 +250,6 @@ export default function WorkspaceOnboarding({ initialValues, onNext, onPrev, onF
                   >
                     <Button
                       type="text"
-                      size="small"
                       danger
                       aria-label={t("onboarding.workspace.deleteAriaLabel", {
                         workspace: labels.workspaceSingular,
@@ -264,10 +265,6 @@ export default function WorkspaceOnboarding({ initialValues, onNext, onPrev, onF
           </Flex>
         )}
       </div>
-
-      <Text type="secondary" style={{ fontSize: 12, display: "block", textAlign: "center" }}>
-        {labels.workspacesLowerCreateHint}
-      </Text>
 
       <Row gutter={[16, 10]}>
         <Col xs={12}>
@@ -285,7 +282,7 @@ export default function WorkspaceOnboarding({ initialValues, onNext, onPrev, onF
         <Button
           type="text"
           block
-          onClick={() => onFinishNow({ workspacesToAdd: collectWorkspaces() })}
+          onClick={() => submitWith(onFinishNow)}
         >
           {t("onboarding.finishNowButton")}
         </Button>

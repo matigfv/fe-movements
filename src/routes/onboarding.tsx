@@ -24,6 +24,7 @@ import { UserTypeEnum } from "@/enums/UserTypeEnum";
 import { CURRENT_USER_QUERY_KEY } from "@/apis/hooks/useCurrentUser";
 import { getEntityLabels } from "@/utils/entityLabels";
 import { useTheme } from "@/apis/theme/ThemeContext";
+import { CURRENCY_SUGGESTIONS } from "@/utils/onboardingSuggestions";
 
 const { Title, Text } = Typography;
 const { useBreakpoint } = Grid;
@@ -99,7 +100,7 @@ function RouteComponent() {
 
   const displayKeys = customize ? keys.filter((k) => k !== "ready") : keys;
   const displayStep = Math.max(
-    displayKeys.indexOf(stepKey === "ready" ? "profile" : stepKey),
+    displayKeys.indexOf(customize && stepKey === "ready" ? "profile" : stepKey),
     0,
   );
 
@@ -165,15 +166,26 @@ function RouteComponent() {
       newGroups.find((w) => w.isDefault)?.name ||
       newGroups[0].name;
 
+    const bank = values.bank?.trim().toUpperCase();
+    const banksToAdd = [...(data.banksToAdd ?? [])];
+    if (bank && !banksToAdd.some((b) => b.description === bank)) {
+      banksToAdd.push({ description: bank, isDefault: banksToAdd.length === 0 });
+    }
+    const currenciesToAdd = [...(data.currenciesToAdd ?? [])];
+    const suggested = CURRENCY_SUGGESTIONS.find((c) => c.symbol === values.currency);
+    if (suggested && !currenciesToAdd.some((c) => c.symbol === suggested.symbol)) {
+      currenciesToAdd.push({ symbol: suggested.symbol, description: suggested.name });
+    }
+
     const finalData: OnboardingForm = {
       workspacesToAdd: newGroups,
       userType: data.userType ?? UserTypeEnum.PERSONAL,
       categoriesToAdd: data.categoriesToAdd ?? [],
-      banksToAdd: data.banksToAdd ?? [],
-      currenciesToAdd: data.currenciesToAdd ?? [],
+      banksToAdd,
+      currenciesToAdd,
       onBoardingAmount: {
         amount: values.amount as number,
-        bank: values.bank as string,
+        bank: bank as string,
         currency: values.currency as string,
         accountToAdd: selectedGroup,
       },
@@ -286,19 +298,20 @@ function RouteComponent() {
         <ConfigProvider
           theme={{
             token: {
+              controlHeight: isMobile ? 44 : 40,
               colorTextPlaceholder: isDark ? "rgba(255, 255, 255, 0.55)" : "rgba(0, 0, 0, 0.55)",
             },
           }}
         >
         <Card
           style={{
-            margin: 20,
-            paddingInline: 20,
+            margin: isMobile ? 8 : 20,
+            paddingInline: isMobile ? 0 : 20,
             maxWidth: 1040,
             animation: "onboarding-card-in 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
           }}
         >
-          {currentStep > 0 && (
+          {stepKey === "profile" && (
             <div style={{ textAlign: "center", marginBottom: 30 }}>
               <Title level={2} style={{ margin: 0 }}>{t("onboarding.steps.welcomeTitle")}</Title>
               <Text type="secondary">

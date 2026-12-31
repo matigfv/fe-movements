@@ -59,7 +59,7 @@ export default function IntroOnboarding({ onNext }: Props) {
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))",
           gap: 12,
         }}
       >
@@ -118,6 +118,11 @@ export default function IntroOnboarding({ onNext }: Props) {
             {t("legal.privacy")}
           </a>
         </Checkbox>
+        {!accepted && (
+          <Text type="secondary" style={{ fontSize: 12, display: "block", textAlign: "center" }}>
+            {t("onboarding.intro.acceptHint")}
+          </Text>
+        )}
         <Button
           block
           size="large"

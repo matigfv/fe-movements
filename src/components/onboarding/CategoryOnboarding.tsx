@@ -45,7 +45,11 @@ export default function CategoryOnboarding({ initialValues, onNext, onPrev, onFi
     )
       .trim()
       .toUpperCase();
-    if (!pending || !NAME_REGEX.test(pending) || categories.includes(pending)) {
+    if (pending && !NAME_REGEX.test(pending)) {
+      form.validateFields().catch(() => {});
+      return null;
+    }
+    if (!pending || categories.includes(pending)) {
       return categories;
     }
     form.resetFields();
@@ -69,6 +73,11 @@ export default function CategoryOnboarding({ initialValues, onNext, onPrev, onFi
 
   const handleRemove = (cat: string) => {
     setCategories((prev) => prev.filter((c) => c !== cat));
+  };
+
+  const submitWith = (go: (values: { categoriesToAdd: string[] }) => void) => {
+    const list = collectCategories();
+    if (list) go({ categoriesToAdd: list });
   };
 
   return (
@@ -108,7 +117,7 @@ export default function CategoryOnboarding({ initialValues, onNext, onPrev, onFi
             >
               <Input
                 placeholder={labels.categoriaPlaceholder}
-                style={{ borderRadius: 10, height: 40 }}
+                style={{ borderRadius: 10 }}
               />
             </Form.Item>
           </Col>
@@ -117,7 +126,7 @@ export default function CategoryOnboarding({ initialValues, onNext, onPrev, onFi
               icon={<PlusOutlined />}
               type="primary"
               htmlType="submit"
-              style={{ height: 40, borderRadius: 10, fontWeight: 600 }}
+              style={{ borderRadius: 10, fontWeight: 600 }}
             >
               {t("onboarding.category.addButton")}
             </Button>
@@ -168,16 +177,9 @@ export default function CategoryOnboarding({ initialValues, onNext, onPrev, onFi
         )}
       </div>
 
-      <Text
-        type="secondary"
-        style={{ fontSize: 12, display: "block", textAlign: "center" }}
-      >
-        {t("onboarding.category.footerNote")}
-      </Text>
-
       <Row gutter={[16, 10]}>
         <Col xs={12}>
-          <Button block type="default" onClick={() => onPrev({ categoriesToAdd: collectCategories() })}>
+          <Button block type="default" onClick={() => onPrev({ categoriesToAdd: collectCategories() ?? categories })}>
             {t("onboarding.backButton")}
           </Button>
         </Col>
@@ -185,7 +187,7 @@ export default function CategoryOnboarding({ initialValues, onNext, onPrev, onFi
           <Button
             block
             type="primary"
-            onClick={() => onNext({ categoriesToAdd: collectCategories() })}
+            onClick={() => submitWith(onNext)}
           >
             {t("onboarding.nextButton")}
           </Button>
@@ -195,7 +197,7 @@ export default function CategoryOnboarding({ initialValues, onNext, onPrev, onFi
         <Button
           type="text"
           block
-          onClick={() => onFinishNow({ categoriesToAdd: collectCategories() })}
+          onClick={() => submitWith(onFinishNow)}
         >
           {t("onboarding.finishNowButton")}
         </Button>

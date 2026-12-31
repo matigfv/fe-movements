@@ -202,6 +202,7 @@
       "defaultBadge": "Principal"
     },
     "ready": {
+      "inviteLine": "Para compartirlo con alguien, invitalo después desde Configuración.",
       "title": "Todo listo para empezar",
       "intro": "Con esto alcanza para arrancar. Si querés, lo ajustás ahora; si no, lo cambiás después desde Configuración.",
       "workspaceLine": "Vamos a crear tu {{workspace}} principal.",
@@ -214,21 +215,21 @@
     "workspace": {
       "nameLettersOnly": "Solo se permiten letras y espacios",
       "emptyDescription": "Todavía no agregaste ningún {{workspace}}. Podés continuar sin agregar — se creará uno por defecto.",
-      "starTooltipDefault": "Ya es tu {{workspace}} por defecto",
+      "starTooltipDefault": "Ya es tu {{workspace}} principal",
       "starTooltipSetDefault": "Marcar como principal",
       "starAriaLabel": "Marcar {{workspace}} {{name}} como principal",
       "deleteTooltip": "Eliminar {{workspace}}",
       "deleteAriaLabel": "Eliminar {{workspace}} {{name}}"
     },
     "bank": {
-      "description1": "Agregá los bancos que usás y elegí cuál es tu default.",
+      "description1": "Agregá los bancos que usás y marcá el principal.",
       "description2": "El banco default se selecciona automáticamente al registrar ingresos.",
       "nameRequired": "Ingresá el nombre del banco",
       "namePlaceholder": "Nombre del banco...",
       "addButton": "Agregar",
       "emptyDescription": "No agregaste bancos aún. Podés continuar sin agregar.",
-      "starTooltipDefault": "Ya es el banco por defecto",
-      "starTooltipSetDefault": "Establecer como default",
+      "starTooltipDefault": "Ya es el banco principal",
+      "starTooltipSetDefault": "Marcar como principal",
       "starAriaLabel": "Marcar banco {{name}} como principal",
       "deleteTooltip": "Eliminar banco",
       "deleteAriaLabel": "Eliminar banco {{name}}",
@@ -256,6 +257,8 @@
       "footerNote": "Podés agregar más monedas desde Configuración en cualquier momento."
     },
     "income": {
+      "bankRequired": "Elegí el banco del ingreso",
+      "optional": "Este paso es opcional.",
       "bankLabel": "Banco",
       "bankPlaceholder": "Banco en el cual recibís el ingreso",
       "currencyLabel": "Moneda",
@@ -279,6 +282,8 @@
       "retryButton": "Reintentar"
     },
     "userType": {
+      "enterpriseHint": "Los gastos de tu negocio, por proyecto o cliente.",
+      "personalHint": "Tus gastos, los de tu casa o tu familia.",
       "question": "¿Cuál será el uso de la cuenta?",
       "label": "Tipo de usuario",
       "selectRequired": "Seleccioná una opción",
@@ -300,21 +305,22 @@
       "currencyDescription": "Monedas que usás",
       "incomeTitle": "Ingresos",
       "incomeDescription": "Saldo inicial",
-      "welcomeTitle": "Bienvenido",
+      "welcomeTitle": "Te damos la bienvenida",
       "introTitle": "Bienvenida",
       "introDescription": "Por qué esta app"
     },
     "intro": {
+      "acceptHint": "Aceptá las condiciones para empezar.",
       "headline": "Tu plata, organizada — y compartida con quien quieras",
       "subheadline": "2 minutos de configuración. Después, todo pasa solo.",
       "value1Title": "Presupuestos con alertas",
       "value1Description": "Te avisamos antes de que te pases, no después.",
       "value2Title": "Metas de ahorro",
       "value2Description": "Definí un objetivo y mirá el progreso real, no una hoja de cálculo.",
-      "value3Title": "Insights automáticos",
+      "value3Title": "Resumen automático",
       "value3Description": "Te decimos si gastaste más que el mes pasado, sin que lo calcules vos.",
       "value4Title": "Compartido en tiempo real",
-      "value4Description": "Invitá a tu pareja, familia o roommates: todos ven los mismos movimientos al instante.",
+      "value4Description": "Invitá a tu pareja, tu familia o con quien compartas la casa: todos ven los mismos movimientos al instante.",
       "value5Title": "Multi-banco y multi-moneda",
       "value5Description": "Cargá tus gastos en el banco y la moneda que uses, y mirá todo junto.",
       "ctaButton": "Empezar",

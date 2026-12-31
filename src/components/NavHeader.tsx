@@ -346,7 +346,7 @@ export default function NavHeader() {
     [],
   );
 
-  const shouldShowTour = !isMobile && currentUser?.metadata?.hasSeenTour === false;
+  const shouldShowTour = currentUser?.metadata?.hasSeenTour === false;
 
   useEffect(() => {
     if (shouldShowTour && !tourOpen) {

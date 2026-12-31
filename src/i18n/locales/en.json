@@ -202,6 +202,7 @@
       "defaultBadge": "Main"
     },
     "ready": {
+      "inviteLine": "To share it with someone, invite them later from Settings.",
       "title": "All set to start",
       "intro": "This is enough to get going. Adjust it now if you want; otherwise change it later from Settings.",
       "workspaceLine": "We'll create your main {{workspace}}.",
@@ -256,6 +257,8 @@
       "footerNote": "You can add more currencies from Settings at any time."
     },
     "income": {
+      "bankRequired": "Choose the bank for this income",
+      "optional": "This step is optional.",
       "bankLabel": "Bank",
       "bankPlaceholder": "Bank where you receive the income",
       "currencyLabel": "Currency",
@@ -279,6 +282,8 @@
       "retryButton": "Retry"
     },
     "userType": {
+      "enterpriseHint": "Your business expenses, by project or client.",
+      "personalHint": "Your own, household or family expenses.",
       "question": "What will the account be used for?",
       "label": "User type",
       "selectRequired": "Select an option",
@@ -305,6 +310,7 @@
       "introDescription": "Why this app"
     },
     "intro": {
+      "acceptHint": "Accept the terms to get started.",
       "headline": "Your money, organized — and shared with whoever you want",
       "subheadline": "2 minutes to set up. After that, it just works.",
       "value1Title": "Budgets with alerts",

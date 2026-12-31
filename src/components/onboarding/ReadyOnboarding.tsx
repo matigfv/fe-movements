@@ -42,6 +42,7 @@ export default function ReadyOnboarding({
           <Text type="secondary">{labels.workspaceDescription}</Text>
         </Paragraph>
         <Paragraph style={{ marginBottom: 8 }}>{t("onboarding.ready.defaultsLine")}</Paragraph>
+        <Paragraph style={{ marginBottom: 8 }}>{t("onboarding.ready.inviteLine")}</Paragraph>
         <Paragraph type="secondary" style={{ marginBottom: 0 }}>
           {t("onboarding.ready.principalHelp")}
         </Paragraph>

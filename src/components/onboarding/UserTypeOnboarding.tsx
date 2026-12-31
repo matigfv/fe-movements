@@ -55,6 +55,7 @@ export default function UserTypeOnboarding({
       <Form
         form={form}
         layout="vertical"
+        requiredMark={false}
         initialValues={{ userType: initialValues.userType || UserTypeEnum.PERSONAL }}
       >
         <Form.Item
@@ -83,6 +84,7 @@ export default function UserTypeOnboarding({
                  <Space orientation="vertical" align="center">
                   <UserOutlined style={{ fontSize: 40 }} />
                   <Text strong>{t("onboarding.userType.personalCard")}</Text>
+                  <Text type="secondary">{t("onboarding.userType.personalHint")}</Text>
                 </Space>
               </Card>
             </Col>
@@ -106,6 +108,7 @@ export default function UserTypeOnboarding({
                  <Space orientation="vertical" align="center">
                   <ShopOutlined style={{ fontSize: 40 }} />
                   <Text strong>{t("onboarding.userType.enterpriseCard")}</Text>
+                  <Text type="secondary">{t("onboarding.userType.enterpriseHint")}</Text>
                 </Space>
               </Card>
             </Col>

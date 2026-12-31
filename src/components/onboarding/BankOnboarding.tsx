@@ -91,9 +91,6 @@ export default function BankOnboarding({ initialValues, onNext, onPrev, onFinish
         <Text type="secondary" style={{ display: "block" }}>
           {t("onboarding.bank.description1")}
         </Text>
-        <Text type="secondary" style={{ display: "block" }}>
-          {t("onboarding.bank.description2")}
-        </Text>
       </div>
 
       <Form form={form} layout="vertical" onFinish={handleAdd}>
@@ -116,7 +113,7 @@ export default function BankOnboarding({ initialValues, onNext, onPrev, onFinish
               >
                 <Input
                   placeholder={t("onboarding.bank.namePlaceholder")}
-                  style={{ borderRadius: 10, height: 40 }}
+                  style={{ borderRadius: 10 }}
                 />
               </AutoComplete>
             </Form.Item>
@@ -126,7 +123,7 @@ export default function BankOnboarding({ initialValues, onNext, onPrev, onFinish
               icon={<PlusOutlined />}
               type="primary"
               htmlType="submit"
-              style={{ height: 40, borderRadius: 10, fontWeight: 600 }}
+              style={{ borderRadius: 10, fontWeight: 600 }}
             >
               {t("onboarding.bank.addButton")}
             </Button>
@@ -169,14 +166,15 @@ export default function BankOnboarding({ initialValues, onNext, onPrev, onFinish
                   transition: "all 0.2s ease",
                 }}
               >
-                <Flex align="center" gap={10}>
+                <Flex align="center" gap={10} style={{ flex: 1, minWidth: 0 }}>
                   <BankOutlined
                     style={{
                       color: bank.isDefault ? token.colorPrimary : token.colorTextSecondary,
                       fontSize: 16,
                     }}
                   />
-                  <Text strong style={{ fontSize: 14 }}>
+                  <Flex wrap align="center" gap={6} style={{ minWidth: 0 }}>
+                  <Text strong style={{ fontSize: 14, overflowWrap: "anywhere" }}>
                     {bank.description.charAt(0) + bank.description.slice(1).toLowerCase()}
                   </Text>
                   {bank.isDefault && (
@@ -196,6 +194,7 @@ export default function BankOnboarding({ initialValues, onNext, onPrev, onFinish
                       {t("onboarding.common.defaultBadge")}
                     </span>
                   )}
+                  </Flex>
                 </Flex>
                 <Flex gap={4}>
                   <Tooltip
@@ -207,7 +206,6 @@ export default function BankOnboarding({ initialValues, onNext, onPrev, onFinish
                   >
                     <Button
                       type="text"
-                      size="small"
                       aria-label={t("onboarding.bank.starAriaLabel", {
                         name: bank.description,
                       })}
@@ -223,7 +221,6 @@ export default function BankOnboarding({ initialValues, onNext, onPrev, onFinish
                   <Tooltip title={t("onboarding.bank.deleteTooltip")}>
                     <Button
                       type="text"
-                      size="small"
                       danger
                       aria-label={t("onboarding.bank.deleteAriaLabel", {
                         name: bank.description,
@@ -238,13 +235,6 @@ export default function BankOnboarding({ initialValues, onNext, onPrev, onFinish
           </Flex>
         )}
       </div>
-
-      <Text
-        type="secondary"
-        style={{ fontSize: 12, display: "block", textAlign: "center" }}
-      >
-        {t("onboarding.bank.footerNote")}
-      </Text>
 
       <Row gutter={[16, 10]}>
         <Col xs={12}>

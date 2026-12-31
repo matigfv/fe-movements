@@ -1,5 +1,6 @@
 import {
   Alert,
+  AutoComplete,
   Button,
   Col,
   Form,
@@ -9,11 +10,11 @@ import {
   Space,
   Typography,
 } from "antd";
-import DollarOutlined from "@ant-design/icons/DollarOutlined";
 import { useTranslation } from "react-i18next";
 import type { OnboardingBankEntry, OnboardingCurrencyEntry, OnboardingForm, OnboardingIngresoForm, OnboardingWorkspaceEntry } from "@/apis/onboarding/OnboardingApi";
 import { getEntityLabels } from "@/utils/entityLabels";
 import { WorkspaceEnum } from "@/enums/WorkspaceEnum";
+import { BANK_SUGGESTIONS, CURRENCY_SUGGESTIONS } from "@/utils/onboardingSuggestions";
 
 const { Text } = Typography;
 
@@ -46,6 +47,19 @@ export default function IncomeOnboarding({
     initialValues.workspacesToAdd || []
   ).filter((w) => w.name && w.name.trim());
 
+  const selectedCurrency = Form.useWatch("currency", form);
+  const currencyOptions: OnboardingCurrencyEntry[] = currenciesToAdd.length
+    ? currenciesToAdd
+    : CURRENCY_SUGGESTIONS.map(({ symbol, name }) => ({ symbol, description: name }));
+  const requiredWithAmount =
+    (messageKey: string) =>
+    ({ getFieldValue }: { getFieldValue: (name: string) => unknown }) => ({
+      validator: (_: unknown, value: string | undefined) =>
+        getFieldValue("amount") != null && !value?.trim()
+          ? Promise.reject(new Error(t(messageKey)))
+          : Promise.resolve(),
+    });
+
   const defaultBank = banksToAdd.find((b) => b.isDefault)?.description;
   const defaultWorkspaceName =
     workspacesToAddOptions.find((w) => w.isDefault)?.name ?? workspacesToAddOptions[0]?.name;
@@ -75,6 +89,9 @@ export default function IncomeOnboarding({
         <Text type="secondary" style={{ display: "block" }}>
           {labels.ingresoOnboardingDescription}
         </Text>
+        <Text type="secondary" style={{ display: "block" }}>
+          {t("onboarding.income.optional")}
+        </Text>
       </div>
 
       <Form
@@ -85,18 +102,17 @@ export default function IncomeOnboarding({
         <Row gutter={[0, 0]}>
           <Col xs={24}>
             <Form.Item
-              name="bank"
-              label={<Text strong>{t("onboarding.income.bankLabel")}</Text>}
+              name="amount"
+              label={<Text strong>{labels.ingresoAmountLabel}</Text>}
             >
-              <Select placeholder={t("onboarding.income.bankPlaceholder")}>
-                {banksToAdd.length > 0
-                  ? banksToAdd.map((bank) => (
-                      <Select.Option key={bank.description} value={bank.description}>
-                        {bank.description.charAt(0) + bank.description.slice(1).toLowerCase()}
-                      </Select.Option>
-                    ))
-                  : null}
-              </Select>
+              <InputNumber
+                min={0}
+                precision={2}
+                placeholder="50000"
+                prefix={selectedCurrency}
+                style={{ width: "100%" }}
+                controls={false}
+              />
             </Form.Item>
           </Col>
 
@@ -105,37 +121,42 @@ export default function IncomeOnboarding({
               name="currency"
               label={<Text strong>{t("onboarding.income.currencyLabel")}</Text>}
               dependencies={["amount"]}
-              rules={[
-                ({ getFieldValue }) => ({
-                  validator: (_, value) =>
-                    getFieldValue("amount") != null && !value
-                      ? Promise.reject(new Error(t("onboarding.income.currencyRequired")))
-                      : Promise.resolve(),
-                }),
-              ]}
+              rules={[requiredWithAmount("onboarding.income.currencyRequired")]}
             >
-              <Select placeholder={t("onboarding.income.currencyPlaceholder")}>
-                {currenciesToAdd.map((currency) => (
-                  <Select.Option key={currency.symbol} value={currency.symbol}>
-                    {currency.symbol} — {currency.description}
-                  </Select.Option>
-                ))}
-              </Select>
+              <Select
+                placeholder={t("onboarding.income.currencyPlaceholder")}
+                options={currencyOptions.map((currency) => ({
+                  value: currency.symbol,
+                  label: `${currency.symbol} — ${currency.description}`,
+                }))}
+              />
             </Form.Item>
           </Col>
 
           <Col xs={24}>
             <Form.Item
-              name="amount"
-              label={<Text strong>{labels.ingresoAmountLabel}</Text>}
+              name="bank"
+              label={<Text strong>{t("onboarding.income.bankLabel")}</Text>}
+              dependencies={["amount"]}
+              rules={[requiredWithAmount("onboarding.income.bankRequired")]}
             >
-              <InputNumber
-                precision={2}
-                placeholder="50000"
-                prefix={<DollarOutlined />}
-                style={{ width: "100%" }}
-                controls={false}
-              />
+              {banksToAdd.length > 0 ? (
+                <Select
+                  placeholder={t("onboarding.income.bankPlaceholder")}
+                  options={banksToAdd.map((bank) => ({
+                    value: bank.description,
+                    label: bank.description.charAt(0) + bank.description.slice(1).toLowerCase(),
+                  }))}
+                />
+              ) : (
+                <AutoComplete
+                  placeholder={t("onboarding.income.bankPlaceholder")}
+                  options={BANK_SUGGESTIONS.map((bank) => ({ value: bank }))}
+                  filterOption={(input, option) =>
+                    (option?.value as string).toLowerCase().includes(input.toLowerCase())
+                  }
+                />
+              )}
             </Form.Item>
           </Col>
 
@@ -167,9 +188,6 @@ export default function IncomeOnboarding({
           </Col>
         </Row>
 
-        <Text type="secondary" style={{ fontSize: 12, display: "block", marginBottom: 4, textAlign: "center" }}>
-          {t("onboarding.income.footerNote")}
-        </Text>
         <Text style={{ fontSize: 13, display: "block", marginBottom: 12, textAlign: "center" }}>
           {recap}
         </Text>

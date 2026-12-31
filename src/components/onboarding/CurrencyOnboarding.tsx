@@ -51,7 +51,11 @@ export default function CurrencyOnboarding({ initialValues, onNext, onPrev, onFi
     const description = (
       (form.getFieldValue("description") as string | undefined) ?? ""
     ).trim();
-    if (!symbol || !description || currencies.some((c) => c.symbol === symbol)) {
+    if (Boolean(symbol) !== Boolean(description)) {
+      form.validateFields().catch(() => {});
+      return null;
+    }
+    if (!symbol || currencies.some((c) => c.symbol === symbol)) {
       return currencies;
     }
     form.resetFields();
@@ -81,14 +85,16 @@ export default function CurrencyOnboarding({ initialValues, onNext, onPrev, onFi
     setCurrencies((prev) => prev.filter((c) => c.symbol !== symbol));
   };
 
+  const submitWith = (go: (values: Pick<OnboardingForm, "currenciesToAdd">) => void) => {
+    const list = collectCurrencies();
+    if (list) go({ currenciesToAdd: list });
+  };
+
   return (
     <Space orientation="vertical" style={{ width: "100%" }}>
       <div style={{ textAlign: "center", marginBottom: 20 }}>
         <Text type="secondary" style={{ display: "block" }}>
           {labels.monedasSubtitle}
-        </Text>
-        <Text type="secondary" style={{ display: "block" }}>
-          {t("onboarding.currency.description2")}
         </Text>
       </div>
 
@@ -117,7 +123,7 @@ export default function CurrencyOnboarding({ initialValues, onNext, onPrev, onFi
               >
                 <Input
                   placeholder={t("onboarding.currency.symbolPlaceholder")}
-                  style={{ borderRadius: 10, height: 40 }}
+                  style={{ borderRadius: 10 }}
                   maxLength={10}
                 />
               </AutoComplete>
@@ -133,7 +139,7 @@ export default function CurrencyOnboarding({ initialValues, onNext, onPrev, onFi
             >
               <Input
                 placeholder={t("onboarding.currency.namePlaceholder")}
-                style={{ borderRadius: 10, height: 40 }}
+                style={{ borderRadius: 10 }}
               />
             </Form.Item>
           </Col>
@@ -142,7 +148,7 @@ export default function CurrencyOnboarding({ initialValues, onNext, onPrev, onFi
               icon={<PlusOutlined />}
               type="primary"
               htmlType="submit"
-              style={{ height: 40, borderRadius: 10, fontWeight: 600 }}
+              style={{ borderRadius: 10, fontWeight: 600 }}
             >
               {t("onboarding.currency.addButton")}
             </Button>
@@ -198,7 +204,6 @@ export default function CurrencyOnboarding({ initialValues, onNext, onPrev, onFi
                 <Tooltip title={t("onboarding.currency.deleteTooltip")}>
                   <Button
                     type="text"
-                    size="small"
                     danger
                     aria-label={t("onboarding.currency.deleteAriaLabel", {
                       name: currency.symbol,
@@ -213,16 +218,9 @@ export default function CurrencyOnboarding({ initialValues, onNext, onPrev, onFi
         )}
       </div>
 
-      <Text
-        type="secondary"
-        style={{ fontSize: 12, display: "block", textAlign: "center" }}
-      >
-        {t("onboarding.currency.footerNote")}
-      </Text>
-
       <Row gutter={[16, 10]}>
         <Col xs={12}>
-          <Button block type="default" onClick={() => onPrev({ currenciesToAdd: collectCurrencies() })}>
+          <Button block type="default" onClick={() => onPrev({ currenciesToAdd: collectCurrencies() ?? currencies })}>
             {t("onboarding.backButton")}
           </Button>
         </Col>
@@ -230,7 +228,7 @@ export default function CurrencyOnboarding({ initialValues, onNext, onPrev, onFi
           <Button
             block
             type="primary"
-            onClick={() => onNext({ currenciesToAdd: collectCurrencies() })}
+            onClick={() => submitWith(onNext)}
           >
             {t("onboarding.nextButton")}
           </Button>
@@ -240,7 +238,7 @@ export default function CurrencyOnboarding({ initialValues, onNext, onPrev, onFi
         <Button
           type="text"
           block
-          onClick={() => onFinishNow({ currenciesToAdd: collectCurrencies() })}
+          onClick={() => submitWith(onFinishNow)}
         >
           {t("onboarding.finishNowButton")}
         </Button>

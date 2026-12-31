@@ -147,4 +147,37 @@ describe("onboarding route", () => {
     expect(screen.getByText("Todo listo para empezar")).toBeInTheDocument();
     expect(screen.getByText(/tu espacio de trabajo principal/)).toBeInTheDocument();
   });
+
+  it("en el camino corto, Todo listo es el paso 3 de 3", async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    await start(user);
+    await user.click(await screen.findByText("Siguiente"));
+
+    expect(await screen.findByText(/Paso 3 de 3/)).toBeInTheDocument();
+  });
+
+  it("envía el banco y la moneda elegidos en Ingresos aunque no se hayan cargado antes", async () => {
+    finishOnboarding.mockResolvedValue({});
+    sessionStorage.setItem(
+      "onboarding.draft",
+      JSON.stringify({
+        stepKey: "income",
+        customize: true,
+        formData: { userType: "PERSONAL" },
+        incomeDraft: { amount: 100, currency: "EUR", bank: "bbva" },
+      }),
+    );
+    const user = userEvent.setup();
+    renderPage();
+
+    await user.click(screen.getByText("Finalizar"));
+
+    await waitFor(() => expect(finishOnboarding).toHaveBeenCalledTimes(1));
+    const sent = finishOnboarding.mock.calls[0][0];
+    expect(sent.banksToAdd).toEqual([{ description: "BBVA", isDefault: true }]);
+    expect(sent.currenciesToAdd).toEqual([{ symbol: "EUR", description: "Euro" }]);
+    expect(sent.onBoardingAmount).toMatchObject({ amount: 100, bank: "BBVA", currency: "EUR" });
+  });
 });
