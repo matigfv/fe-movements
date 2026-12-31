@@ -22,14 +22,14 @@ function renderWorkspace(
 
 async function addWorkspace(user: ReturnType<typeof userEvent.setup>, name: string) {
   await user.type(screen.getByPlaceholderText("Ej: Familia, Trabajo, Personal..."), name);
-  await user.click(screen.getByText("Crear workspace"));
+  await user.click(screen.getByText("Agregar"));
 }
 
 describe("WorkspaceOnboarding", () => {
   describe("render inicial", () => {
     it("muestra el texto descriptivo", () => {
       renderWorkspace();
-      expect(screen.getByText(/querés crear algunos workspaces/i)).toBeInTheDocument();
+      expect(screen.getByText(/sirve para agrupar movimientos/i)).toBeInTheDocument();
     });
 
     it("muestra un input vacío por defecto", () => {
@@ -124,7 +124,7 @@ describe("WorkspaceOnboarding", () => {
       renderWorkspace();
 
       await user.type(screen.getByPlaceholderText("Ej: Familia, Trabajo, Personal..."), "Grupo@!");
-      await user.click(screen.getByText("Crear workspace"));
+      await user.click(screen.getByText("Agregar"));
 
       await waitFor(() =>
         expect(screen.getByText("Usá letras, números o & / . -")).toBeInTheDocument(),

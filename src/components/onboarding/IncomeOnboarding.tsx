@@ -26,6 +26,7 @@ interface Props {
   isLoading?: boolean;
   hasError?: boolean;
   errorMessage?: string;
+  onChange?: (values: Partial<OnboardingIngresoForm>) => void;
 }
 
 export default function IncomeOnboarding({
@@ -36,6 +37,7 @@ export default function IncomeOnboarding({
   isLoading,
   hasError,
   errorMessage,
+  onChange,
 }: Props) {
   const [form] = Form.useForm<OnboardingIngresoForm>();
   const { t } = useTranslation();
@@ -97,6 +99,7 @@ export default function IncomeOnboarding({
       <Form
         form={form}
         layout="vertical"
+        onValuesChange={(_, values) => onChange?.(values)}
         initialValues={{ ...initialValues, bank: defaultBank, ...draft }}
       >
         <Row gutter={[0, 0]}>

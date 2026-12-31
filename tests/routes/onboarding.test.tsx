@@ -180,4 +180,18 @@ describe("onboarding route", () => {
     expect(sent.currenciesToAdd).toEqual([{ symbol: "EUR", description: "Euro" }]);
     expect(sent.onBoardingAmount).toMatchObject({ amount: 100, bank: "BBVA", currency: "EUR" });
   });
+
+  it("conserva lo agregado aunque se recargue antes de avanzar", async () => {
+    const user = userEvent.setup();
+    renderPage();
+
+    await start(user);
+    await user.click(await screen.findByText("Siguiente"));
+    await user.click(await screen.findByText("Personalizar"));
+    await user.type(await screen.findByPlaceholderText(/Familia, Trabajo/), "Hogar{Enter}");
+
+    await waitFor(() =>
+      expect(sessionStorage.getItem("onboarding.draft")).toContain('"name":"Hogar"'),
+    );
+  });
 });

@@ -16,7 +16,7 @@ import {
   Typography,
   theme,
 } from "antd";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { OnboardingForm, OnboardingWorkspaceEntry } from "@/apis/onboarding/OnboardingApi";
 import { getEntityLabels } from "@/utils/entityLabels";
@@ -30,9 +30,10 @@ interface Props {
   onNext: (values: Pick<OnboardingForm, "workspacesToAdd">) => void;
   onPrev: (values: Pick<OnboardingForm, "workspacesToAdd">) => void;
   onFinishNow?: (values: Pick<OnboardingForm, "workspacesToAdd">) => void;
+  onChange?: (values: Pick<OnboardingForm, "workspacesToAdd">) => void;
 }
 
-export default function WorkspaceOnboarding({ initialValues, onNext, onPrev, onFinishNow }: Props) {
+export default function WorkspaceOnboarding({ initialValues, onNext, onPrev, onFinishNow, onChange }: Props) {
   const { token } = theme.useToken();
   const { t } = useTranslation();
   const [form] = Form.useForm<{ name: string }>();
@@ -43,6 +44,11 @@ export default function WorkspaceOnboarding({ initialValues, onNext, onPrev, onF
 
   const isDuplicate = (name: string) =>
     workspaces.some((w) => w.name.toLowerCase() === name.toLowerCase());
+
+  useEffect(() => {
+    onChange?.({ workspacesToAdd: workspaces });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [workspaces]);
 
   const collectWorkspaces = () => {
     const pending = ((form.getFieldValue("name") as string | undefined) ?? "").trim();
@@ -145,7 +151,7 @@ export default function WorkspaceOnboarding({ initialValues, onNext, onPrev, onF
               htmlType="submit"
               style={{ borderRadius: 10, fontWeight: 600 }}
             >
-              {labels.workspaceCrear}
+              {t("onboarding.workspace.addButton")}
             </Button>
           </Col>
         </Row>

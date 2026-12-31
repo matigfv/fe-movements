@@ -207,12 +207,13 @@
       "intro": "Con esto alcanza para arrancar. Si querés, lo ajustás ahora; si no, lo cambiás después desde Configuración.",
       "workspaceLine": "Vamos a crear tu {{workspace}} principal.",
       "defaultsLine": "Ya vienen categorías por defecto. Los bancos y las monedas los sumás cuando cargues tus movimientos.",
-      "principalHelp": "El elemento principal es el que se usa por defecto al cargar un movimiento.",
+      "principalHelp": "Lo que marques como principal se usa por defecto al cargar un movimiento.",
       "continueButton": "Continuar con esto",
       "customizeButton": "Personalizar",
       "customizeHelp": "Personalizar te deja elegir workspaces, categorías, bancos y monedas ahora."
     },
     "workspace": {
+      "addButton": "Agregar",
       "nameLettersOnly": "Solo se permiten letras y espacios",
       "emptyDescription": "Todavía no agregaste ningún {{workspace}}. Podés continuar sin agregar — se creará uno por defecto.",
       "starTooltipDefault": "Ya es tu {{workspace}} principal",
@@ -264,7 +265,7 @@
       "currencyLabel": "Moneda",
       "currencyPlaceholder": "En qué moneda recibís tu ingreso",
       "workspacePlaceholder": "Seleccioná un workspace",
-      "workspaceDefaultOption": "Tu {{workspace}} por defecto",
+      "workspaceDefaultOption": "Tu {{workspace}} principal",
       "footerNote": "Podés completar esto más tarde desde Configuración.",
       "finishButton": "Finalizar",
       "recapPrefix": "Se va a crear:",

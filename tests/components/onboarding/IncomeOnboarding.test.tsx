@@ -60,7 +60,7 @@ describe("IncomeOnboarding", () => {
     it("muestra el selector de workspace deshabilitado con el default indicado si no hay workspaces custom", () => {
       renderIngreso();
       expect(screen.getByText("Workspace")).toBeInTheDocument();
-      expect(screen.getByText("Tu workspace por defecto")).toBeInTheDocument();
+      expect(screen.getByText("Tu workspace principal")).toBeInTheDocument();
     });
 
     it("muestra el selector de workspace habilitado si hay workspaces definidos", async () => {
@@ -118,7 +118,7 @@ describe("IncomeOnboarding", () => {
         ],
       });
 
-      const [, currencySelect] = screen.getAllByRole("combobox");
+      const [currencySelect] = screen.getAllByRole("combobox");
       await user.click(currencySelect);
 
       await waitFor(() => {

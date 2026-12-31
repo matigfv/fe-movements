@@ -14,7 +14,7 @@ import {
   Typography,
   theme,
 } from "antd";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { OnboardingForm } from "@/apis/onboarding/OnboardingApi";
 import { getEntityLabels } from "@/utils/entityLabels";
@@ -28,9 +28,10 @@ interface Props {
   onNext: (values: { categoriesToAdd: string[] }) => void;
   onPrev: (values: { categoriesToAdd: string[] }) => void;
   onFinishNow?: (values: { categoriesToAdd: string[] }) => void;
+  onChange?: (values: { categoriesToAdd: string[] }) => void;
 }
 
-export default function CategoryOnboarding({ initialValues, onNext, onPrev, onFinishNow }: Props) {
+export default function CategoryOnboarding({ initialValues, onNext, onPrev, onFinishNow, onChange }: Props) {
   const { token } = theme.useToken();
   const [form] = Form.useForm<{ description: string }>();
   const [categories, setCategories] = useState<string[]>(
@@ -38,6 +39,11 @@ export default function CategoryOnboarding({ initialValues, onNext, onPrev, onFi
   );
   const { t } = useTranslation();
   const labels = getEntityLabels(initialValues.userType ?? null, t);
+
+  useEffect(() => {
+    onChange?.({ categoriesToAdd: categories });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [categories]);
 
   const collectCategories = () => {
     const pending = (

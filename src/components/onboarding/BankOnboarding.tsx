@@ -17,7 +17,7 @@ import {
   Typography,
   theme,
 } from "antd";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { OnboardingBankEntry } from "@/apis/onboarding/OnboardingApi";
 import { BANK_SUGGESTIONS } from "@/utils/onboardingSuggestions";
@@ -29,15 +29,21 @@ interface Props {
   onNext: (values: { banksToAdd: OnboardingBankEntry[] }) => void;
   onPrev: (values: { banksToAdd: OnboardingBankEntry[] }) => void;
   onFinishNow?: (values: { banksToAdd: OnboardingBankEntry[] }) => void;
+  onChange?: (values: { banksToAdd: OnboardingBankEntry[] }) => void;
 }
 
-export default function BankOnboarding({ initialValues, onNext, onPrev, onFinishNow }: Props) {
+export default function BankOnboarding({ initialValues, onNext, onPrev, onFinishNow, onChange }: Props) {
   const { token } = theme.useToken();
   const { t } = useTranslation();
   const [form] = Form.useForm<{ description: string }>();
   const [banks, setBanks] = useState<OnboardingBankEntry[]>(
     initialValues.banksToAdd ?? [],
   );
+
+  useEffect(() => {
+    onChange?.({ banksToAdd: banks });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [banks]);
 
   const collectBanks = () => {
     const pending = (

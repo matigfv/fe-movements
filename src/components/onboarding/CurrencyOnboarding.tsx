@@ -15,7 +15,7 @@ import {
   Typography,
   theme,
 } from "antd";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { OnboardingCurrencyEntry, OnboardingForm } from "@/apis/onboarding/OnboardingApi";
 import { getEntityLabels } from "@/utils/entityLabels";
@@ -28,6 +28,7 @@ interface Props {
   onNext: (values: Pick<OnboardingForm, "currenciesToAdd">) => void;
   onPrev: (values: Pick<OnboardingForm, "currenciesToAdd">) => void;
   onFinishNow?: (values: Pick<OnboardingForm, "currenciesToAdd">) => void;
+  onChange?: (values: Pick<OnboardingForm, "currenciesToAdd">) => void;
 }
 
 interface CurrencyFormValues {
@@ -35,7 +36,7 @@ interface CurrencyFormValues {
   description: string;
 }
 
-export default function CurrencyOnboarding({ initialValues, onNext, onPrev, onFinishNow }: Props) {
+export default function CurrencyOnboarding({ initialValues, onNext, onPrev, onFinishNow, onChange }: Props) {
   const { token } = theme.useToken();
   const { t } = useTranslation();
   const [form] = Form.useForm<CurrencyFormValues>();
@@ -43,6 +44,11 @@ export default function CurrencyOnboarding({ initialValues, onNext, onPrev, onFi
     initialValues.currenciesToAdd ?? [],
   );
   const labels = getEntityLabels(initialValues.userType ?? null, t);
+
+  useEffect(() => {
+    onChange?.({ currenciesToAdd: currencies });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currencies]);
 
   const collectCurrencies = () => {
     const symbol = ((form.getFieldValue("symbol") as string | undefined) ?? "")

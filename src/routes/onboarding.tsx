@@ -22,11 +22,10 @@ import UserTypeOnboarding from "@/components/onboarding/UserTypeOnboarding";
 import { WorkspaceEnum } from "@/enums/WorkspaceEnum";
 import { UserTypeEnum } from "@/enums/UserTypeEnum";
 import { CURRENT_USER_QUERY_KEY } from "@/apis/hooks/useCurrentUser";
-import { getEntityLabels } from "@/utils/entityLabels";
 import { useTheme } from "@/apis/theme/ThemeContext";
 import { CURRENCY_SUGGESTIONS } from "@/utils/onboardingSuggestions";
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 const { useBreakpoint } = Grid;
 
 type StepKey =
@@ -91,7 +90,6 @@ function RouteComponent() {
   );
   const router = useRouter();
   const { t } = useTranslation();
-  const labels = getEntityLabels(formData.userType ?? null, t);
 
   const keys: StepKey[] = customize
     ? ["intro", "profile", "ready", ...CUSTOM_STEPS, "income"]
@@ -120,6 +118,17 @@ function RouteComponent() {
     const merged = { ...formData, ...values };
     if (values) setFormData(merged);
     goTo(keys[currentStep - 1], "back", { formData: merged });
+  };
+
+  const handleChange = (values: Partial<OnboardingForm>) => {
+    const merged = { ...formData, ...values };
+    setFormData(merged);
+    saveDraft({ stepKey, customize, formData: merged, incomeDraft });
+  };
+
+  const handleIncomeChange = (values: Partial<OnboardingIngresoForm>) => {
+    setIncomeDraft(values);
+    saveDraft({ stepKey, customize, formData, incomeDraft: values });
   };
 
   const handleCustomize = () => {
@@ -235,6 +244,7 @@ function RouteComponent() {
           onPrev={handlePrev}
           onNext={handleNext}
           onFinishNow={handleFinishNow}
+          onChange={handleChange}
         />
       ),
     },
@@ -246,6 +256,7 @@ function RouteComponent() {
           onPrev={handlePrev}
           onNext={handleNext}
           onFinishNow={handleFinishNow}
+          onChange={handleChange}
         />
       ),
     },
@@ -257,6 +268,7 @@ function RouteComponent() {
           onPrev={handlePrev}
           onNext={handleNext}
           onFinishNow={handleFinishNow}
+          onChange={handleChange}
         />
       ),
     },
@@ -268,6 +280,7 @@ function RouteComponent() {
           onPrev={handlePrev}
           onNext={handleNext}
           onFinishNow={handleFinishNow}
+          onChange={handleChange}
         />
       ),
     },
@@ -282,6 +295,7 @@ function RouteComponent() {
             goTo(keys[currentStep - 1], "back", { incomeDraft: values });
           }}
           onFinish={submit}
+          onChange={handleIncomeChange}
           isLoading={finishMutation.isPending}
           hasError={finishMutation.isError}
           errorMessage={submitErrorMessage}
@@ -311,15 +325,6 @@ function RouteComponent() {
             animation: "onboarding-card-in 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
           }}
         >
-          {stepKey === "profile" && (
-            <div style={{ textAlign: "center", marginBottom: 30 }}>
-              <Title level={2} style={{ margin: 0 }}>{t("onboarding.steps.welcomeTitle")}</Title>
-              <Text type="secondary">
-                {labels.onboardingBienvenida}
-              </Text>
-            </div>
-          )}
-
           {isMobile ? (
             <Text strong style={{ display: "block", textAlign: "center", marginBottom: 24 }}>
               {t("onboarding.steps.stepCounter", {
@@ -332,6 +337,9 @@ function RouteComponent() {
           ) : (
             <Steps
               current={displayStep}
+              onChange={(index) => {
+                if (index < displayStep) goTo(displayKeys[index], "back");
+              }}
               items={displayKeys.map((k) => ({ title: stepContent[k].title }))}
               style={{ marginBottom: 40 }}
               size="small"

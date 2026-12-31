@@ -213,6 +213,7 @@
       "customizeHelp": "Customizing lets you choose workspaces, categories, banks and currencies now."
     },
     "workspace": {
+      "addButton": "Add",
       "nameLettersOnly": "Only letters and spaces are allowed",
       "emptyDescription": "You haven't added any {{workspace}} yet. You can continue without adding one — a default one will be created.",
       "starTooltipDefault": "Already your default {{workspace}}",
