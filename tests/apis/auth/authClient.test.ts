@@ -59,6 +59,19 @@ describe("authClient", () => {
     });
   });
 
+  it("asks its own backend for the settings when config.js has none", async () => {
+    const oidc = { issuerUrl: "https://id.test", clientId: "from-backend" };
+    const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => oidc });
+    vi.stubGlobal("fetch", fetch);
+    const client = await load({ backend: { api: "/v1", websocketUrl: "" } });
+    void client.init();
+
+    await vi.waitFor(() => expect(manager.signinRedirect).toHaveBeenCalled());
+    expect(fetch).toHaveBeenCalledWith("/v1/public/oidc");
+    expect(created).toHaveBeenCalledWith(expect.objectContaining({ client_id: "from-backend" }));
+    vi.unstubAllGlobals();
+  });
+
   it("completes the callback, restores the path and reads roles from the configured claim", async () => {
     manager.signinCallback.mockResolvedValue({
       access_token: token({ groups: ["ROLE_ADMIN"] }),

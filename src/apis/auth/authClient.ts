@@ -8,6 +8,13 @@ export interface TokenClaims {
 
 const DEFAULT_ROLES_CLAIM = "realm_access.roles";
 
+async function loadSettings() {
+  const response = await fetch(`${window.env.backend.api}/public/oidc`);
+  const oidc = response.ok ? ((await response.json()) as NonNullable<Window["env"]["oidc"]>) : undefined;
+  if (!oidc?.issuerUrl) throw new Error("OIDC is not configured");
+  window.env.oidc = oidc;
+}
+
 function settings() {
   const { oidc, keycloak } = window.env;
   if (oidc) return oidc;
@@ -57,7 +64,8 @@ class AuthClient {
   }
 
   init() {
-    this.initializing ??= this.signIn();
+    this.initializing ??=
+      window.env.oidc || window.env.keycloak ? this.signIn() : loadSettings().then(() => this.signIn());
     return this.initializing;
   }
 
