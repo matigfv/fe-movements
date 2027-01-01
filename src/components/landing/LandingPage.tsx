@@ -129,8 +129,8 @@ function LandingContent({ onLogin }: LandingContentProps) {
           aria-label={t("landing.featuresLabel")}
           style={{
             display: "grid",
-            gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr",
-            columnGap: 64,
+            gridTemplateColumns: isMobile ? "1fr" : "repeat(3, minmax(0, 1fr))",
+            columnGap: isWide ? 48 : 24,
             paddingBottom: isMobile ? 32 : 56,
           }}
         >
@@ -184,11 +184,11 @@ function LandingContent({ onLogin }: LandingContentProps) {
       >
         Movements © {new Date().getFullYear()}
         {" · "}
-        <a href="/privacy">{t("legal.privacy")}</a>
+        <a href="/privacy" style={{ color: "inherit", textDecoration: "underline" }}>{t("legal.privacy")}</a>
         {" · "}
-        <a href="/terms">{t("legal.terms")}</a>
+        <a href="/terms" style={{ color: "inherit", textDecoration: "underline" }}>{t("legal.terms")}</a>
         {" · "}
-        <a href="/third-party-licenses.txt">{t("common.thirdPartyLicenses")}</a>
+        <a href="/third-party-licenses.txt" style={{ color: "inherit", textDecoration: "underline" }}>{t("common.thirdPartyLicenses")}</a>
       </footer>
     </div>
   );
@@ -203,7 +203,7 @@ function ThemedLanding(props: LandingContentProps) {
       locale={i18n.resolvedLanguage === "en" ? enUS : esES}
       theme={{
         algorithm: isDark ? theme.darkAlgorithm : theme.defaultAlgorithm,
-        token: { fontFamily: "Inter", borderRadius: 10, colorPrimary: BRAND_GREEN },
+        token: { fontFamily: "Inter, system-ui, sans-serif", borderRadius: 10, colorPrimary: BRAND_GREEN },
       }}
     >
       <LandingContent {...props} />
