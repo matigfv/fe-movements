@@ -144,7 +144,7 @@ function LandingContent({ onLogin }: LandingContentProps) {
                 padding: "24px 0 32px",
               }}
             >
-              <Title level={2} style={{ margin: 0, fontSize: 22, fontWeight: 600 }}>
+              <Title level={2} style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>
                 {t(`landing.features.${key}.title`)}
               </Title>
               <Paragraph style={{ margin: "8px 0 0", maxWidth: "52ch", color: muted }}>

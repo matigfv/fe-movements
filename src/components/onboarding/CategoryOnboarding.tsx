@@ -174,7 +174,7 @@ export default function CategoryOnboarding({ initialValues, onNext, onPrev, onFi
                 onClose={() => handleRemove(cat)}
                 icon={<TagOutlined />}
                 color="blue"
-                style={{ fontSize: 13, padding: "4px 10px", borderRadius: 8 }}
+                style={{ fontSize: 14, padding: "4px 10px", borderRadius: 8 }}
               >
                 {cat.charAt(0) + cat.slice(1).toLowerCase()}
               </Tag>

@@ -94,7 +94,7 @@ export function SettingCategoryMigrate() {
             <Form.Item
               name="fromCategoryId"
               label={
-                <Text style={{ fontSize: 13, fontWeight: 600 }}>
+                <Text style={{ fontSize: 14, fontWeight: 600 }}>
                   {t("settings.categoryMigrate.fromLabel")}
                 </Text>
               }
@@ -124,7 +124,7 @@ export function SettingCategoryMigrate() {
             }}
           >
             <SwapRightOutlined
-              style={{ fontSize: 22, color: token.colorWarning }}
+              style={{ fontSize: 24, color: token.colorWarning }}
             />
           </Col>
 
@@ -132,7 +132,7 @@ export function SettingCategoryMigrate() {
             <Form.Item
               name="toCategoryId"
               label={
-                <Text style={{ fontSize: 13, fontWeight: 600 }}>
+                <Text style={{ fontSize: 14, fontWeight: 600 }}>
                   {t("settings.categoryMigrate.toLabel")}
                 </Text>
               }

@@ -30,7 +30,7 @@ export function IconPicker({ value, onChange, selectedColor }: IconPickerProps) 
       <Text
         strong
         style={{
-          fontSize: 13,
+          fontSize: 14,
           color: token.colorText,
           display: "block",
           marginBottom: 8,
@@ -146,7 +146,7 @@ export function IconPicker({ value, onChange, selectedColor }: IconPickerProps) 
       <Text
         type="secondary"
         style={{
-          fontSize: 11,
+          fontSize: 12,
           display: "block",
           marginTop: 4,
         }}

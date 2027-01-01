@@ -94,7 +94,7 @@ export default function SettingAccount() {
                     {t("settings.account.dangerTitle")}
                   </Text>
                   <br />
-                  <Text type="secondary" style={{ fontSize: 13 }}>
+                  <Text type="secondary" style={{ fontSize: 14 }}>
                     {t("settings.account.dangerDescription")}
                   </Text>
                 </div>

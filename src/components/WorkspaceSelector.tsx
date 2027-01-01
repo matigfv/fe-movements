@@ -133,7 +133,7 @@ export default function WorkspaceSelector({ compact = false }: WorkspaceSelector
               backgroundColor: token.colorPrimaryBg,
               color: token.colorPrimary,
               fontWeight: 600,
-              fontSize: 11,
+              fontSize: 12,
             }}
           />
         </div>

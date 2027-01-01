@@ -1,3 +1,4 @@
+import { formatAmount } from "@/utils/formatAmount";
 import { Col, Row, Typography } from "antd";
 import { useTranslation } from "react-i18next";
 import type { MovementItem } from "@/models/Movement";
@@ -23,14 +24,14 @@ export default function MovementItemsBreakdown({ items }: MovementItemsBreakdown
       {items.map((item) => (
         <Row key={item.id} justify="space-between" style={{ padding: "3px 0" }}>
           <Col span={16}>
-            <Text style={{ fontSize: 13 }}>{item.description}</Text>
+            <Text style={{ fontSize: 14 }}>{item.description}</Text>
             <ItemPriceHistoryPopover description={item.description} />
             <Text type="secondary" style={{ fontSize: 12, marginLeft: 8 }}>
               {item.quantity} {unitLabel[item.unit as MovementItemUnitEnum] ?? item.unit}
             </Text>
           </Col>
           <Col span={8} style={{ textAlign: "right" }}>
-            <Text style={{ fontSize: 13 }}>${item.price.toFixed(2)}</Text>
+            <Text style={{ fontSize: 14 }}>{formatAmount(item.price, null, 2, 2)}</Text>
           </Col>
         </Row>
       ))}
@@ -45,7 +46,7 @@ export default function MovementItemsBreakdown({ items }: MovementItemsBreakdown
         </Col>
         <Col>
           <Text strong style={{ fontSize: 12 }}>
-            ${sum.toFixed(2)}
+            {formatAmount(sum, null, 2, 2)}
           </Text>
         </Col>
       </Row>

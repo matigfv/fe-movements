@@ -93,7 +93,7 @@ export function BudgetCard({
             <Flex align="center" gap={8} wrap style={{ marginBottom: 4 }}>
               <Text
                 strong
-                style={{ fontSize: 15, color: token.colorText }}
+                style={{ fontSize: 16, color: token.colorText }}
               >
                 {categoryName}
               </Text>
@@ -101,7 +101,7 @@ export function BudgetCard({
                 <Text
                   type="secondary"
                   style={{
-                    fontSize: 11,
+                    fontSize: 12,
                     background: token.colorFillSecondary,
                     padding: "1px 7px",
                     borderRadius: 99,
@@ -115,7 +115,7 @@ export function BudgetCard({
 
             <Flex gap={16} wrap style={{ marginBottom: 10 }}>
               <Flex vertical>
-                <Text type="secondary" style={{ fontSize: 11 }}>
+                <Text type="secondary" style={{ fontSize: 12 }}>
                   {t("budgets.card.budgeted")}
                 </Text>
                 <Text strong style={{ fontSize: 14 }}>
@@ -123,7 +123,7 @@ export function BudgetCard({
                 </Text>
               </Flex>
               <Flex vertical>
-                <Text type="secondary" style={{ fontSize: 11 }}>
+                <Text type="secondary" style={{ fontSize: 12 }}>
                   {t("budgets.card.spent")}
                 </Text>
                 <Text
@@ -150,7 +150,7 @@ export function BudgetCard({
               {budget.percentage > 100 && (
                 <Text
                   style={{
-                    fontSize: 11,
+                    fontSize: 12,
                     color: token.colorError,
                     marginLeft: 6,
                     fontWeight: 400,
@@ -170,7 +170,7 @@ export function BudgetCard({
               aria-label={t("budgets.card.editAriaLabel", {
                 category: categoryName,
               })}
-              icon={<EditOutlined style={{ fontSize: 15 }} />}
+              icon={<EditOutlined style={{ fontSize: 16 }} />}
               style={{
                 borderRadius: "50%",
                 width: 34,
@@ -198,7 +198,7 @@ export function BudgetCard({
                 aria-label={t("budgets.card.deleteAriaLabel", {
                   category: categoryName,
                 })}
-                icon={<DeleteOutlined style={{ fontSize: 15 }} />}
+                icon={<DeleteOutlined style={{ fontSize: 16 }} />}
                 style={{
                   borderRadius: "50%",
                   width: 34,

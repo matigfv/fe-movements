@@ -98,7 +98,7 @@ function CategoryCard({
           >
             {iconElement}
           </div>
-          <Text strong style={{ fontSize: 15 }}>
+          <Text strong style={{ fontSize: 16 }}>
             {category.description}
           </Text>
         </Flex>

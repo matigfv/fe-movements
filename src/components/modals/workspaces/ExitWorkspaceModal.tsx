@@ -36,7 +36,7 @@ export default function ExitWorkspaceModal({ group }: ExitWorkspaceModalProps) {
     >
       <Button
         type="text"
-        icon={<LogoutOutlined style={{ fontSize: 22, cursor: "pointer" }} />}
+        icon={<LogoutOutlined style={{ fontSize: 24, cursor: "pointer" }} />}
         style={{
           color: "#ff4d4f",
           borderRadius: 8,

@@ -134,12 +134,15 @@ export default function MovementFilters({
   const activeCount = countActiveFilters(filters);
   const handleClear = useCallback(() => setFilters((prev) => clearMovementFilters(prev)), []);
 
+  const screens = Grid.useBreakpoint();
+  const isMobile = !screens.md;
+
   const segmentedOptions = useMemo(
     () => [
       {
         label: (
           <span>
-            <RiseOutlined /> {t("movements.current")}
+            {!isMobile && <RiseOutlined />} {t("movements.current")}
           </span>
         ),
         value: "live" as const,
@@ -147,7 +150,7 @@ export default function MovementFilters({
       {
         label: (
           <span>
-            <CreditCardOutlined /> {t("movements.currentStatement")}
+            {!isMobile && <CreditCardOutlined />} {t("movements.currentStatement")}
           </span>
         ),
         value: "statement" as const,
@@ -155,16 +158,14 @@ export default function MovementFilters({
       {
         label: (
           <span>
-            <HistoryOutlined /> {t("movements.historical")}
+            {!isMobile && <HistoryOutlined />} {t("movements.historical")}
           </span>
         ),
         value: "history" as const,
       },
     ],
-    [t],
+    [t, isMobile],
   );
-  const screens = Grid.useBreakpoint();
-  const isMobile = !screens.md;
   const Modal = useMemo(() => <AddEditMovementModal block={isMobile} />, [AddEditMovementModal, isMobile]);
 
   return (
@@ -183,7 +184,7 @@ export default function MovementFilters({
           options={segmentedOptions}
           value={filters.currentStatement ? "statement" : filters.isLive ? "live" : "history"}
           onChange={handleViewChange}
-          size="large"
+          size={isMobile ? "middle" : "large"}
           shape="round"
           block={isMobile}
         />

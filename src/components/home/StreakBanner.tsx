@@ -44,10 +44,10 @@ export default function StreakBanner() {
       <FireOutlined
         style={{
           color: isActive ? token.colorWarning : token.colorTextQuaternary,
-          fontSize: 15,
+          fontSize: 16,
         }}
       />
-      <Text style={{ fontSize: 13 }}>
+      <Text style={{ fontSize: 14 }}>
         {isActive
           ? t("home.streak.active", { count: currentStreak })
           : longestStreak > 0

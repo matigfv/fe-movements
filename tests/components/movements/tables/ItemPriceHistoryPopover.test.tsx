@@ -45,7 +45,7 @@ describe("ItemPriceHistoryPopover", () => {
     await user.click(screen.getByLabelText("Ver historial de precios"));
 
     await waitFor(() => expect(screen.getByText("+24%")).toBeInTheDocument());
-    expect(screen.getByText("$620.00")).toBeInTheDocument();
+    expect(screen.getByText("620,00")).toBeInTheDocument();
   });
 
   it("muestra el estado vacío cuando no hay historial", async () => {

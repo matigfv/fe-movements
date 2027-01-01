@@ -161,8 +161,8 @@ function ProfileMenuItem({ icon, label, onClick, danger }: ProfileMenuItemProps)
         e.currentTarget.style.background = "transparent";
       }}
     >
-      <span style={{ fontSize: 15, display: "flex" }}>{icon}</span>
-      <Text style={{ fontSize: 13, color: "inherit" }}>{label}</Text>
+      <span style={{ fontSize: 16, display: "flex" }}>{icon}</span>
+      <Text style={{ fontSize: 14, color: "inherit" }}>{label}</Text>
     </button>
   );
 }
@@ -197,7 +197,7 @@ function ProfileTile({ icon, label, onClick }: Omit<ProfileMenuItemProps, "dange
       }}
     >
       <span style={{ fontSize: 20, display: "flex" }}>{icon}</span>
-      <Text style={{ fontSize: 11 }}>{label}</Text>
+      <Text style={{ fontSize: 12 }}>{label}</Text>
     </button>
   );
 }
@@ -285,7 +285,7 @@ function NavSlider({ items, activeKey, onSelect, token, onRefRegister }: NavSlid
               if (!isActive) (e.currentTarget as HTMLButtonElement).style.color = token.colorTextSecondary;
             }}
           >
-            <span style={{ fontSize: 15, lineHeight: 1, display: "flex" }}>
+            <span style={{ fontSize: 16, lineHeight: 1, display: "flex" }}>
               {item.icon}
             </span>
             {item.label}
@@ -441,7 +441,7 @@ export default function NavHeader() {
       <Divider style={{ margin: 0 }} />
       <div style={{ padding: "12px 16px" }}>
         <Flex justify="space-between" align="center">
-          <Text type="secondary" style={{ fontSize: 11 }}>
+          <Text type="secondary" style={{ fontSize: 12 }}>
             {t("nav.language")}
           </Text>
           <LanguageSwitcher />
@@ -449,7 +449,7 @@ export default function NavHeader() {
       </div>
       <Divider style={{ margin: 0 }} />
       <div style={{ padding: "12px 16px" }}>
-        <Text type="secondary" style={{ fontSize: 11 }}>
+        <Text type="secondary" style={{ fontSize: 12 }}>
           {t("nav.apps")}
         </Text>
         <div style={{ marginTop: 8 }}>
@@ -611,7 +611,7 @@ export default function NavHeader() {
             {currentUser?.userType && (
               <Tag
                 color={USER_TYPE_COLOR[currentUser.userType] ?? "default"}
-                style={{ marginTop: 4, alignSelf: "flex-start", fontSize: 11 }}
+                style={{ marginTop: 4, alignSelf: "flex-start", fontSize: 12 }}
               >
                 {currentUser.userType}
               </Tag>
@@ -648,7 +648,7 @@ export default function NavHeader() {
         <div style={{ padding: "16px 16px 0" }}>
           <Flex gap={8} style={{ marginBottom: 8 }}>
             {ThemeToggle}
-            <Text type="secondary" style={{ lineHeight: "32px", fontSize: 13 }}>
+            <Text type="secondary" style={{ lineHeight: "32px", fontSize: 14 }}>
               {isDark ? t("nav.darkMode") : t("nav.lightMode")}
             </Text>
           </Flex>

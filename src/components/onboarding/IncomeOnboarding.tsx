@@ -196,7 +196,7 @@ export default function IncomeOnboarding({
           </Col>
         </Row>
 
-        <Text style={{ fontSize: 13, display: "block", marginBottom: 12, textAlign: "center" }}>
+        <Text style={{ fontSize: 14, display: "block", marginBottom: 12, textAlign: "center" }}>
           {recapParts.length > 0 && recap}
         </Text>
 

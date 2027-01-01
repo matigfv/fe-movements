@@ -1,3 +1,4 @@
+import { formatAmount } from "@/utils/formatAmount";
 import {
   Button,
   Card,
@@ -213,7 +214,7 @@ export function SettingIncome() {
                     <Text strong style={{ fontSize: 14, display: "block" }}>
                       {ingreso.accountName}
                     </Text>
-                    <Tag color="blue" style={{ fontSize: 11, marginTop: 2 }}>
+                    <Tag color="blue" style={{ fontSize: 12, marginTop: 2 }}>
                       {ingreso.bank}
                     </Tag>
                   </div>
@@ -222,9 +223,9 @@ export function SettingIncome() {
                 <Flex align="center" gap={8}>
                   <Text
                     strong
-                    style={{ fontSize: 15, color: token.colorSuccess }}
+                    style={{ fontSize: 16, color: token.colorSuccess }}
                   >
-                    + {ingreso.amount.toFixed(2)}{" "}
+                    + {formatAmount(ingreso.amount, null, 2, 2)}{" "}
                     <Text type="secondary" style={{ fontSize: 12 }}>
                       {ingreso.currency?.symbol}
                     </Text>

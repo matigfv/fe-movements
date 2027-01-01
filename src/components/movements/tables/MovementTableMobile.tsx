@@ -1,4 +1,5 @@
-import { Card, Checkbox, Col, Collapse, Empty, Row, Tag, Typography, theme } from "antd";
+import { formatAmount } from "@/utils/formatAmount";
+import { Button, Card, Checkbox, Col, Collapse, Empty, Row, Tag, Typography, theme } from "antd";
 import DownOutlined from "@ant-design/icons/DownOutlined";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
@@ -81,9 +82,9 @@ export default function MovementTableMobile({
                   <span>
                     {record.typeIndicator}
                     <Text style={{ ...record.amountStyle, fontSize: 16 }}>
-                      {`${record.amountSign} $${Math.abs(record.amount).toFixed(2)}`}
+                      {`${record.amountSign} ${formatAmount(Math.abs(record.amount), null, 2, 2)}`}
                     </Text>
-                    <Tag style={{ marginLeft: 6, fontSize: 11 }}>{record.currency?.symbol ?? "-"}</Tag>
+                    <Tag style={{ marginLeft: 6, fontSize: 12 }}>{record.currency?.symbol ?? "-"}</Tag>
                   </span>
                 </Row>
 
@@ -120,21 +121,24 @@ export default function MovementTableMobile({
                 </Row>
 
                 <Row justify="space-between" align="middle">
-                  <Text type="secondary" style={{ fontSize: 11 }}>
+                  <Text type="secondary" style={{ fontSize: 12 }}>
                     {capitalizeFirst(record.metadata.owner.givenName ?? "")}
                   </Text>
                   <div onClick={(e) => e.stopPropagation()} style={{ display: "flex", alignItems: "center", gap: 8 }}>
                     {hasItems && (
-                      <DownOutlined
+                      <Button
+                        type="text"
+                        size="small"
+                        aria-label={t("movements.items.toggle")}
+                        aria-expanded={isExpanded}
                         onClick={() => onToggleExpand(record.id)}
-                        rotate={isExpanded ? 180 : 0}
-                        style={{
-                          fontSize: 12,
-                          color: token.colorTextSecondary,
-                          marginRight: 10,
-                          cursor: "pointer",
-                          transition: "transform 0.2s",
-                        }}
+                        style={{ marginRight: 10 }}
+                        icon={
+                          <DownOutlined
+                            rotate={isExpanded ? 180 : 0}
+                            style={{ fontSize: 12, color: token.colorTextSecondary, transition: "transform 0.2s" }}
+                          />
+                        }
                       />
                     )}
                     <MovementActionButtons record={record} onDelete={onDelete} touch />

@@ -1,3 +1,4 @@
+import { formatAmount } from "@/utils/formatAmount";
 import { Popover, Spin, Typography } from "antd";
 import LineChartOutlined from "@ant-design/icons/LineChartOutlined";
 import { useTranslation } from "react-i18next";
@@ -41,7 +42,7 @@ function PriceHistoryContent({ description }: { description: string }) {
                 <Text type="secondary" style={{ fontSize: 12 }}>
                   {p.date}
                 </Text>
-                <Text style={{ float: "right", fontSize: 12 }}>${p.unitPrice.toFixed(2)}</Text>
+                <Text style={{ float: "right", fontSize: 12 }}>{formatAmount(p.unitPrice, null, 2, 2)}</Text>
               </div>
             ))}
           </div>

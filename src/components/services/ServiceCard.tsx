@@ -235,7 +235,7 @@ export const ServiceCard = React.memo(function ServiceCard({
 
         <Flex align="center" justify="space-between" gap={8}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <Text type="secondary" style={{ fontSize: 11, display: "block" }}>
+            <Text type="secondary" style={{ fontSize: 12, display: "block" }}>
               {t("services.card.amountLabel")}
             </Text>
             {isEditing ? (
@@ -295,7 +295,7 @@ export const ServiceCard = React.memo(function ServiceCard({
               <DatePicker style={{ width: "100%" }} format="DD/MM/YYYY" />
             </Form.Item>
           ) : (
-            <Text style={{ fontSize: 13 }}>
+            <Text style={{ fontSize: 14 }}>
               <Text strong>
                 {t(isPaid ? "services.card.paidOnPrefix" : "services.card.lastPaymentPrefix")}{" "}
               </Text>

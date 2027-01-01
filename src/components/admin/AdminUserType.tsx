@@ -67,7 +67,7 @@ export default function AdminUserType() {
             <Title level={5} style={{ margin: 0, fontWeight: 600 }}>
               {t("admin.userType.title")}
             </Title>
-            <Text type="secondary" style={{ fontSize: 13 }}>
+            <Text type="secondary" style={{ fontSize: 14 }}>
               {t("admin.userType.subtitle")}
             </Text>
           </div>

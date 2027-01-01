@@ -203,7 +203,7 @@ export default function CurrencyOnboarding({ initialValues, onNext, onPrev, onFi
                   <Text strong style={{ fontSize: 14 }}>
                     {currency.symbol}
                   </Text>
-                  <Text type="secondary" style={{ fontSize: 13 }}>
+                  <Text type="secondary" style={{ fontSize: 14 }}>
                     {currency.description}
                   </Text>
                 </Flex>

@@ -52,7 +52,7 @@ export default function InviteUserToWorkspace({ group }: InviteUserToWorkspacePr
     <>
       <Button
         type="text"
-        icon={<UserAddOutlined style={{ fontSize: 22, cursor: "pointer" }} />}
+        icon={<UserAddOutlined style={{ fontSize: 24, cursor: "pointer" }} />}
         style={{
           color: ColorEnum.TEXTO_ACTIVO_AZUL,
           borderRadius: 8,

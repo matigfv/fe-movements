@@ -76,7 +76,7 @@ export default function BudgetAlert() {
           icon={<ArrowRightOutlined />}
           iconPlacement="end"
           onClick={() => navigate({ to: "/budgets" })}
-          style={{ padding: 0, fontSize: 13 }}
+          style={{ padding: 0, fontSize: 14 }}
           data-testid="ver-todos-link"
         >
           {t("home.budgetAlert.viewAllButton")}

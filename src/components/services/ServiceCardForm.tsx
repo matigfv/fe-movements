@@ -250,7 +250,7 @@ export const ServiceCardForm = ({
             />
           </div>
           <div>
-            <Text strong style={{ fontSize: 15 }}>
+            <Text strong style={{ fontSize: 16 }}>
               {labels.nuevo}
             </Text>
             <Text
@@ -264,9 +264,9 @@ export const ServiceCardForm = ({
           </div>
         </Flex>
         {isPaid ? (
-          <CheckCircleOutlined style={{ color: status.labelColor, fontSize: 22 }} />
+          <CheckCircleOutlined style={{ color: status.labelColor, fontSize: 24 }} />
         ) : (
-          <ClockCircleOutlined style={{ color: status.labelColor, fontSize: 22 }} />
+          <ClockCircleOutlined style={{ color: status.labelColor, fontSize: 24 }} />
         )}
       </Flex>
 

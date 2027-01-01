@@ -38,14 +38,14 @@ function InsightRow({ insight }: { insight: CategoryInsight }) {
           <Icon style={{ color, fontSize: 14 }} />
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <Text style={{ fontSize: 13 }}>
+          <Text style={{ fontSize: 14 }}>
             {t(isAbove ? "home.insights.aboveMessage" : "home.insights.belowMessage", {
               category: insight.category,
               percent: insight.percentDeviation.toFixed(0),
             })}
           </Text>
           <br />
-          <Text type="secondary" style={{ fontSize: 11 }}>
+          <Text type="secondary" style={{ fontSize: 12 }}>
             {t("home.insights.detail", {
               current: `${insight.currency.symbol} ${formatAmount(insight.currentAmount)}`,
               average: `${insight.currency.symbol} ${formatAmount(insight.averageAmount)}`,

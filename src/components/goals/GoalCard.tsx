@@ -89,14 +89,14 @@ export function GoalCard({
 
           <div style={{ flex: 1, minWidth: 0 }}>
             <Flex align="center" gap={8} style={{ marginBottom: 4 }}>
-              <Text strong style={{ fontSize: 15, color: token.colorText }}>
+              <Text strong style={{ fontSize: 16, color: token.colorText }}>
                 {goal.name}
               </Text>
               {goal.targetDate && (
                 <Text
                   type="secondary"
                   style={{
-                    fontSize: 11,
+                    fontSize: 12,
                     background: token.colorFillSecondary,
                     padding: "1px 7px",
                     borderRadius: 99,
@@ -110,7 +110,7 @@ export function GoalCard({
 
             <Flex gap={16} style={{ marginBottom: 10 }}>
               <Flex vertical>
-                <Text type="secondary" style={{ fontSize: 11 }}>
+                <Text type="secondary" style={{ fontSize: 12 }}>
                   {t("goals.card.target")}
                 </Text>
                 <Text strong style={{ fontSize: 14 }}>
@@ -118,7 +118,7 @@ export function GoalCard({
                 </Text>
               </Flex>
               <Flex vertical>
-                <Text type="secondary" style={{ fontSize: 11 }}>
+                <Text type="secondary" style={{ fontSize: 12 }}>
                   {t("goals.card.saved")}
                 </Text>
                 <Text strong style={{ fontSize: 14, color: progressColor }}>
@@ -140,7 +140,7 @@ export function GoalCard({
               {isCompleted && (
                 <Text
                   style={{
-                    fontSize: 11,
+                    fontSize: 12,
                     color: token.colorSuccess,
                     marginLeft: 6,
                     fontWeight: 400,
@@ -158,7 +158,7 @@ export function GoalCard({
             <Button
               type="text"
               aria-label={t("goals.card.contributeAriaLabel", { name: goal.name })}
-              icon={<PlusOutlined style={{ fontSize: 15 }} />}
+              icon={<PlusOutlined style={{ fontSize: 16 }} />}
               style={{
                 borderRadius: "50%",
                 width: 34,
@@ -175,7 +175,7 @@ export function GoalCard({
             <Button
               type="text"
               aria-label={t("goals.card.editAriaLabel", { name: goal.name })}
-              icon={<EditOutlined style={{ fontSize: 15 }} />}
+              icon={<EditOutlined style={{ fontSize: 16 }} />}
               style={{
                 borderRadius: "50%",
                 width: 34,
@@ -201,7 +201,7 @@ export function GoalCard({
                 type="text"
                 danger
                 aria-label={t("goals.card.deleteAriaLabel", { name: goal.name })}
-                icon={<DeleteOutlined style={{ fontSize: 15 }} />}
+                icon={<DeleteOutlined style={{ fontSize: 16 }} />}
                 style={{
                   borderRadius: "50%",
                   width: 34,

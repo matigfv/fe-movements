@@ -74,7 +74,7 @@ export default function SettingInviteWorkspaceCard({
             <Text
               strong
               style={{
-                fontSize: 15,
+                fontSize: 16,
                 color: token.colorText,
                 letterSpacing: "-0.2px",
                 overflow: "hidden",
@@ -86,12 +86,12 @@ export default function SettingInviteWorkspaceCard({
               {getWorkspaceDisplayName(invite.workspaceName, t)}
             </Text>
             <Flex align="center" gap={6} style={{ minWidth: 0 }}>
-              <Text type="secondary" style={{ fontSize: 13, flexShrink: 0 }}>
+              <Text type="secondary" style={{ fontSize: 14, flexShrink: 0 }}>
                 {t("settings.inviteWorkspace.invitedByLabel")}
               </Text>
               <Text
                 style={{
-                  fontSize: 13,
+                  fontSize: 14,
                   color: token.colorPrimary,
                   fontWeight: 600,
                   overflow: "hidden",

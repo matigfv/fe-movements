@@ -24,7 +24,6 @@ import BudgetAlert from "@/components/home/BudgetAlert";
 import { formatAmount } from "@/utils/formatAmount";
 import Odometer from "@/components/Odometer";
 
-dayjs.locale("es");
 
 const { Text, Title } = Typography;
 
@@ -40,7 +39,7 @@ function DeltaBadge({ delta, upIsGood, currency }: DeltaBadgeProps) {
 
   if (delta === 0) {
     return (
-      <Text type="secondary" style={{ fontSize: 13 }}>
+      <Text type="secondary" style={{ fontSize: 14 }}>
         {t("home.monthlySummary.deltaSame")}
       </Text>
     );
@@ -54,7 +53,7 @@ function DeltaBadge({ delta, upIsGood, currency }: DeltaBadgeProps) {
   return (
     <Flex align="center" gap={4}>
       <Icon style={{ color, fontSize: 12 }} />
-      <Text style={{ color, fontSize: 13, fontVariantNumeric: "tabular-nums" }}>
+      <Text style={{ color, fontSize: 14, fontVariantNumeric: "tabular-nums" }}>
         {t(
           isUp
             ? "home.monthlySummary.deltaMore"
@@ -96,7 +95,7 @@ function KpiCard({
   const valueColor = isNegative ? token.colorError : token.colorSuccess;
 
   return (
-    <Col xs={24} sm={hero ? 24 : 12} lg={hero ? 12 : 6}>
+    <Col xs={24} sm={hero ? 24 : 12} xl={hero ? 12 : 6}>
       <Card
         data-testid={hero ? "kpi-hero" : undefined}
         loading={loading}
@@ -221,9 +220,9 @@ function CurrencyPanel({ data, loading }: CurrencyPanelProps) {
           style={{ animationDelay: "240ms" }}
         >
           <TagOutlined
-            style={{ color: token.colorTextSecondary, fontSize: 13 }}
+            style={{ color: token.colorTextSecondary, fontSize: 14 }}
           />
-          <Text type="secondary" style={{ fontSize: 13 }}>
+          <Text type="secondary" style={{ fontSize: 14 }}>
             {t("home.monthlySummary.topCategoryLabel")}
           </Text>
           <Tag

@@ -33,11 +33,11 @@ function BadgeRow({ badge }: { badge: BadgeRecord }) {
           <GiftOutlined style={{ color: token.colorWarning, fontSize: 14 }} />
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <Text style={{ fontSize: 13 }}>
+          <Text style={{ fontSize: 14 }}>
             {t("home.badges.budgetMet", { category: badge.categoryDescription })}
           </Text>
           <br />
-          <Text type="secondary" style={{ fontSize: 11, textTransform: "capitalize" }}>
+          <Text type="secondary" style={{ fontSize: 12, textTransform: "capitalize" }}>
             {monthLabel}
           </Text>
         </div>

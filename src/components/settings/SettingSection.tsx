@@ -59,7 +59,7 @@ export function SettingSection({
               {title}
             </Title>
             {subtitle && (
-              <Text type="secondary" style={{ fontSize: 13 }}>
+              <Text type="secondary" style={{ fontSize: 14 }}>
                 {subtitle}
               </Text>
             )}

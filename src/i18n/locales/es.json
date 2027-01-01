@@ -506,6 +506,7 @@
       "error": "No se pudo repetir el movimiento"
     },
     "items": {
+      "toggle": "Ver desglose",
       "modalTitle": "Desglose · {{description}}",
       "empty": "Este movimiento no tiene desglose cargado",
       "total": "Total",

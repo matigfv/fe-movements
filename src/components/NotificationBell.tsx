@@ -73,11 +73,11 @@ export default function NotificationBell() {
                   {SEVERITY_ICON[n.severity]}
                 </span>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <Text style={{ fontSize: 13 }}>{n.title}</Text>
+                  <Text style={{ fontSize: 14 }}>{n.title}</Text>
                   <Text type="secondary" style={{ fontSize: 12, display: "block" }}>
                     {n.message}
                   </Text>
-                  <Text type="secondary" style={{ fontSize: 11 }}>
+                  <Text type="secondary" style={{ fontSize: 12 }}>
                     {dayjs(n.createdAt).fromNow()}
                   </Text>
                 </div>

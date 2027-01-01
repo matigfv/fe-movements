@@ -98,7 +98,7 @@ export default function IntroOnboarding({ onNext }: Props) {
                 <Text strong style={{ display: "block" }}>
                   {value.title}
                 </Text>
-                <Text type="secondary" style={{ fontSize: 13 }}>
+                <Text type="secondary" style={{ fontSize: 14 }}>
                   {value.description}
                 </Text>
               </div>

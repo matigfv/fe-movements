@@ -1,5 +1,6 @@
+import { formatAmount } from "@/utils/formatAmount";
 import type { CSSProperties } from "react";
-import { Card, Checkbox, Col, Collapse, Empty, Flex, Row, Tag, Typography, theme } from "antd";
+import { Button, Card, Checkbox, Col, Collapse, Empty, Flex, Row, Tag, Typography, theme } from "antd";
 import DownOutlined from "@ant-design/icons/DownOutlined";
 import dayjs from "dayjs";
 import { useTranslation } from "react-i18next";
@@ -123,22 +124,25 @@ export default function MovementTableDesktop({
                     <Col span={2} role="cell" style={{ textAlign: "center" }}>{record.installments}</Col>
                     <Col span={4} role="cell" style={{ textAlign: "right" }}>
                       {record.typeIndicator}
-                      <Text style={record.amountStyle}>{`${record.amountSign}$${Math.abs(record.amount).toFixed(2)}`}</Text>
+                      <Text style={record.amountStyle}>{`${record.amountSign}${formatAmount(Math.abs(record.amount), null, 2, 2)}`}</Text>
                       <Tag style={{ marginLeft: 6 }}>{record.currency?.symbol ?? "-"}</Tag>
                     </Col>
                     <Col span={3} role="cell" style={{ textAlign: "right" }} onClick={(e) => e.stopPropagation()}>
                       <Flex align="center" justify="flex-end" wrap="nowrap" gap={4}>
                         <span style={{ width: 24, textAlign: "center", flexShrink: 0 }}>
                           {hasItems && (
-                            <DownOutlined
+                            <Button
+                              type="text"
+                              size="small"
+                              aria-label={t("movements.items.toggle")}
+                              aria-expanded={isExpanded}
                               onClick={() => onToggleExpand(record.id)}
-                              rotate={isExpanded ? 180 : 0}
-                              style={{
-                                fontSize: 12,
-                                color: token.colorTextSecondary,
-                                cursor: "pointer",
-                                transition: "transform 0.2s",
-                              }}
+                              icon={
+                                <DownOutlined
+                                  rotate={isExpanded ? 180 : 0}
+                                  style={{ fontSize: 12, color: token.colorTextSecondary, transition: "transform 0.2s" }}
+                                />
+                              }
                             />
                           )}
                         </span>

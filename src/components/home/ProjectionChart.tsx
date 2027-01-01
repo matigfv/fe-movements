@@ -95,7 +95,7 @@ export default function ProjectionChart() {
               />
             </LineChart>
           </ResponsiveContainer>
-          <Text type="secondary" style={{ fontSize: 11, display: "block", marginTop: 8 }}>
+          <Text type="secondary" style={{ fontSize: 12, display: "block", marginTop: 8 }}>
             {t("home.projection.disclaimer")}
           </Text>
         </>

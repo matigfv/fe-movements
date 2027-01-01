@@ -19,7 +19,7 @@ export function ColorPicker({ value, onChange }: ColorPickerProps) {
       <Text
         strong
         style={{
-          fontSize: 13,
+          fontSize: 14,
           color: token.colorText,
           display: "block",
           marginBottom: 8,

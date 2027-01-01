@@ -88,7 +88,7 @@ export default function AdminMaintenance() {
             <Title level={5} style={{ margin: 0, fontWeight: 600 }}>
               {t("admin.maintenance.title")}
             </Title>
-            <Text type="secondary" style={{ fontSize: 13 }}>
+            <Text type="secondary" style={{ fontSize: 14 }}>
               {t("admin.maintenance.subtitle")}
             </Text>
           </div>

@@ -118,7 +118,7 @@ export function SettingCurrentWorkspace() {
                     />
                     <Flex align="center" gap={6}>
                       <MailOutlined style={{ color: token.colorTextSecondary, fontSize: 12 }} />
-                      <Text style={{ fontSize: 13 }}>{member.email}</Text>
+                      <Text style={{ fontSize: 14 }}>{member.email}</Text>
                     </Flex>
                   </Flex>
                   {canRemoveMembers && member.email !== currentUser?.email && (

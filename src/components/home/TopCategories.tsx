@@ -60,7 +60,7 @@ export default function TopCategories() {
 
   const contextLabel = (
     <Text type="secondary" style={{ fontSize: 12, fontWeight: 400, textTransform: "capitalize" }}>
-      {`${currencySymbol} · ${dayjs().locale("es").format("MMMM YYYY")}`}
+      {`${currencySymbol} · ${dayjs().format("MMMM YYYY")}`}
     </Text>
   );
 
@@ -157,7 +157,7 @@ export default function TopCategories() {
                 />
                 <Text
                   type="secondary"
-                  style={{ fontSize: 13, width: 20, flexShrink: 0 }}
+                  style={{ fontSize: 14, width: 20, flexShrink: 0 }}
                 >
                   {index + 1}.
                 </Text>
@@ -176,7 +176,7 @@ export default function TopCategories() {
                 </Text>
               </Flex>
               <Flex align="baseline" gap={6} style={{ flexShrink: 0 }}>
-                <Text strong style={{ fontSize: 15, fontVariantNumeric: "tabular-nums" }}>
+                <Text strong style={{ fontSize: 16, fontVariantNumeric: "tabular-nums" }}>
                   <Odometer value={formatAmount(item.total, currencySymbol)} />
                 </Text>
                 <Text type="secondary" style={{ fontSize: 12 }}>

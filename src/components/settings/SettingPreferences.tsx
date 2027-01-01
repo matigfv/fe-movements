@@ -30,7 +30,7 @@ export function SettingPreferences() {
           <Text strong style={{ fontSize: 14 }}>
             {t("settings.preferences.autoIncomeLabel")}
           </Text>
-          <Text type="secondary" style={{ fontSize: 13 }}>
+          <Text type="secondary" style={{ fontSize: 14 }}>
             {t("settings.preferences.autoIncomeDescription")}
           </Text>
         </Flex>

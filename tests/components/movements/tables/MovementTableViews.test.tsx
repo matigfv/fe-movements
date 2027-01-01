@@ -86,6 +86,18 @@ describe.each([
     Number(Array.from(el.classList).find((c) => c.startsWith("ant-col-"))?.replace("ant-col-", ""));
   const alignOf = (el: Element) => (el as HTMLElement).style.textAlign;
 
+  it("opens the item breakdown from a button", async () => {
+    const onToggleExpand = vi.fn();
+    const record = { ...makeRecord(1), items: [{ id: 1, description: "Pan", quantity: 1, unit: "UNIT", price: 2 }] };
+    renderView(<View {...makeProps({ movements: [record as FormattedMovement], onToggleExpand })} />);
+
+    const button = screen.getByRole("button", { name: "Ver desglose" });
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(button);
+
+    expect(onToggleExpand).toHaveBeenCalledExactlyOnceWith(1);
+  });
+
   it("keeps header and body aligned: same scrollbar gutter, spans, alignment and ellipsis", () => {
     renderView(<View {...makeProps()} />);
 

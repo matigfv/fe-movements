@@ -501,10 +501,12 @@ const AddMovementExpenseTab = forwardRef<
                     </Form.Item>
                   </Col>
                   <Col xs={7} sm={1} style={{ textAlign: "center" }}>
-                    <MinusCircleOutlined
-                      onClick={() => remove(name)}
+                    <Button
+                      type="text"
+                      aria-label={t("movements.form.items.remove")}
                       title={t("movements.form.items.remove")}
-                      style={{ color: token.colorTextTertiary, cursor: "pointer" }}
+                      onClick={() => remove(name)}
+                      icon={<MinusCircleOutlined style={{ color: token.colorTextTertiary }} />}
                     />
                   </Col>
                 </Row>

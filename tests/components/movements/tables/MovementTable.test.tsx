@@ -259,8 +259,8 @@ describe("MovementTable", () => {
       render(<MovementTable filters={defaultFilters} />, { wrapper: makeWrapper() });
       await waitFor(() => expect(screen.getAllByText("Movimiento 1").length).toBeGreaterThan(0));
 
-      const debit = screen.getByText(/-\s?\$500\.00/);
-      const income = screen.getByText(/\+\s?\$500\.00/);
+      const debit = screen.getByText(/-\s?500,00/);
+      const income = screen.getByText(/\+\s?500,00/);
       for (const el of [debit, income]) {
         expect(el.getAttribute("style")).toMatch(/font-weight:\s*600/);
         expect(el.getAttribute("style")).toMatch(/tabular-nums/);

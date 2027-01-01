@@ -50,7 +50,7 @@ export function AppsGrid() {
           }}
         >
           <img src={app.icon} alt={app.name} style={{ width: 36, height: 36, borderRadius: 8 }} />
-          <Text style={{ fontSize: 11 }}>{app.name}</Text>
+          <Text style={{ fontSize: 12 }}>{app.name}</Text>
         </a>
       ))}
     </Flex>

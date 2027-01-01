@@ -275,10 +275,10 @@ function UserBreakdownTab({
             <Text strong>{user.name}</Text>
             {user.perCurrency.map((c) => (
               <Flex key={c.currency} justify="space-between" wrap="wrap" gap={8}>
-                <Text type="secondary" style={{ fontSize: 13 }}>
+                <Text type="secondary" style={{ fontSize: 14 }}>
                   {c.currency} · {t("home.monthClose.movementsCount", { count: c.movementCount })}
                 </Text>
-                <Text style={{ fontSize: 13, color: token.colorError }}>
+                <Text style={{ fontSize: 14, color: token.colorError }}>
                   {money(c.totalSpent, c.currency)}
                 </Text>
               </Flex>
@@ -400,7 +400,7 @@ export default function MonthCloseFlow({ year, month }: MonthCloseFlowProps) {
           />
         ) : (
           <>
-            <Text type="secondary" style={{ textTransform: "uppercase", letterSpacing: "0.06em", fontSize: 11 }}>
+            <Text type="secondary" style={{ textTransform: "uppercase", letterSpacing: "0.06em", fontSize: 12 }}>
               {t("home.monthClose.title")}{" "}
               <span style={{ color: token.colorPrimary, textTransform: "capitalize" }}>{monthLabel}</span>
             </Text>

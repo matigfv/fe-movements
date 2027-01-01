@@ -51,7 +51,7 @@ export default function CategoryPieChart({
     [data],
   );
 
-  const [from, to] = filters.dates.map((d) => dayjs(d).locale("es"));
+  const [from, to] = filters.dates.map((d) => dayjs(d));
   const period = from.isSame(to, "month")
     ? from.format("MMMM YYYY")
     : `${from.format("DD/MM/YYYY")} – ${to.format("DD/MM/YYYY")}`;
@@ -181,7 +181,7 @@ export default function CategoryPieChart({
             textAnchor="middle"
             dominantBaseline="middle"
             style={{
-              fontSize: 13,
+              fontSize: 14,
               fill: token.colorTextSecondary,
               fontFamily: "inherit",
             }}

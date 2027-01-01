@@ -506,6 +506,7 @@
       "error": "Could not repeat the movement"
     },
     "items": {
+      "toggle": "Show items",
       "modalTitle": "Breakdown · {{description}}",
       "empty": "This movement has no breakdown yet",
       "total": "Total",

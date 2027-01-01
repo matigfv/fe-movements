@@ -145,7 +145,7 @@ function BankCard({
             <BankOutlined />
           </div>
           <Flex align="center" gap={8} wrap style={{ minWidth: 0 }}>
-            <Text strong style={{ fontSize: 15 }}>
+            <Text strong style={{ fontSize: 16 }}>
               {bank.description}
             </Text>
             {isDefault && <DefaultPill>{t("settings.bank.defaultBadge")}</DefaultPill>}
